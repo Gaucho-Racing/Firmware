@@ -257,80 +257,75 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 
 	float pedal = CalcAccPedalTravel(stateData);
 
-	uint16_t max_rev_current = 0;
 	switch (stateData->regen_ac_i_code) {
 		case 0:
-			max_rev_current = 0;
+			stateData->max_rev_current = 0;
 			break;
 		case 1:
-			max_rev_current = 15;
+			stateData->max_rev_current  = 15;
 			break;
 		case 2:
-			max_rev_current = 30;
+			stateData->max_rev_current  = 30;
 			break;
 		case 3:
-			max_rev_current = 45;
+			stateData->max_rev_current  = 45;
 			break;
 		case 4:
-			max_rev_current = 60;
+			stateData->max_rev_current  = 60;
 			break;
 		case 5:
-			max_rev_current = 75;
+			stateData->max_rev_current  = 75;
 			break;
 		case 6:
-			max_rev_current = 90;
+			stateData->max_rev_current  = 90;
 			break;
 		case 7:
-			max_rev_current = 105;
+			stateData->max_rev_current  = 105;
 			break;
 		case 8:
-			max_rev_current = 120;
+			stateData->max_rev_current  = 120;
 			break;
 		default:
 			LOGOMATIC_INFO("Invalid power level: %d. Defaulting to no regen.\n", stateData->regen_ac_i_code);
-			max_rev_current = 0;
+			stateData->max_rev_current  = 0;
 			break;
 	}
 
-	uint16_t max_fwd_current = 0;
 	switch (stateData->forward_ac_i_code) {
 		case 0:
-			max_fwd_current = 50;
+			stateData->max_fwd_current = 50;
 			break;
 		case 1:
-			max_fwd_current = 100;
+			stateData->max_fwd_current = 100;
 			break;
 		case 2:
-			max_fwd_current = 200;
+			stateData->max_fwd_current = 200;
 			break;
 		case 3:
-			max_fwd_current = 300;
+			stateData->max_fwd_current = 300;
 			break;
 		case 4:
-			max_fwd_current = 325;
+			stateData->max_fwd_current = 325;
 			break;
 		default:
 			LOGOMATIC_ERROR("Invalid power level: %d. Defaulting to no forward torque.\n", stateData->forward_ac_i_code);
-			max_fwd_current = 0;
+			stateData->max_fwd_current = 0;
 			break;
 	}
 
 	// See https://www.desmos.com/calculator/nxxz5zxgku
-	const float A_REV_MAX_END_POINT = 0.05f;
-	const float B_DEADZONE_START_POINT = 0.1f;
-	const float C_DEADZONE_END_POINT = 0.2f;
 
 	const float PEDAL_REV_TRANSITION_RANGE_INV = 1.0f / (B_DEADZONE_START_POINT - A_REV_MAX_END_POINT);
 	const float PEDAL_FWD_TRANSITION_RANGE_INV = 1.0f / (1.0f - C_DEADZONE_END_POINT);
 
 	if (pedal < A_REV_MAX_END_POINT) {
-		torque_request = -max_rev_current;
+		torque_request = -stateData->max_rev_current;
 	} else if (pedal < B_DEADZONE_START_POINT) {
-		torque_request = -max_rev_current * (1.0f - (pedal - A_REV_MAX_END_POINT) * PEDAL_REV_TRANSITION_RANGE_INV);
+		torque_request = -stateData->max_rev_current * (1.0f - (pedal - A_REV_MAX_END_POINT) * PEDAL_REV_TRANSITION_RANGE_INV);
 	} else if (pedal < C_DEADZONE_END_POINT) {
 		torque_request = 0.0f;
 	} else {
-		torque_request = max_fwd_current * (pedal - C_DEADZONE_END_POINT) * PEDAL_FWD_TRANSITION_RANGE_INV;
+		torque_request = stateData->max_rev_current * (pedal - C_DEADZONE_END_POINT) * PEDAL_FWD_TRANSITION_RANGE_INV;
 	}
 
 	if (!stateData->enable_regen || stateData->vehicle_speed_mph <= REGEN_MIN_SPEED_MPH) {

@@ -3,19 +3,14 @@
 #include <inttypes.h>
 #include <math.h>
 #include <stdbool.h>
-#include <string.h>
 
 #include "CANutils.h"
-#include "GRCAN_BUS_ID.h"
 #include "GRCAN_MSG_DATA.h"
 #include "GRCAN_MSG_ID.h"
 #include "GRCAN_NODE_ID.h"
 #include "Logomatic.h"
 #include "StateData.h"
-#include "Unused.h"
-#include "main.h"
 #include "stm32g4xx_hal.h"
-#include "stm32g4xx_ll_gpio.h"
 // #include "vcp.h"
 
 /**
