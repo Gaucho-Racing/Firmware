@@ -41,7 +41,6 @@
 #include "CubeCAN.h"
 #include "Lights.h"
 #include "Logomatic.h"
-#include "Pinging.h"
 #include "StateData.h"
 #include "StateTicks.h"
 #include "StateUtils.h"
@@ -229,7 +228,7 @@ int main(void)
 		// read_digital();
 
 		static uint32_t delay_timer;
-		static uint32_t ping_timer;
+		//static uint32_t ping_timer;
 		static uint32_t adc_timer;
 
 		if (MillisecondsSinceBoot() >= adc_timer) {
@@ -246,10 +245,7 @@ int main(void)
 			SendECUStateDataOverCAN(&stateLump);
 			SendECUAnalogDataOverCAN(&stateLump);
 
-			if (MillisecondsSinceBoot() >= ping_timer) {
-				ping_timer = MillisecondsSinceBoot() + (MAIN_LOOP_PERIOD_US / 500);
-				pingAll();
-			}
+		
 
 			lightControl(&stateLump);
 

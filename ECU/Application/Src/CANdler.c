@@ -10,7 +10,6 @@
 #include "GRCAN_MSG_ID.h"
 #include "GRCAN_NODE_ID.h"
 #include "Logomatic.h"
-#include "Pinging.h"
 #include "StateData.h"
 #include "Unused.h"
 #include "bitManipulations.h"
@@ -116,7 +115,6 @@ void ECU_CAN_MessageHandler(ECU_StateData *state_data, GRCAN_BUS_ID bus_id, GRCA
 				ReportBadMessageLength(bus_id, msg_id, sender_id);
 				break;
 			}
-			respondToPing(bus_id, sender_id, ((const GRCAN_PING_MSG *)data)->timestamp);
 			break;
 
 		case GRCAN_ACU_STATUS_1:
