@@ -85,7 +85,7 @@ void ECU_CAN_MessageHandler(ECU_StateData *state_data, GRCAN_BUS_ID bus_id, GRCA
 				} else if (state_data->regen_ac_i_code == 4) {
 					buzzer_midpoint();
 				} else {
-					buzzer_downward();
+					buzzer_upward();
 				}
 			} else if (right_pressed && right_pressed != right_pressed_last) {
 				buzzer_error_max();
