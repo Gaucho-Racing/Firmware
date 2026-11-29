@@ -51,6 +51,9 @@ bool CriticalError(volatile const ECU_StateData *stateData)
 				   bmsFailure(stateData), bspdFailure(stateData));
 		// LL_GPIO_ResetOutputPin(SOFTWARE_OK_CONTROL_GPIO_Port, SOFTWARE_OK_CONTROL_Pin);
 	}
+
+	problem |= stateData->inverter_fault_map != 0;
+
 	return problem;
 }
 
