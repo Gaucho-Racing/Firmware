@@ -325,7 +325,7 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 	} else if (pedal < C_DEADZONE_END_POINT) {
 		torque_request = 0.0f;
 	} else {
-		torque_request = stateData->max_rev_current * (pedal - C_DEADZONE_END_POINT) * PEDAL_FWD_TRANSITION_RANGE_INV;
+		torque_request = stateData->max_fwd_current * (pedal - C_DEADZONE_END_POINT) * PEDAL_FWD_TRANSITION_RANGE_INV;
 	}
 
 	if (!stateData->enable_regen || stateData->vehicle_speed_mph <= REGEN_MIN_SPEED_MPH) {
