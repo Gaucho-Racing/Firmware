@@ -53,7 +53,7 @@ jobs:
           fetch-depth: 1
 
       - name: Validate Configuration Files
-        uses: Boeing/validate-configs-action@a31830f9bec7d3ec001cfab7951a966d08180a72 # v2.0.0
+        uses: Boeing/validate-configs-action@7edeb39b37de8e4717626d9ce7386bd34cc25864 # v2.0.0
 
   perllinter:
     name: Perl Linter
