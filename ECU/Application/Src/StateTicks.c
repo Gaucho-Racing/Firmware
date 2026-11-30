@@ -150,7 +150,6 @@ void ECU_GLV_On(ECU_StateData *stateData)
 	}
 }
 
-static uint32_t time_start_precharge; // for potential comms errors while precharging
 
 void ECU_Transition_To_Precharge_Engaged(ECU_StateData *stateData)
 {
@@ -159,7 +158,7 @@ void ECU_Transition_To_Precharge_Engaged(ECU_StateData *stateData)
 	CubeCAN_Send(stateData->primary_can, GRCAN_ACU, GRCAN_ACU_PRECHARGE, &message, sizeof(message));
 	stateData->ecu_state = GR_PRECHARGE_ENGAGED;
 	LOGOMATIC_INFO("PRECHARGE START to PRECHARGE ENGAGED!\n");
-	time_start_precharge = millis_since_boot;
+	stateData->time_start_precharge = millis_since_boot;
 	return;
 }
 
@@ -173,7 +172,7 @@ void ECU_Precharge_Engaged(ECU_StateData *stateData)
 		return;
 	}
 
-	if (CriticalError(stateData) || (millis_since_boot - time_start_precharge) >= stateData->max_precharge_time_ms) {
+	if (CriticalError(stateData) || (millis_since_boot - stateData->time_start_precharge) >= stateData->max_precharge_time_ms) {
 		LOGOMATIC_CRITICAL("CRITICAL ERROR! PRECHARGE ENGAGED to TS DISCHARGE START!\n");
 		CubeCAN_Send(stateData->primary_can, GRCAN_Debugger, GRCAN_DEBUG_2_0, "TS-P-ITR", 8);
 		ECU_Transition_To_Tractive_System_Discharge(stateData);
@@ -187,7 +186,6 @@ void ECU_Precharge_Engaged(ECU_StateData *stateData)
 	}
 }
 
-// TODO: change for CAN button messenging
 void ECU_Precharge_Complete(ECU_StateData *stateData)
 {
 	disable_inverter(stateData);
@@ -340,7 +338,7 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 	}
 
 	static uint32_t last_can_inverter_request_millis = 0;
-	if (RATE_LIMIT_100_HZ(millis_since_boot, last_can_inverter_request_millis)) {
+	if (millis_since_boot - last_can_inverter_request_millis >= PERIOD_100_HZ_MS) {
 		GRCAN_INV_CMD_MSG message = {.set_ac_current = torque_request * 100 + 32768, .set_dc_current = torque_request * 100 + 32768, .drive_enable = 1, .rpm_limit = 0};
 		CubeCAN_Send(stateData->primary_can, GRCAN_GR_Inv, GRCAN_INV_CMD, &message, sizeof(message));
 		ECU_CAN_Send_DTI(DTI_CONTROL_12_CAN_ID, &message.drive_enable, 1);
@@ -360,14 +358,13 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 	}
 }
 
-static uint32_t discharge_start_millis;
 void ECU_Transition_To_Tractive_System_Discharge(ECU_StateData *stateData)
 {
 	stateData->ecu_state = GR_TS_DISCHARGE;
 	LOGOMATIC_INFO("ECU: ACU discharge Tractive System\n");
 	GRCAN_ACU_PRECHARGE_MSG message = {.set_ts_active = 0};
 	CubeCAN_Send(stateData->primary_can, GRCAN_ACU, GRCAN_ACU_PRECHARGE, &message, sizeof(message));
-	discharge_start_millis = millis_since_boot;
+	stateData->discharge_start_millis = millis_since_boot;
 }
 
 void ECU_Tractive_System_Discharge(ECU_StateData *stateData)
@@ -388,15 +385,14 @@ void ECU_Tractive_System_Discharge(ECU_StateData *stateData)
 	*/
 
 	// Discharge the car @ 100 Hz
-	static uint32_t last_discharge_request_millis;
-	if (RATE_LIMIT_100_HZ(millis_since_boot, last_discharge_request_millis)) {
-		if (millis_since_boot - discharge_start_millis > TRACTIVE_SYSTEM_MAX_PERMITTED_DISCHARGE_TIME_MILLIS) {
+	if (millis_since_boot - stateData->last_discharge_request_millis >= PERIOD_100_HZ_MS) {
+		if (millis_since_boot - stateData->discharge_start_millis > TRACTIVE_SYSTEM_MAX_PERMITTED_DISCHARGE_TIME_MILLIS) {
 			LOGOMATIC_WARNING("Warning: Tractive System fails to discharge in %d ms.\n", TRACTIVE_SYSTEM_MAX_PERMITTED_DISCHARGE_TIME_MILLIS);
 			CubeCAN_Send(stateData->primary_can, GRCAN_Debugger, GRCAN_DEBUG_2_0, "TS-D-TLE", 8);
 		}
 
 		GRCAN_ACU_PRECHARGE_MSG message = {.set_ts_active = 0};
 		CubeCAN_Send(stateData->primary_can, GRCAN_ACU, GRCAN_ACU_PRECHARGE, &message, sizeof(message));
-		last_discharge_request_millis = millis_since_boot;
+		stateData->last_discharge_request_millis = millis_since_boot;
 	}
 }
