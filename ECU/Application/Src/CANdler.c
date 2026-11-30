@@ -149,7 +149,9 @@ void ECU_CAN_MessageHandler(ECU_StateData *state_data, GRCAN_BUS_ID bus_id, GRCA
 				break;
 			}
 			const GRCAN_INV_STATUS_1_MSG *inv_status_1 = (const GRCAN_INV_STATUS_1_MSG *)data;
-			UNUSED(inv_status_1);
+
+			int16_t motor_rpm = inv_status_1->motor_rpm;
+			state_data->vehicle_speed_mph = (float)motor_rpm * WHEEL_RPM_TO_MPH_RATIO / (NUM_MOTOR_POLE_PAIRS * GEAR_RATIO); //Confirm this
 			break;
 		case GRCAN_INV_STATUS_3:
 			if (data_length != sizeof(GRCAN_INV_STATUS_3_MSG)) {
