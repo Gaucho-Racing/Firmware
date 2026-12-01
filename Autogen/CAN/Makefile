@@ -1,27 +1,18 @@
 # Commands
-PERL = perl
+PYTHON = python3
 
 # Directories
 INC_DIR = Inc
-SRC_DIR = Src
-DOC_DIR = Doc
+PARSER_DIR = Parser
 
 # Files
-CANDO = $(DOC_DIR)/GRCAN.CANdo
-STRUCT_ID = $(INC_DIR)/GRCAN_MSG_DATA.h
-GR_ID = $(INC_DIR)/GRCAN_NODE_ID.h
-MSG_ID = $(INC_DIR)/GRCAN_MSG_ID.h
-CAN_ID = $(INC_DIR)/GRCAN_CUSTOM_ID.h
-BUS_ID = $(INC_DIR)/GRCAN_BUS_ID.h
-PRIMARY_DBC = $(DOC_DIR)/GRCAN_Primary.dbc
-DATA_DBC = $(DOC_DIR)/GRCAN_Data.dbc
-CHARGER_DBC = $(DOC_DIR)/GRCAN_Charger.dbc
-ALL_DBC = $(PRIMARY_DBC) $(DATA_DBC) $(CHARGER_DBC)
+SPEC = $(PARSER_DIR)/spec_gen.go
+HEADERS = $(addprefix $(INC_DIR)/,GRCAN_BUS_ID.h GRCAN_NODE_ID.h GRCAN_CUSTOM_ID.h GRCAN_MSG_ID.h GRCAN_MSG_DATA.h)
 
-.PHONY: all clean STRUCTparser CANparser DBCparser GRparser MSGparser BusParser
+.PHONY: all clean spec headers
 
-all: STRUCTparser CANparser DBCparser GRparser MSGparser BusParser
-	for file in $(STRUCT_ID) $(CAN_ID) $(ALL_DBC) $(GR_ID) $(MSG_ID) $(BUS_ID); do \
+all: spec headers
+	for file in $(SPEC) $(HEADERS); do \
 		if [ -f "$$file" ]; then \
 			echo "Successfully generated $$file"; \
 		else \
@@ -31,22 +22,10 @@ all: STRUCTparser CANparser DBCparser GRparser MSGparser BusParser
 	done
 
 clean:
-	rm -f $(STRUCT_ID) $(CAN_ID) $(ALL_DBC) $(GR_ID) $(MSG_ID) $(BUS_ID)
+	rm -f $(SPEC) $(HEADERS)
 
-STRUCTparser:
-	$(PERL) $(SRC_DIR)/$(@).pl $(CANDO) $(STRUCT_ID)
+spec:
+	$(PYTHON) $(PARSER_DIR)/GRCANparser.py
 
-CANparser:
-	$(PERL) $(SRC_DIR)/$(@).pl $(CANDO) $(CAN_ID)
-
-DBCparser:
-	$(PERL) $(SRC_DIR)/$(@).pl $(CANDO) $(DOC_DIR)/GRCAN.dbc
-
-GRparser:
-	$(PERL) $(SRC_DIR)/$(@).pl $(CANDO) $(GR_ID)
-
-MSGparser:
-	$(PERL) $(SRC_DIR)/$(@).pl $(CANDO) $(MSG_ID)
-
-BusParser:
-	$(PERL) $(SRC_DIR)/$(@).pl $(CANDO) $(BUS_ID)
+headers:
+	$(PYTHON) $(PARSER_DIR)/GRCANheaders.py

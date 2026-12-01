@@ -31,12 +31,13 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref }}
           token: ${{ env.GITHUB_PAT }}
 
-      - name: Setup Perl
-        uses: shogo82148/actions-setup-perl@eebc5c886de14ebbfcd2493d49a12007d2c30477 # v1.44.5
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          install-modules: |
-            Readonly
-            YAML::XS
+          python-version: "3.12"
+
+      - name: Install Python Dependencies
+        run: pip install -r Autogen/CAN/Parser/requirements.txt
 
       - name: Run CAN Parser
         run: |
@@ -69,4 +70,4 @@ jobs:
           default_author: github_actions
           message: "Automatic CANfigurator: Updated CAN files automatically"
           fetch: "false"
-          add: "--force Autogen/CAN/Inc/*.h Autogen/CAN/Doc/*.dbc"
+          add: "--force Autogen/CAN/Inc/*.h Autogen/CAN/Parser/spec_gen.go"

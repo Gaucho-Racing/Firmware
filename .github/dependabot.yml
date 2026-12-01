@@ -20,3 +20,22 @@ updates:
     commit-message:
       prefix: "Dependabot"
       include: "scope"
+  - package-ecosystem: "pip"
+    directory: "/Autogen/CAN/Parser"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "19:00"
+      timezone: "America/Los_Angeles"
+    assignees:
+      - "dchansen06"
+    groups:
+      pip-updates:
+        patterns:
+          - "*"
+    labels:
+      - "0 TRIAGE"
+      - "Small Fry"
+    commit-message:
+      prefix: "Dependabot"
+      include: "scope"
