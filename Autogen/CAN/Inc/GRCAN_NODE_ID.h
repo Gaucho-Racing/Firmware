@@ -4,10 +4,6 @@
 
 typedef enum {
 	GRCAN_ALL = 0x00,
-	GRCAN_Charger = 0x00,
-	GRCAN_DTI_Inv = 0x00,
-	GRCAN_EM = 0x00,
-	GRCAN_IMD = 0x00,
 	GRCAN_Debugger = 0x01,
 	GRCAN_CCU = 0x02,
 	GRCAN_ECU = 0x02,

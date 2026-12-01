@@ -4,18 +4,6 @@
 
 #include <stdint.h>
 
-/** UNUSED */
-typedef struct {
-	/** Unused (Byte 0) */
-	uint8_t unused;
-} GRCAN_UNUSED_MSG;
-
-/** Regen Buttons */
-typedef struct {
-	/** [Byte 0 / Bits 0-7] bit 0 (mask 0x01) left held. Bit 1 (mask 0x02) right held. Bits 2-7 Reserved (Byte 0) */
-	uint8_t button_flags;
-} GRCAN_REGEN_BUTTONS_MSG;
-
 /** Ping */
 typedef struct {
 	/** Time in millis (Byte 0) */
@@ -24,45 +12,17 @@ typedef struct {
 
 /** ECU Status 1 */
 typedef struct {
-	/** [Byte 0 / Bits 0-7] ECU state machine data
-0: GLV Off State
-1: GLV On State
-2: Precharge Engaged State
-3: Precharge Complete State
-4: Drive Active State
-5: TS Discharge State
-6-7: Reserved
-See diagram in StateMachine.h (Byte 0) */
+	/** [Byte 0 / Bits 0-7] ECU state machine data 0: GLV Off State 1: GLV On State 2: Precharge Engaged State 3: Precharge Complete State 4: Drive Active State 5: TS Discharge State 6-7: Reserved
+	 * See diagram in StateMachine.h (Byte 0) */
 	uint8_t ecu_state;
-	/** [Byte 1 / Bits 8-15] ECU ping targets
-8: ACU (1: OK, 0: Timeout)
-9: GR Inv (1: OK, 0: Timeout)
-10: Fan Ctrl 1 (1: OK, 0: Timeout)
-11: Fan Ctrl 2 (1: OK, 0: Timeout)
-12: Fan Ctrl 3 (1: OK, 0: Timeout)
-13: Dash Panel (1: OK, 0: Timeout)
-14: TCM (1: OK, 0: Timeout)
-15: DGPS (1: OK, 0: Timeout) (Byte 1) */
+	/** [Byte 1 / Bits 8-15] ECU ping targets 8: ACU (1: OK, 0: Timeout) 9: GR Inv (1: OK, 0: Timeout) 10: Fan Ctrl 1 (1: OK, 0: Timeout) 11: Fan Ctrl 2 (1: OK, 0: Timeout) 12: Fan Ctrl 3 (1: OK,
+	 * 0: Timeout) 13: Dash Panel (1: OK, 0: Timeout) 14: TCM (1: OK, 0: Timeout) 15: DGPS (1: OK, 0: Timeout) (Byte 1) */
 	uint8_t ping_group_1;
-	/** [Byte 2 / Bits 16-23] ECU ping targets
-16: Suspension FL (1: OK, 0: Timeout)
-17: Suspension FR (1: OK, 0: Timeout)
-18: Suspension RL (1: OK, 0: Timeout)
-19: Suspension RR (1: OK, 0: Timeout)
-20: InboardFloor FL (1: OK, 0: Timeout)
-21: InboardFloor FR (1: OK, 0: Timeout)
-22: InboardFloor RL (1: OK, 0: Timeout)
-23: InboardFloor RR (1: OK, 0: Timeout) (Byte 2) */
+	/** [Byte 2 / Bits 16-23] ECU ping targets 16: Suspension FL (1: OK, 0: Timeout) 17: Suspension FR (1: OK, 0: Timeout) 18: Suspension RL (1: OK, 0: Timeout) 19: Suspension RR (1: OK, 0:
+	 * Timeout) 20: InboardFloor FL (1: OK, 0: Timeout) 21: InboardFloor FR (1: OK, 0: Timeout) 22: InboardFloor RL (1: OK, 0: Timeout) 23: InboardFloor RR (1: OK, 0: Timeout) (Byte 2) */
 	uint8_t ping_group_2;
-	/** [Byte 3 / Bits 24-31] ECU ping targets
-24: TireTemp FL (1: OK, 0: Timeout)
-25: TireTemp FR (1: OK, 0: Timeout)
-26: TireTemp RL (1: OK, 0: Timeout)
-27: TireTemp RR (1: OK, 0: Timeout)
-28: BrakeTemp FL (1: OK, 0: Timeout)
-29: BrakeTemp FR (1: OK, 0: Timeout)
-30: BrakeTemp RL (1: OK, 0: Timeout)
-31: BrakeTemp RR (1: OK, 0: Timeout) (Byte 3) */
+	/** [Byte 3 / Bits 24-31] ECU ping targets 24: TireTemp FL (1: OK, 0: Timeout) 25: TireTemp FR (1: OK, 0: Timeout) 26: TireTemp RL (1: OK, 0: Timeout) 27: TireTemp RR (1: OK, 0: Timeout) 28:
+	 * BrakeTemp FL (1: OK, 0: Timeout) 29: BrakeTemp FR (1: OK, 0: Timeout) 30: BrakeTemp RL (1: OK, 0: Timeout) 31: BrakeTemp RR (1: OK, 0: Timeout) (Byte 3) */
 	uint8_t ping_group_3;
 	/** Determines the forward current based on a mapping (0 = 50A, 1 = 100A, 2 = 200A, 3 = 300A, 4 = 325A, >4 invalid) Determines the regen current based on a mapping (0 = 0A, 1 = 15A, 2 = 30A, 3
 	 * = 45A, 4 = 60A, 5 = 75A, 6 = 90A, 7 = 105A, 8 = 120A, >8 invalid) (Byte 4) */
@@ -93,12 +53,7 @@ typedef struct {
 	uint16_t rl_wheel_rpm;
 	/** RR Wheel RPM (Byte 2) */
 	uint16_t rr_wheel_rpm;
-	/** [Byte 4 / Bits 32-39]
-0: BMS OK
-1: IMD OK
-2: BSPD OK
-3: Software OK
-4-7: Reserved (Byte 4) */
+	/** [Byte 4 / Bits 32-39] 0: BMS OK 1: IMD OK 2: BSPD OK 3: Software OK 4-7: Reserved (Byte 4) */
 	uint8_t relay_states;
 } GRCAN_ECU_STATUS_3_MSG;
 
@@ -128,22 +83,10 @@ typedef struct {
 	uint8_t min_cell_voltage;
 	/** Hottest cell in accumulator (Byte 4) */
 	uint8_t max_cell_temp;
-	/** [Byte 5 / Bits 40-47]
-40: Over Temp (>60C)
-41: Over Voltage (>4.2V/cell)
-42: Under Volt (<2.5V/cell)
-43: Over Current (Discharge)
-44: Under Current (Chg)
-45: 20V GLV Warning
-46: 12V Supply Warning
-47: SDC Warning (Byte 5) */
+	/** [Byte 5 / Bits 40-47] 40: Over Temp (>60C) 41: Over Voltage (>4.2V/cell) 42: Under Volt (<2.5V/cell) 43: Over Current (Discharge) 44: Under Current (Chg) 45: 20V GLV Warning 46: 12V Supply
+	 * Warning 47: SDC Warning (Byte 5) */
 	uint8_t status_flags;
-	/** [Byte 6 / Bits 48-55]
-55: Precharge Timeout
-54: IR- / Precharge State (0:Open, 1:Closed)
-53: IR+ State (0:Open, 1:Closed)
-52: Software Latch (0:Open, 1:Closed)
-48-51: Reserved (Byte 6) */
+	/** [Byte 6 / Bits 48-55] 55: Precharge Timeout 54: IR- / Precharge State (0:Open, 1:Closed) 53: IR+ State (0:Open, 1:Closed) 52: Software Latch (0:Open, 1:Closed) 48-51: Reserved (Byte 6) */
 	uint8_t precharge_latch_flags;
 } GRCAN_ACU_STATUS_2_MSG;
 
@@ -221,6 +164,20 @@ typedef struct {
 	} cells[32];
 } GRCAN_ACU_CELL_DATA_5_MSG;
 
+/** DC DC Status */
+typedef struct {
+	/** ~20v for LV (LV only. Send 0 for HV) (Byte 0) */
+	uint16_t input_voltage;
+	/** ~12v for LV and ~20v for HV (Byte 2) */
+	uint16_t output_voltage;
+	/** Input current (LV only. Send 0 for HV) (Byte 4) */
+	uint8_t input_current;
+	/** Output current (Byte 5) */
+	uint8_t output_current;
+	/** Temp of DC-DC converter (Byte 6) */
+	uint8_t dc_dc_temp;
+} GRCAN_DC_DC_STATUS_MSG;
+
 /** Inv Status 1 */
 typedef struct {
 	/** 0.01 * current, int16_t (Byte 0) */
@@ -248,6 +205,7 @@ typedef struct {
 	/** TS above set max voltage, TS below set min voltage, Inv over set max temp, Motor over set max temp, Mosfet or mosfet drive error, Encoder communication or calc error, CAN message error or
 	 * timeout (Byte 1) */
 	uint8_t fault_bits;
+	uint8_t reserved;
 } GRCAN_INV_STATUS_3_MSG;
 
 /** Inv Config */
@@ -294,114 +252,17 @@ typedef struct {
 
 /** Dash Status */
 typedef struct {
-	/** [Byte 0 / Bits 0-7]
-0-3: Reserved
-4: RTD Off
-5: TS Off
-6: RTD On
-7: TS On (Byte 0) */
+	/** [Byte 0 / Bits 0-7] 0-3: Reserved 4: RTD Off 5: TS Off 6: RTD On 7: TS On (Byte 0) */
 	uint8_t button_flags;
-	/** [Byte 1 / Bits 8-15]
-0-5: Reserved
-6: IMD
-7: BMS (Byte 1) */
+	/** [Byte 1 / Bits 8-15] 0-5: Reserved 6: IMD 7: BMS (Byte 1) */
 	uint8_t led_flags;
 } GRCAN_DASH_STATUS_MSG;
 
 /** Dash Config */
 typedef struct {
-	/** [Byte 0 / Bits 0-7]
-0: BSPD led
-1: IMD led
-2: BMS led
-3: BSPD latch
-4: IMD latch
-5: BMS latch
-6-7: Reserved (Byte 0) */
+	/** [Byte 0 / Bits 0-7] 0: BSPD led 1: IMD led 2: BMS led 3: BSPD latch 4: IMD latch 5: BMS latch 6-7: Reserved (Byte 0) */
 	uint8_t led_latch_flags;
 } GRCAN_DASH_CONFIG_MSG;
-
-/** ECU Analog Data */
-typedef struct {
-	/** 4-20 mA signal (Byte 0) */
-	uint16_t bspd_signal;
-	/** 4-20 mA signal (Byte 2) */
-	uint16_t bse_signal;
-	/** 4-20 mA signal (Byte 4) */
-	uint16_t apps_1_signal;
-	/** 4-20 mA signal (Byte 6) */
-	uint16_t apps_2_signal;
-	/** 4-20 mA signal (Byte 8) */
-	uint16_t brakeline_f_signal;
-	/** 4-20 mA signal (Byte 10) */
-	uint16_t brakeline_r_signal;
-	/** 4-20 mA signal (Byte 12) */
-	uint16_t steering_angle_signal;
-	/** 4-20 mA signal (Byte 14) */
-	uint16_t aux_signal;
-	/** 0-100% percentage (Byte 16) */
-	uint16_t acc_pedal_travel;
-	/** Pressure (Byte 18) */
-	uint16_t brake_pedal_pressure;
-} GRCAN_ECU_ANALOG_DATA_MSG;
-
-/** GPS LAT */
-typedef struct {
-	/** lattitude (Byte 0) */
-	uint8_t lat;
-} GRCAN_GPS_LAT_MSG;
-
-/** GPS LON */
-typedef struct {
-	/** longitude (Byte 0) */
-	uint8_t lon;
-} GRCAN_GPS_LON_MSG;
-
-/** GPS ALT */
-typedef struct {
-	/** altitude (Byte 0) */
-	uint8_t alt;
-} GRCAN_GPS_ALT_MSG;
-
-/** GPS PX */
-typedef struct {
-	/** Byte 0 (Byte 0) */
-	uint16_t theta;
-	/** Byte 2 (Byte 2) */
-	uint16_t acc;
-	/** Byte 4 (Byte 4) */
-	uint32_t status;
-} GRCAN_GPS_PX_MSG;
-
-/** GPS QY */
-typedef struct {
-	/** Byte 0 (Byte 0) */
-	uint16_t theta;
-	/** Byte 2 (Byte 2) */
-	uint16_t acc;
-	/** Byte 4 (Byte 4) */
-	uint32_t status;
-} GRCAN_GPS_QY_MSG;
-
-/** GPS RZ */
-typedef struct {
-	/** Byte 0 (Byte 0) */
-	uint16_t theta;
-	/** Byte 2 (Byte 2) */
-	uint16_t acc;
-	/** Byte 4 (Byte 4) */
-	uint32_t status;
-} GRCAN_GPS_RZ_MSG;
-
-/** UVW DGPS */
-typedef struct {
-	/** U (Byte 0) */
-	uint16_t dgps_u;
-	/** V (Byte 2) */
-	uint16_t dgps_v;
-	/** W (Byte 4) */
-	uint16_t dgps_w;
-} GRCAN_UVW_DGPS_MSG;
 
 /** ECU Pinging RTT */
 typedef struct {
@@ -454,6 +315,129 @@ typedef struct {
 	/** Round trip time (Byte 23) */
 	uint8_t dgps_rtt;
 } GRCAN_ECU_PINGING_RTT_MSG;
+
+/** ECU Analog Data */
+typedef struct {
+	/** 4-20 mA signal (Byte 0) */
+	uint16_t bspd_signal;
+	/** 4-20 mA signal (Byte 2) */
+	uint16_t bse_signal;
+	/** 4-20 mA signal (Byte 4) */
+	uint16_t apps_1_signal;
+	/** 4-20 mA signal (Byte 6) */
+	uint16_t apps_2_signal;
+	/** 4-20 mA signal (Byte 8) */
+	uint16_t brakeline_f_signal;
+	/** 4-20 mA signal (Byte 10) */
+	uint16_t brakeline_r_signal;
+	/** 4-20 mA signal (Byte 12) */
+	uint16_t steering_angle_signal;
+	/** 4-20 mA signal (Byte 14) */
+	uint16_t aux_signal;
+	/** 0-100% percentage (Byte 16) */
+	uint16_t acc_pedal_travel;
+	/** Pressure (Byte 18) */
+	uint16_t brake_pedal_pressure;
+} GRCAN_ECU_ANALOG_DATA_MSG;
+
+/** ECU Config */
+typedef struct {
+	/** Delay for which to consider pings timed out (Byte 0) */
+	uint8_t ping_timeout_delay;
+	/** Minimum brake f psi for which to consider the brakes pressed (Byte 1) */
+	uint8_t brake_f_min;
+	/** Minimum brake r psi for which to consider the brakes pressed (Byte 2) */
+	uint8_t brake_r_min;
+	/** Minimum brake bse psi for which to consider the brakes pressed (Byte 3) */
+	uint8_t brake_bse_min;
+	/** Minimum value that the APPS 1 sensor is expected to read (Byte 4) */
+	uint8_t apps_1_min;
+	/** Minimum value that the APPS 2 sensor is expected to read (Byte 5) */
+	uint8_t apps_2_min;
+	/** Maximum value that the APPS 1 sensor is expected to read (Byte 6) */
+	uint8_t apps_1_max;
+	/** Maximum value that the APPS 2 sensor is expected to read (Byte 7) */
+	uint8_t apps_2_max;
+	/** Percentage deadzone of the APPS for which to not consider the pedals to have traveled (Byte 8) */
+	uint8_t apps_deadzone;
+	/** Minimum acceptable BMS sense value such that the BMS is not considered in failure (Byte 9) */
+	uint8_t bms_min_threshold;
+	/** Maximum acceptable BMS sense value such that the BMS is not considered in failure (Byte 10) */
+	uint8_t bms_max_threshold;
+	/** Minimum acceptable IMD sense value such that the BMS is not considered in failure (Byte 11) */
+	uint8_t imd_min_threshold;
+	/** Maximum acceptable IMD sense value such that the BMS is not considered in failure (Byte 12) */
+	uint8_t imd_max_threshold;
+	/** Minimum acceptable BSPD sense value such that the BMS is not considered in failure (Byte 13) */
+	uint8_t bspd_min_threshold;
+	/** Maximum acceptable BSPD sense value such that the BMS is not considered in failure (Byte 14) */
+	uint8_t bspd_max_threshold;
+	/** Maximum acceptable time to remain precharging before discharging (Byte 15) */
+	uint8_t max_precharge_time;
+	/** TBD (Byte 16) */
+	uint8_t regen_strength;
+	/** Enable or disable regenerative braking (Byte 17) */
+	uint8_t enable_regen;
+	uint16_t reserved;
+} GRCAN_ECU_CONFIG_MSG;
+
+/** UVW DGPS */
+typedef struct {
+	/** U (Byte 0) */
+	uint16_t dgps_u;
+	/** V (Byte 2) */
+	uint16_t dgps_v;
+	/** W (Byte 4) */
+	uint16_t dgps_w;
+} GRCAN_UVW_DGPS_MSG;
+
+/** GPS LAT */
+typedef struct {
+	/** lattitude (Byte 0) */
+	uint64_t lat;
+} GRCAN_GPS_LAT_MSG;
+
+/** GPS LON */
+typedef struct {
+	/** longitude (Byte 0) */
+	uint64_t lon;
+} GRCAN_GPS_LON_MSG;
+
+/** GPS ALT */
+typedef struct {
+	/** altitude (Byte 0) */
+	uint64_t alt;
+} GRCAN_GPS_ALT_MSG;
+
+/** GPS PX */
+typedef struct {
+	/** Byte 0 (Byte 0) */
+	uint16_t theta;
+	/** Byte 2 (Byte 2) */
+	uint16_t acc;
+	/** Byte 4 (Byte 4) */
+	uint32_t status;
+} GRCAN_GPS_PX_MSG;
+
+/** GPS QY */
+typedef struct {
+	/** Byte 0 (Byte 0) */
+	uint16_t theta;
+	/** Byte 2 (Byte 2) */
+	uint16_t acc;
+	/** Byte 4 (Byte 4) */
+	uint32_t status;
+} GRCAN_GPS_QY_MSG;
+
+/** GPS RZ */
+typedef struct {
+	/** Byte 0 (Byte 0) */
+	uint16_t theta;
+	/** Byte 2 (Byte 2) */
+	uint16_t acc;
+	/** Byte 4 (Byte 4) */
+	uint32_t status;
+} GRCAN_GPS_RZ_MSG;
 
 /** Tire Temp Frame 0 */
 typedef struct {
@@ -2091,12 +2075,14 @@ typedef struct {
 typedef struct {
 	/** Brake rotor Temp (Byte 0) */
 	uint16_t temp;
+	uint8_t reserved[14];
 } GRCAN_BRAKE_TEMP_MSG;
 
 /** Wheel Speed */
 typedef struct {
 	/** Wheel speed rpm (Byte 0) */
 	uint16_t speed;
+	uint8_t reserved[14];
 } GRCAN_WHEEL_SPEED_MSG;
 
 /** Suspension IMU Mag Data */
@@ -2125,10 +2111,6 @@ typedef struct {
 	uint16_t mag_angle;
 	/** Magnetic encoder turns (Byte 22) */
 	uint16_t mag_turns;
-	/** Magnetic encoder status (Byte 24) */
-	uint8_t mag_status;
-	/** Reserved (Byte 25) */
-	uint16_t reserved;
 } GRCAN_SUSPENSION_IMU_MAG_DATA_MSG;
 
 /** InboardFloor IMU ToF Data */
@@ -2165,65 +2147,8 @@ typedef struct {
 	uint16_t number_of_spad;
 	/** Time-of-flight sigma (Byte 29) */
 	uint16_t sigma_mm;
-	/** Byte 31 (Byte 31) */
 	uint8_t reserved;
 } GRCAN_INBOARDFLOOR_IMU_TOF_DATA_MSG;
-
-/** ECU Config */
-typedef struct {
-	/** Delay for which to consider pings timed out (Byte 0) */
-	uint8_t ping_timeout_delay;
-	/** Minimum brake f psi for which to consider the brakes pressed (Byte 1) */
-	uint8_t brake_f_min;
-	/** Minimum brake r psi for which to consider the brakes pressed (Byte 2) */
-	uint8_t brake_r_min;
-	/** Minimum brake bse psi for which to consider the brakes pressed (Byte 3) */
-	uint8_t brake_bse_min;
-	/** Minimum value that the APPS 1 sensor is expected to read (Byte 4) */
-	uint8_t apps_1_min;
-	/** Minimum value that the APPS 2 sensor is expected to read (Byte 5) */
-	uint8_t apps_2_min;
-	/** Maximum value that the APPS 1 sensor is expected to read (Byte 6) */
-	uint8_t apps_1_max;
-	/** Maximum value that the APPS 2 sensor is expected to read (Byte 7) */
-	uint8_t apps_2_max;
-	/** Percentage deadzone of the APPS for which to not consider the pedals to have traveled (Byte 8) */
-	uint8_t apps_deadzone;
-	/** Minimum acceptable BMS sense value such that the BMS is not considered in failure (Byte 9) */
-	uint8_t bms_min_threshold;
-	/** Maximum acceptable BMS sense value such that the BMS is not considered in failure (Byte 10) */
-	uint8_t bms_max_threshold;
-	/** Minimum acceptable IMD sense value such that the BMS is not considered in failure (Byte 11) */
-	uint8_t imd_min_threshold;
-	/** Maximum acceptable IMD sense value such that the BMS is not considered in failure (Byte 12) */
-	uint8_t imd_max_threshold;
-	/** Minimum acceptable BSPD sense value such that the BMS is not considered in failure (Byte 13) */
-	uint8_t bspd_min_threshold;
-	/** Maximum acceptable BSPD sense value such that the BMS is not considered in failure (Byte 14) */
-	uint8_t bspd_max_threshold;
-	/** Maximum acceptable time to remain precharging before discharging (Byte 15) */
-	uint8_t max_precharge_time;
-	/** TBD (Byte 16) */
-	uint8_t regen_strength;
-	/** Enable or disable regenerative braking (Byte 17) */
-	uint8_t enable_regen;
-	/** Reserved (Byte 18) */
-	uint16_t reserved;
-} GRCAN_ECU_CONFIG_MSG;
-
-/** DC-DC Status */
-typedef struct {
-	/** ~20v for LV (LV only. Send 0 for HV) (Byte 0) */
-	uint16_t input_voltage;
-	/** ~12v for LV and ~20v for HV (Byte 2) */
-	uint16_t output_voltage;
-	/** Input current (LV only. Send 0 for HV) (Byte 4) */
-	uint8_t input_current;
-	/** Output current (Byte 5) */
-	uint8_t output_current;
-	/** Temp of DC-DC converter (Byte 6) */
-	uint8_t dc_dc_temp;
-} GRCAN_DC_DC_STATUS_MSG;
 
 /** RTD Light Ctrl */
 typedef struct {
@@ -2234,5 +2159,11 @@ typedef struct {
 	/** Intensity of the blue channel on the RTD button dash light ONLY when in GLV On, ignored otherwise (Byte 2) */
 	uint8_t blue;
 } GRCAN_RTD_LIGHT_CTRL_MSG;
+
+/** Regen Buttons */
+typedef struct {
+	/** [Byte 0 / Bits 0-7] bit 0 (mask 0x01) left held. Bit 1 (mask 0x02) right held. Bits 2-7 Reserved (Byte 0) */
+	uint8_t button_flags;
+} GRCAN_REGEN_BUTTONS_MSG;
 
 #endif
