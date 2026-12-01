@@ -54,6 +54,8 @@ jobs:
 
       - name: Validate Configuration Files
         uses: Boeing/validate-configs-action@7edeb39b37de8e4717626d9ce7386bd34cc25864 # v2.0.0
+        with:
+          exclude-dirs: ".git"
 
   perllinter:
     name: Perl Linter
