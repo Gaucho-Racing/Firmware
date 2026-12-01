@@ -70,6 +70,8 @@ typedef enum {
 	GRCAN_INBOARDFLOOR_IMU_TOF_DATA = 0x052,
 	GRCAN_RTD_LIGHT_CTRL = 0x053,
 	GRCAN_REGEN_BUTTONS = 0x05F,
+	/** Not a message. Keeps GRCAN_MSG_ID wide enough for any 12-bit MSG ID under -fshort-enums */
+	GRCAN_UNUSED = 0xFFF,
 } GRCAN_MSG_ID;
 
 #endif // CAN_MSG_IDS_H
