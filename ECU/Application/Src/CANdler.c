@@ -150,7 +150,7 @@ void ECU_CAN_MessageHandler(ECU_StateData *state_data, GRCAN_BUS_ID bus_id, GRCA
 			}
 			const GRCAN_INV_STATUS_1_MSG *inv_status_1 = (const GRCAN_INV_STATUS_1_MSG *)data;
 
-			int16_t motor_rpm = inv_status_1->motor_rpm;
+			int16_t motor_rpm = inv_status_1->motor_rpm - 32768; //Output motor eRPM map equation: x - 32768
 			state_data->vehicle_speed_mph = (float)motor_rpm * WHEEL_RPM_TO_MPH_RATIO / (NUM_MOTOR_POLE_PAIRS * GEAR_RATIO); //Confirm this
 			break;
 		case GRCAN_INV_STATUS_3:
