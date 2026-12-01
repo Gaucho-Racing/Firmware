@@ -105,9 +105,10 @@ def padding(end, length, seen):  # fills the rest of the frame, so firmware can 
     if gap <= 0:
         return ''
     field = unique('reserved', seen)
+    comment = f'\t{doc(f"Reserved (Byte {end})")}\n'
     if gap in (1, 2, 4, 8) and end % gap == 0:
-        return f'\t{c_type(gap * 8)} {field};\n'
-    return f'\tuint8_t {field}[{gap}];\n'
+        return f'{comment}\t{c_type(gap * 8)} {field};\n'
+    return f'{comment}\tuint8_t {field}[{gap}];\n'
 
 
 def unique(field, seen):  # a repeated name gets _1, _2, ... like the Perl parser did
