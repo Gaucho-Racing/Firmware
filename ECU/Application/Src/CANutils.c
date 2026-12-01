@@ -120,11 +120,9 @@ void SendECUConfigOverCAN(const ECU_StateData *stateData)
 					.imd_max_threshold = (uint8_t)(stateData->imd_max_thresh * 20.0f),
 					.bspd_min_threshold = (uint8_t)(stateData->bspd_min_thresh * 20.0f),
 					.bspd_max_threshold = (uint8_t)(stateData->bspd_max_thresh * 20.0f),
-					.max_precharge_time = (uint8_t)(stateData->max_precharge_time_ms / 10),
+					.max_precharge_time = (uint8_t)(stateData->max_precharge_time_ms / 10)};
 					//.regen_strength = (uint8_t)(stateData->regen_strength * 10),
 					//.enable_regen = stateData->enable_regen};
 
-	CubeCAN_Send(ECU_GetCANHandle(GRCAN_BUS_DATA), GRCAN_TCM, GRCAN_ECU_CONFIG, &message, sizeof(message));
+	CubeCAN_Send(stateData->data_can, GRCAN_TCM, GRCAN_ECU_CONFIG, &message, sizeof(message));
 }
-
-
