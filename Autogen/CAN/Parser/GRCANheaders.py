@@ -1,7 +1,7 @@
 # bus_id()     GRCAN_BUS_ID.h: every bus, by ID
 # node_id()    GRCAN_NODE_ID.h: every GR node, by GRID. Third-party nodes have no GRID, so they're left out
 # custom_id()  GRCAN_CUSTOM_ID.h: the CAN ID of every third-party message, by name
-# msg_id()     GRCAN_MSG_ID.h: the MSG ID of every GR message, by MSG ID
+# msg_id()     GRCAN_MSG_ID.h: the MSG ID of every GR message, by MSG ID, then GRCAN_UNUSED to keep the enum 12 bits wide
 # msg_data()   GRCAN_MSG_DATA.h: one struct per GR message, by MSG ID. Debug messages hold text, so they're left out
 # msg_struct() renders one message's struct. Signals that start in the same byte share one field
 # cell_count() tells how many cells a Cell Data message holds, and checks they're packed as an array
@@ -21,6 +21,7 @@ from pathlib import Path
 from GRCANparser import check, validate
 
 INC_DIR = Path(__file__).resolve().parents[1] / 'Inc'
+MSG_ID_MAX = 0xFFF  # MSG IDs are 12 bits
 DEBUG = re.compile(r'Debug(_2_0|_FD)?')
 CELL = re.compile(r'Cell_(\d+)_(Voltage|Temp)')
 
@@ -50,7 +51,11 @@ def custom_id(spec):
 
 def msg_id(spec):
     gr_messages = sorted((message['MsgID'], name) for name, message in spec['Messages'].items() if message['MsgID'] is not None)
-    return enum('CAN Message IDs', 'CAN_MSG_IDS_H', 'GRCAN_MSG_ID', [f'GRCAN_{name.upper()} = 0x{msg_id:03X},' for msg_id, name in gr_messages])
+    entries = [f'GRCAN_{name.upper()} = 0x{msg_id:03X},' for msg_id, name in gr_messages]
+    check(all(msg_id != MSG_ID_MAX for msg_id, _ in gr_messages), f'0x{MSG_ID_MAX:03X}', 'this MSG ID is reserved for GRCAN_UNUSED')
+    # Firmware builds with -fshort-enums and stores MSG IDs in 12-bit fields (CubeCAN_Identifier), so the enum must reach 0xFFF
+    entries += [doc('Not a message. Keeps GRCAN_MSG_ID wide enough for any 12-bit MSG ID under -fshort-enums'), f'GRCAN_UNUSED = 0x{MSG_ID_MAX:03X},']
+    return enum('CAN Message IDs', 'CAN_MSG_IDS_H', 'GRCAN_MSG_ID', entries)
 
 
 def msg_data(spec):
