@@ -33,16 +33,6 @@ CubeCAN_Handle *ECU_GetCANHandle(GRCAN_BUS_ID bus)
 	}
 }
 
-HAL_StatusTypeDef ECU_CAN_Send(GRCAN_BUS_ID bus, GRCAN_NODE_ID destNode, GRCAN_MSG_ID messageID, const void *data, uint8_t size)
-{
-	CubeCAN_Handle *handle = ECU_GetCANHandle(bus);
-	if (handle == NULL) {
-		LOGOMATIC_ERROR("CAN: no handle for bus %d\n", bus);
-		return HAL_ERROR;
-	}
-
-	return CubeCAN_Send(handle, destNode, messageID, data, size);
-}
 
 HAL_StatusTypeDef ECU_CAN_Send_DTI(GRCAN_CUSTOM_ID msgID, const void *data, uint8_t size)
 {
@@ -123,16 +113,16 @@ void SendECUConfigOverCAN(const ECU_StateData *stateData)
 					.apps_2_min = (uint8_t)(stateData->apps_2_min / 10.0f),
 					.apps_1_max = (uint8_t)(stateData->apps_1_max / 10.0f),
 					.apps_2_max = (uint8_t)(stateData->apps_2_max / 10),
-					.apps_deadzone = (uint8_t)(stateData->apps_deadzone * 25.5f),
+					//.apps_deadzone = (uint8_t)(stateData->apps_deadzone * 25.5f),
 					.bms_min_threshold = (uint8_t)(stateData->bms_min_thresh * 20.0f),
 					.bms_max_threshold = (uint8_t)(stateData->bms_max_thresh * 20.0f),
 					.imd_min_threshold = (uint8_t)(stateData->imd_min_thresh * 20.0f),
 					.imd_max_threshold = (uint8_t)(stateData->imd_max_thresh * 20.0f),
 					.bspd_min_threshold = (uint8_t)(stateData->bspd_min_thresh * 20.0f),
 					.bspd_max_threshold = (uint8_t)(stateData->bspd_max_thresh * 20.0f),
-					.max_precharge_time = (uint8_t)(stateData->max_precharge_time_ms / 10),
-					.regen_strength = (uint8_t)(stateData->regen_strength * 10),
-					.enable_regen = stateData->enable_regen};
+					.max_precharge_time = (uint8_t)(stateData->max_precharge_time_ms / 10)};
+					//.regen_strength = (uint8_t)(stateData->regen_strength * 10),
+					//.enable_regen = stateData->enable_regen};
 
-	CubeCAN_Send(ECU_GetCANHandle(GRCAN_BUS_DATA), GRCAN_TCM, GRCAN_ECU_CONFIG, &message, sizeof(message));
+	CubeCAN_Send(stateData->data_can, GRCAN_TCM, GRCAN_ECU_CONFIG, &message, sizeof(message));
 }
