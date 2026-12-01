@@ -187,34 +187,6 @@ void ECU_CAN_MessageHandler(ECU_StateData *state_data, GRCAN_BUS_ID bus_id, GRCA
 			}
 
 			break;
-
-		case GRCAN_ECU_CONFIG:
-			if (data_length != sizeof(GRCAN_ECU_CONFIG_MSG)) {
-				ReportBadMessageLength(bus_id, msg_id, sender_id);
-				break;
-			}
-			const GRCAN_ECU_CONFIG_MSG *ecu_config = (const GRCAN_ECU_CONFIG_MSG *)data;
-			state_data->ping_timeout_delay_ms = ecu_config->ping_timeout_delay * 10;
-			state_data->brake_f_min = ecu_config->brake_f_min * 25;
-			state_data->brake_r_min = ecu_config->brake_r_min * 25;
-			state_data->brake_bse_min = ecu_config->brake_bse_min * 25;
-			state_data->apps_1_min = ecu_config->apps_1_min * 10;
-			state_data->apps_2_min = ecu_config->apps_2_min * 10;
-			state_data->apps_1_max = ecu_config->apps_1_max * 10;
-			state_data->apps_2_max = ecu_config->apps_2_max * 10;
-			state_data->apps_deadzone = ecu_config->apps_deadzone / 25.5f;
-			state_data->bms_min_thresh = ecu_config->bms_min_threshold / 20.0f;
-			state_data->bms_max_thresh = ecu_config->bms_max_threshold / 20.0f;
-			state_data->imd_min_thresh = ecu_config->imd_min_threshold / 20.0f;
-			state_data->imd_max_thresh = ecu_config->imd_max_threshold / 20.0f;
-			state_data->bspd_min_thresh = ecu_config->bspd_min_threshold / 20.0f;
-			state_data->bspd_max_thresh = ecu_config->bspd_max_threshold / 20.0f;
-			state_data->max_precharge_time_ms = ecu_config->max_precharge_time * 10;
-			state_data->regen_strength = ecu_config->regen_strength / 10.0f;
-			state_data->enable_regen = ecu_config->enable_regen;
-
-			break;
-
 		default:
 			ReportUnhandledMessage(bus_id, msg_id, sender_id);
 			break;
