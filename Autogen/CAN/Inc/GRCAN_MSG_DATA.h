@@ -205,6 +205,7 @@ typedef struct {
 	/** TS above set max voltage, TS below set min voltage, Inv over set max temp, Motor over set max temp, Mosfet or mosfet drive error, Encoder communication or calc error, CAN message error or
 	 * timeout (Byte 1) */
 	uint8_t fault_bits;
+	/** Reserved (Byte 2) */
 	uint8_t reserved;
 } GRCAN_INV_STATUS_3_MSG;
 
@@ -378,6 +379,7 @@ typedef struct {
 	uint8_t regen_strength;
 	/** Enable or disable regenerative braking (Byte 17) */
 	uint8_t enable_regen;
+	/** Reserved (Byte 18) */
 	uint16_t reserved;
 } GRCAN_ECU_CONFIG_MSG;
 
@@ -2075,6 +2077,7 @@ typedef struct {
 typedef struct {
 	/** Brake rotor Temp (Byte 0) */
 	uint16_t temp;
+	/** Reserved (Byte 2) */
 	uint8_t reserved[14];
 } GRCAN_BRAKE_TEMP_MSG;
 
@@ -2082,6 +2085,7 @@ typedef struct {
 typedef struct {
 	/** Wheel speed rpm (Byte 0) */
 	uint16_t speed;
+	/** Reserved (Byte 2) */
 	uint8_t reserved[14];
 } GRCAN_WHEEL_SPEED_MSG;
 
@@ -2147,6 +2151,7 @@ typedef struct {
 	uint16_t number_of_spad;
 	/** Time-of-flight sigma (Byte 29) */
 	uint16_t sigma_mm;
+	/** Reserved (Byte 31) */
 	uint8_t reserved;
 } GRCAN_INBOARDFLOOR_IMU_TOF_DATA_MSG;
 
