@@ -53,7 +53,7 @@ jobs:
           fetch-depth: 1
 
       - name: Validate Configuration Files
-        uses: Boeing/validate-configs-action@7edeb39b37de8e4717626d9ce7386bd34cc25864 # v2.0.0
+        uses: Boeing/validate-configs-action@8e9afdf9f182071ad96ab13ad12dc3293174072a # v3.0.1
         with:
           exclude-dirs: ".git,.devcontainer"
 
