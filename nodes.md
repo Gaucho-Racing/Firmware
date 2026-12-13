@@ -6,9 +6,10 @@
 | ECU                 | &check;     | &cross;      | &check;  | `0x02` |
 | CCU                 | &cross;     | &check;      | &cross;  | `0x02` |
 | ACU                 | &check;     | &check;      | &check;  | `0x03` |
-| Dash Panel          | &check;     | &cross;      | &cross;  | `0x04` |
-| Steering Wheel      | &check;     | &cross;      | &cross;  | `0x05` |
-| GR Inverter         | &check;     | &cross;      | &cross;  | `0x06` |
+| PSC                 | &check;     | &cross;      | &cross;  | `0x04` |
+| Dash Panel          | &check;     | &cross;      | &cross;  | `0x05` |
+| Steering Wheel      | &check;     | &cross;      | &cross;  | `0x06` |
+| GR Inverter         | &check;     | &cross;      | &cross;  | `0x07` |
 | GLVPD 1             | &check;     | &cross;      | &cross;  | `0x10` |
 | GLVPD 2             | &check;     | &cross;      | &cross;  | `0x11` |
 | GLVPD 3             | &check;     | &cross;      | &cross;  | `0x12` |
@@ -27,6 +28,7 @@
 | Outboard Node 2 RL  | &cross;     | &cross;      | &check;  | `0x2E` |
 | Outboard Node 3 RR  | &cross;     | &cross;      | &check;  | `0x2F` |
 | TCM                 | &check;     | &cross;      | &check;  | `0x30` |
+| Radio               | &check;     | &cross;      | &cross;  | `0x31` |
 | ALL                 | &check;     | &check;      | &check;  | `0xFF` |
 | DTI Inverter        | &check;     | &cross;      | &cross;  | N/A    |
 | Charger             | &cross;     | &check;      | &cross;  | N/A    |
