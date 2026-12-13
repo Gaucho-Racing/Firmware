@@ -22,18 +22,15 @@ int main(void)
 				const uint16_t msg_id = test_msg_ids[i];
 				const uint8_t rx_node = test_rx_nodes[j];
 				const uint8_t tx_node = test_tx_nodes[k];
-
 				const uint32_t raw_id = construct_id(tx_node, msg_id, rx_node);
 				const CubeCAN_Identifier cubecan_id = {
 				    .tx_node_id = (GRCAN_NODE_ID)tx_node,
 				    .msg_id = (GRCAN_MSG_ID)msg_id,
 				    .rx_node_id = (GRCAN_NODE_ID)rx_node,
 				};
-
 				assert(raw_id == cubecan_id.raw_id && "ID and CubeCAN_Identifier raw_id must match exactly");
 				assert((raw_id & 0x0FFFFFFFU) == (cubecan_id.raw_id & 0x0FFFFFFFU) && "Lower 28 bits must match identically");
 				assert((raw_id >> 28U) == 0U && "Upper 4 bits (bits 31..28) must be zero");
-
 				const CubeCAN_Identifier decoded = {.raw_id = raw_id};
 				assert(decoded.tx_node_id == tx_node && "Decoded tx_node_id must preserve 8-bit sourceNode");
 				assert(decoded.msg_id == msg_id && "Decoded msg_id must preserve 12-bit messageID");
@@ -45,20 +42,15 @@ int main(void)
 				    .rx_callback = NULL,
 				    .sending_node_id = (GRCAN_NODE_ID)tx_node,
 				};
-
 				CubeCAN_TestHal_Reset();
 				CubeCAN_Handle *handle = CubeCAN_Entrance(&can, &config);
 				assert(handle != NULL && "Entrance should return a valid handle");
-
 				uint8_t payload = 0x5AU;
-
 				assert(CubeCAN_Send(handle, (GRCAN_NODE_ID)rx_node, (GRCAN_MSG_ID)msg_id, &payload, sizeof(payload)) == HAL_OK && "CubeCAN_Send should queue message");
 				CubeCAN_Tick();
-
 				assert(cubecan_test_hal.tx_count == 1U && "Tick should transmit one frame");
 				const uint32_t expected_id = construct_id((uint8_t)tx_node, (uint16_t)msg_id, (uint8_t)rx_node);
 				assert(cubecan_test_hal.tx_headers[0].Identifier == expected_id && "Transmitted FDCAN Identifier must match CAN_Send ID");
-
 				assert(CubeCAN_Exit(handle) == HAL_OK && "Exit should clean up cleanly");
 			}
 		}
