@@ -545,10 +545,4 @@
 | ^                               | ^              | ^           | ^    | 57-63     | UNUSED                      | N/A       | RESERVED                                                    | N/A     | N/A      | N/A   | N/A        | N/A        | N/A             |
 
 > [!NOTE]
-> Please refer to the official vendor-supplied CAN manuals for the following nodes
->
-> - DGPS / IMU (aka Central Node)
-> - DTI Inverter
-> - Charger
-> - Energy Meter
-> - IMD
+> Please refer to the official vendor-supplied CAN manuals for all vendor-supplied nodes. See [nodes.md](nodes.md).
