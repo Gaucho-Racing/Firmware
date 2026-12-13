@@ -14,6 +14,7 @@
 | GLVPD 2             | &check;     | &cross;      | &cross;  | `0x11` |
 | GLVPD 3             | &check;     | &cross;      | &cross;  | `0x12` |
 | RTD Speaker         | &check;     | &cross;      | &cross;  | `0x18` |
+| Radio               | &check;     | &cross;      | &cross;  | `0x19` |
 | Fan Controller 0    | &check;     | &cross;      | &cross;  | `0x1D` |
 | Fan Controller 1    | &check;     | &cross;      | &cross;  | `0x1E` |
 | Fan Controller 2    | &check;     | &cross;      | &cross;  | `0x1F` |
@@ -28,7 +29,6 @@
 | Outboard Node 2 RL  | &cross;     | &cross;      | &check;  | `0x2E` |
 | Outboard Node 3 RR  | &cross;     | &cross;      | &check;  | `0x2F` |
 | TCM                 | &check;     | &cross;      | &check;  | `0x30` |
-| Radio               | &check;     | &cross;      | &cross;  | `0x31` |
 | ALL                 | &check;     | &check;      | &check;  | `0xFF` |
 | DTI Inverter        | &check;     | &cross;      | &cross;  | N/A    |
 | Charger             | &cross;     | &check;      | &cross;  | N/A    |
