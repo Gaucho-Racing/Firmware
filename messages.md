@@ -7,7 +7,7 @@ Note that since our format specifies the transmitting node ID is before the mess
 
 Therefore, please follow the IDs used in GR25/GR26, with a few overrides for renames and replacements following (for new messages please order by priority)
 
-- `0x000` is Debug B
+- `0x000` is Debug 2.0B
 - `0x001` is Debug FEFF
 - `0x002` is Heartbeat
 
