@@ -1,7 +1,7 @@
 # Bus
 
-| Name               | Protocol | Nominal Bitrate | Data Bitrate |
-| ------------------ | -------- | --------------- | ------------ |
-| Primary / Charging | CAN 2.0B | 1 Mbps          | N/A          |
-| Data               | CAN FEFF | 1 Mbps          | 8 Mbps       |
-| Testing            | Any      | Any             | Any          |
+| Name               | Protocol | Arbitration Bitrate | Data Bitrate | Arbitration Sample Point | Data Sample Point |
+| ------------------ | -------- | ------------------- | ------------ | ------------------------ | ----------------- |
+| Primary / Charging | CAN 2.0B | 1 Mbps              | 1 Mbps       | 75%                      | 75%               |
+| Data               | CAN FEFF | 1 Mbps              | 8 Mbps       | 75%                      | 80%               |
+| Testing            | Any      | Any                 | Any          | Any                      | Any               |
