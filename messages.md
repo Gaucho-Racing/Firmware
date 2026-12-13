@@ -3,10 +3,18 @@
 > [!IMPORTANT]
 > Skips over all cooling (fans and/or pumps) since it is still in planning
 
-| Message Name                    | From             | To          | Byte | Bit Start | Data Name                   | Data Type | Description                                                 | Units   | Min      | Max   | Scaled Min | Scaled Max | Map Equation    |
+Note that since our format specifies the transmitting node ID is before the message or receiving node ID, then the only thing the message ID determines in terms of priority is multiple messages from the same node... which is highly irrelevant during the arbitration phase.
+
+Therefore, please follow the IDs used in GR25/GR26, with a few overrides for renames and replacements following (for new messages please order by priority)
+
+- `0x000` is Debug B
+- `0x001` is Debug FEFF
+- `0x002` is Heartbeat
+
+| Name                            | From             | To          | Byte | Bit Start | Data Name                   | Data Type | Description                                                 | Units   | Min      | Max   | Scaled Min | Scaled Max | Map Equation    |
 | ------------------------------- | ---------------- | ----------- | ---- | --------- | --------------------------- | --------- | ----------------------------------------------------------- | ------- | -------- | ----- | ---------- | ---------- | --------------- |
 | Heartbeat                       | ANY              | DEBUG       | N/A  | N/A       | N/A                         | N/A       | Empty msg sent by nodes that do not regularly send msgs     | N/A     | N/A      | N/A   | N/A        | N/A        | N/A             |
-| Debug B                         | ANY              | DEBUG       | 0-7  | N/A       | Debug print                 | char      | Arbitrary non-null terminated string of length 0-7          | s       | N/A      | N/A   | N/A        | N/A        | N/A             |
+| Debug 2.0B                      | ANY              | DEBUG       | 0-7  | N/A       | Debug print                 | char      | Arbitrary non-null terminated string of length 0-7          | s       | N/A      | N/A   | N/A        | N/A        | N/A             |
 | Debug FEFF                      | ANY              | DEBUG       | 0-63 | N/A       | Debug print                 | char      | Arbitrary non-null terminated string of length 0-63         | s       | N/A      | N/A   | N/A        | N/A        | N/A             |
 | ECU Status 1                    | ECU              | ALL         | 0    | 0         | GLV Off                     | bool      | ECU State                                                   | b       | 0        | 1     | N/A        | N/A        | N/A             |
 | ^                               | ^                | ^           | ^    | 1         | GLV On                      | bool      | ECU State                                                   | b       | 0        | 1     | N/A        | N/A        | N/A             |

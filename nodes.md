@@ -2,7 +2,7 @@
 
 | Node                | Primary Bus | Charging Bus | Data Bus | GR ID  |
 | ------------------- | ----------- | ------------ | -------- | ------ |
-| Debugger            | &check;     | &check;      | &check;  | `0x01` |
+| DEBUG               | &check;     | &check;      | &check;  | `0x01` |
 | ECU                 | &check;     | &cross;      | &check;  | `0x02` |
 | CCU                 | &cross;     | &check;      | &cross;  | `0x02` |
 | ACU                 | &check;     | &check;      | &check;  | `0x03` |
