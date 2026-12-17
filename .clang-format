@@ -3,7 +3,7 @@ IndentWidth: 8
 ColumnLimit: 200
 UseTab: Always
 BreakBeforeBraces: Linux
-AllowShortIfStatementsOnASingleLine: false
+AllowShortIfStatementsOnASingleLine: Never
 AllowShortFunctionsOnASingleLine: Empty
 AllowShortBlocksOnASingleLine: Empty
 AllowShortCaseLabelsOnASingleLine: false
@@ -11,7 +11,8 @@ AllowShortEnumsOnASingleLine: false
 IndentCaseLabels: true
 InsertBraces: true
 LineEnding: LF
-SortIncludes: CaseSensitive
+SortIncludes:
+  Enabled: true
 IncludeBlocks: Regroup
 IncludeCategories:
   - Regex:           '<[^>]*>'
