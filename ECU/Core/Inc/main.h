@@ -46,7 +46,7 @@ extern "C" {
 
 /* ADC mappings from `ADC_buffers` and `ADC_outputs` arrays to signal/sense names */
 enum {
-	/* Accelerator Pedal Position Sensor 1 - Signal */
+	/* Accelerator Pedal Position Sensor 1 - Signal */  //TODO: This is going to be a CAN msg
 	ADC_BUFFER_SIG_APPS1 = 0,
 	/* Brake Pressure - Signal */
 	ADC_BUFFER_SIG_BRAKE = 1,
@@ -57,7 +57,7 @@ enum {
 	/* Brake System Plausibility Device - Sense */
 	ADC_BUFFER_SENSE_BSPD = 4,
 
-	/* Accelerator Pedal Position Sensor 2 - Signal */
+	/* Accelerator Pedal Position Sensor 2 - Signal */  //TODO: This is going to be a CAN msg
 	ADC_BUFFER_SIG_APPS2 = 5,
 	/* Brake Signal Encoder - Signal */
 	ADC_BUFFER_SIG_BSE = 6,
