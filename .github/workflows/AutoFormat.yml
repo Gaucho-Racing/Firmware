@@ -99,7 +99,7 @@ jobs:
           token: ${{ env.GITHUB_PAT }}
 
       - name: Setup uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: "false"
 
@@ -174,7 +174,7 @@ jobs:
           token: ${{ env.GITHUB_PAT }}
 
       - name: Setup Perl
-        uses: shogo82148/actions-setup-perl@eebc5c886de14ebbfcd2493d49a12007d2c30477 # v1.44.5
+        uses: shogo82148/actions-setup-perl@5ea674d4659deeadfc66a192e90a239404c012f2 # v1.44.6
         with:
           install-modules: "Perl::Tidy"
 
@@ -215,7 +215,7 @@ jobs:
           token: ${{ env.GITHUB_PAT }}
 
       - name: Setup Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "stable"
           cache: false
