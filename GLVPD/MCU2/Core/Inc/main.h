@@ -57,8 +57,6 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define MCU2_TESTLED_Pin GPIO_PIN_14
-#define MCU2_TESTLED_GPIO_Port GPIOC
 #define U7_FLT_Pin GPIO_PIN_0
 #define U7_FLT_GPIO_Port GPIOF
 #define U7_SPLYGD_Pin GPIO_PIN_1
@@ -75,6 +73,8 @@ void Error_Handler(void);
 #define U7_IOUT_GPIO_Port GPIOA
 #define U11_IOUT_Pin GPIO_PIN_5
 #define U11_IOUT_GPIO_Port GPIOA
+#define MCU2_TESTLED_Pin GPIO_PIN_6
+#define MCU2_TESTLED_GPIO_Port GPIOA
 #define CurrentSense_VOUT_Pin GPIO_PIN_0
 #define CurrentSense_VOUT_GPIO_Port GPIOB
 #define _20V_IN_Sense_Pin GPIO_PIN_1
