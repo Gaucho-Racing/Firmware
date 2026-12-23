@@ -23,38 +23,8 @@ uint32_t MillisecondsSinceBoot(void);
 #define ECU_STATUS_MSG_PERIOD_MILLIS (1000)
 #define TRACTIVE_SYSTEM_MAX_PERMITTED_DISCHARGE_TIME_MILLIS (5000)
 
-// Rate Limiting Macros
-/**
- * @brief Macro to rate limit an action to 100 Hz (every 10 ms)
- *
- * Usage:
- * static uint32_t last_action_time = 0;
- * if (RATE_LIMIT_100_HZ(MillisecondsSinceBoot(), last_action_time)) {
- *     last_action_time = MillisecondsSinceBoot();
- *     // Perform action
- * }
- *
- * @param x Current time in milliseconds (e.g., from MillisecondsSinceBoot())
- * @param y Last time the action was performed in milliseconds
- * @return true if at least 10 ms have passed since last action, false otherwise
- */
-#define RATE_LIMIT_100_HZ(x, y) ((x) - (y) >= 10u)
-
-/**
- * @brief Macro to rate limit an action to 10 Hz (every 100 ms)
- *
- * Usage:
- * static uint32_t last_action_time = 0;
- * if (RATE_LIMIT_10_HZ(MillisecondsSinceBoot(), last_action_time)) {
- *     last_action_time = MillisecondsSinceBoot();
- *     // Perform action
- * }
- *
- * @param x Current time in milliseconds (e.g., from MillisecondsSinceBoot())
- * @param y Last time the action was performed in milliseconds
- * @return true if at least 100 ms have passed since last action, false otherwise
- */
-#define RATE_LIMIT_10_HZ(x, y) ((x) - (y) >= 100u)
+// Rate Limiting Macro
+#define PERIOD_100_HZ_MS 10u
 
 typedef enum {
 	SDC_OK,
@@ -76,7 +46,7 @@ float CalcBrakePressure(volatile const ECU_StateData *stateData);
 float CalcAccPedalTravel(volatile const ECU_StateData *stateData);
 bool APPS_Plausible(volatile const ECU_StateData *stateData);
 /* Disable inverter for both DTI and Custom */
-void disable_inverter(void);
+void disable_inverter(const ECU_StateData *stateData);
 void Send_VCP_APPS(const ECU_StateData *stateData, uint16_t apps1_raw, uint16_t apps2_raw);
 
 #endif
