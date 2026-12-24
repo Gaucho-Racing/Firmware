@@ -21,6 +21,9 @@ target_include_directories(
 	PRIVATE
 		Core/Inc
 		Application/Inc
+		# TODO: Move to repo library import location
+		VL53L4ED_ULD_V1.1.3/Platform
+		VL53L4ED_ULD_V1.1.3/VL53L4ED_ULD_Driver
 )
 
 target_sources(
@@ -37,6 +40,10 @@ target_sources(
 		Core/Src/sysmem.c
 		Core/Src/system_stm32h5xx.c
 		startup_stm32h503xx.s
+		# TODO: Move to repo library import location
+		Application/Src/platform.c
+		VL53L4ED_ULD_V1.1.3/VL53L4ED_ULD_Driver/VL53L4ED_api.c
+		VL53L4ED_ULD_V1.1.3/VL53L4ED_ULD_Driver/VL53L4ED_calibration.c
 )
 
 target_link_libraries(
