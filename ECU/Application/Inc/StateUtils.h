@@ -20,6 +20,9 @@ uint32_t MillisecondsSinceBoot(void);
 #define MAX_FORWARD_CURRENT_AMPS 325.0f
 #define MAX_REVERSE_CURRENT_AMPS 300.0f
 
+#define REGEN_TABLE_SIZE 5
+#define FORWARD_TABLE_SIZE 9
+
 #define ECU_STATUS_MSG_PERIOD_MILLIS (1000)
 #define TRACTIVE_SYSTEM_MAX_PERMITTED_DISCHARGE_TIME_MILLIS (5000)
 
@@ -31,6 +34,10 @@ typedef enum {
 	SDC_ONGOING_FAILURE,
 	SDC_LATCHED_FAILURE
 } SDC_Level;
+
+static const uint16_t Forward_Max_Current_A[] = {50, 100, 200, 300, 325};
+static const uint16_t Regen_Max_Current_A[] = {0, 15, 30, 45, 60, 75, 90, 105, 120};
+
 
 // Checks stateData for critical errors
 bool CriticalError(volatile const ECU_StateData *stateData);
@@ -48,5 +55,7 @@ bool APPS_Plausible(volatile const ECU_StateData *stateData);
 /* Disable inverter for both DTI and Custom */
 void disable_inverter(const ECU_StateData *stateData);
 void Send_VCP_APPS(const ECU_StateData *stateData, uint16_t apps1_raw, uint16_t apps2_raw);
+uint16_t MaxCurrentFromCode(uint8_t i_code, const uint16_t *max_current_table, uint8_t table_length);
+
 
 #endif

@@ -255,61 +255,8 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 
 	float pedal = CalcAccPedalTravel(stateData);
 
-	switch (stateData->regen_ac_i_code) {
-		case 0:
-			stateData->max_rev_current = 0;
-			break;
-		case 1:
-			stateData->max_rev_current  = 15;
-			break;
-		case 2:
-			stateData->max_rev_current  = 30;
-			break;
-		case 3:
-			stateData->max_rev_current  = 45;
-			break;
-		case 4:
-			stateData->max_rev_current  = 60;
-			break;
-		case 5:
-			stateData->max_rev_current  = 75;
-			break;
-		case 6:
-			stateData->max_rev_current  = 90;
-			break;
-		case 7:
-			stateData->max_rev_current  = 105;
-			break;
-		case 8:
-			stateData->max_rev_current  = 120;
-			break;
-		default:
-			LOGOMATIC_INFO("Invalid power level: %d. Defaulting to no regen.\n", stateData->regen_ac_i_code);
-			stateData->max_rev_current  = 0;
-			break;
-	}
-
-	switch (stateData->forward_ac_i_code) {
-		case 0:
-			stateData->max_fwd_current = 50;
-			break;
-		case 1:
-			stateData->max_fwd_current = 100;
-			break;
-		case 2:
-			stateData->max_fwd_current = 200;
-			break;
-		case 3:
-			stateData->max_fwd_current = 300;
-			break;
-		case 4:
-			stateData->max_fwd_current = 325;
-			break;
-		default:
-			LOGOMATIC_ERROR("Invalid power level: %d. Defaulting to no forward torque.\n", stateData->forward_ac_i_code);
-			stateData->max_fwd_current = 0;
-			break;
-	}
+	stateData->max_rev_current = MaxCurrentFromCode(stateData->regen_ac_i_code, Regen_Max_Current_A, REGEN_TABLE_SIZE);
+	stateData->max_fwd_current = MaxCurrentFromCode(stateData->forward_ac_i_code, Forward_Max_Current_A, FORWARD_TABLE_SIZE);
 
 	// See https://www.desmos.com/calculator/nxxz5zxgku
 

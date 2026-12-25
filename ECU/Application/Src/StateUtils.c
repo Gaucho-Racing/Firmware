@@ -190,3 +190,14 @@ void Send_VCP_APPS(const ECU_StateData *stateData, uint16_t apps1_raw, uint16_t 
 	snprintf(buf, SIZE, "%" PRIu32 " A1 %d A2 %d A1R %d A2R %d\n", MillisecondsSinceBoot(), stateData->APPS1_Signal, stateData->APPS2_Signal, apps1_raw, apps2_raw);
 	// VCP_Send(buf, strlen(buf));
 }
+
+uint16_t MaxCurrentFromCode(uint8_t i_code, const uint16_t *max_current_table, uint8_t table_length){
+
+	if (i_code >= table_length){
+		LOGOMATIC_ERROR("Invalid current code: %d, Defaulting to 0 A.\n", i_code);
+		return 0;
+	}
+
+	return max_current_table[i_code];
+
+}
