@@ -36,8 +36,6 @@ ECU_StateData stateLump = {
     .forward_ac_i_code = 4,
     // Startup at 60A regen current
     .regen_ac_i_code = 4,
-    // APPS Deadzone
-    .apps_deadzone = 0.08f,
     // BMS thresholds
     .bms_min_thresh = 0.3f,
     .bms_max_thresh = 1.6f,
@@ -202,7 +200,7 @@ void ECU_Precharge_Complete(ECU_StateData *stateData)
 		return;
 	}
 
-	if (PressingBrake(stateData) && stateData->rtd_button_pressed && (CalcAccPedalTravel(stateData) < stateData->apps_deadzone)) {
+	if (PressingBrake(stateData) && stateData->rtd_button_pressed && (CalcAccPedalTravel(stateData) < A_REV_MAX_END_POINT)) {
 		GRCAN_INV_CONFIG_MSG inverter_message = {.max_ac_current = 0xFFFF, .max_dc_current = 0xFFFF, .absolute_max_rpm_limit = 0xFFFF, .motor_direction = 0};
 		CubeCAN_Send(stateData->primary_can, GRCAN_GR_Inv, GRCAN_INV_CONFIG, &inverter_message, sizeof(inverter_message));
 		LOGOMATIC_INFO("PRECHARGE COMPLETE to DRIVE START/ACTIVE!\n");
@@ -239,9 +237,11 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 		return;
 	}
 
+	float pedal = CalcAccPedalTravel(stateData);
+
 	if (APPS_BSE_Violation(stateData)) {
 		stateData->apps_bse_violation = true;
-	} else if (CalcAccPedalTravel(stateData) < (stateData->apps_deadzone + 0.05f)) {
+	} else if (pedal < APPS_BSE_RESET_TRAVEL) {
 		stateData->apps_bse_violation = false;
 	}
 
@@ -252,8 +252,6 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 
 	float torque_request;
 	bool apps_plausible = (millis_since_boot - last_apps_plausible_frame_millis) <= MAX_APPS_IMPLAUSIBLE_TIME_MS;
-
-	float pedal = CalcAccPedalTravel(stateData);
 
 	stateData->max_rev_current = MaxCurrentFromCode(stateData->regen_ac_i_code, Regen_Max_Current_A, REGEN_TABLE_SIZE);
 	stateData->max_fwd_current = MaxCurrentFromCode(stateData->forward_ac_i_code, Forward_Max_Current_A, FORWARD_TABLE_SIZE);

@@ -27,7 +27,9 @@
 #define A_REV_MAX_END_POINT 0.05f
 #define B_DEADZONE_START_POINT 0.1f
 #define C_DEADZONE_END_POINT 0.2f
-//#define APPS_DEADZONE 0.08f This is maybe (need confirmation on )
+
+#define APPS_BSE_CUT_TRAVEL 0.25f
+#define APPS_BSE_RESET_TRAVEL 0.05f
 
 
 
@@ -56,7 +58,6 @@ typedef union {
 
 typedef volatile struct ECU_StateData {
 
-	float apps_deadzone;
 	float bms_min_thresh;
 	float bms_max_thresh;
 	float imd_min_thresh;

@@ -124,7 +124,7 @@ bool APPS_BSE_Violation(volatile const ECU_StateData *stateData)
 	return false;
 #endif
 
-	return PressingBrake(stateData) && CalcAccPedalTravel(stateData) > (0.25f + stateData->apps_deadzone);
+	return PressingBrake(stateData) && CalcAccPedalTravel(stateData) > APPS_BSE_CUT_TRAVEL;
 }
 
 bool PressingBrake(volatile const ECU_StateData *stateData)
@@ -155,8 +155,7 @@ float CalcAccPedalTravel(volatile const ECU_StateData *stateData)
 	float appspos1 = (stateData->APPS1_Signal - stateData->apps_1_min) / (float)(stateData->apps_1_max - stateData->apps_1_min);
 	float appspos2 = (stateData->APPS2_Signal - stateData->apps_2_min) / (float)(stateData->apps_2_max - stateData->apps_2_min);
 
-	float travel = fminf(fmaxf((appspos1 + appspos2) / 2.0f, 0.0f), 1.0f);
-	return travel > stateData->apps_deadzone ? (travel - stateData->apps_deadzone) / (1.0f - stateData->apps_deadzone) : 0.0f;
+	return fminf(fmaxf((appspos1 + appspos2) / 2.0f, 0.0f), 1.0f);
 }
 
 // APPS implausibility check (within 10% travel)
