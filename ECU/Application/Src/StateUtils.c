@@ -24,7 +24,7 @@
  * @note The specific duration should be determined before entering a controlled environment, such as competition, to
  * avoid triggering a red car violation due to a false critical error detection on startup.
  */
-#define IMD_SENSE_FAILURE_DELAY_MS 5000
+#define IMD_SENSE_FAILURE_DELAY_MS 8000
 
 uint32_t MillisecondsSinceBoot(void)
 {
@@ -149,7 +149,6 @@ float CalcBrakePressure(volatile const ECU_StateData *stateData)
 	return ((float)stateData->bse_signal - 654.09f) * 5000.0f / 2614.73f;
 }
 
-// TODO: reconsider deadzone
 float CalcAccPedalTravel(volatile const ECU_StateData *stateData)
 {
 	float appspos1 = (stateData->APPS1_Signal - stateData->apps_1_min) / (float)(stateData->apps_1_max - stateData->apps_1_min);
@@ -190,13 +189,42 @@ void Send_VCP_APPS(const ECU_StateData *stateData, uint16_t apps1_raw, uint16_t 
 	// VCP_Send(buf, strlen(buf));
 }
 
-uint16_t MaxCurrentFromCode(uint8_t i_code, const uint16_t *max_current_table, uint8_t table_length){
-
+uint16_t MaxCurrentFromCode(uint8_t i_code, const uint16_t *max_current_table, uint8_t table_length)
+{
 	if (i_code >= table_length){
 		LOGOMATIC_ERROR("Invalid current code: %d, Defaulting to 0 A.\n", i_code);
 		return 0;
 	}
 
 	return max_current_table[i_code];
+}
 
+//GR_Inverter
+uint16_t Encode_GR_Inv_Current(float amps)
+{
+	amps = fminf(fmaxf(amps, -327.68f), 327.26f);
+	return (uint16_t)lroundf(amps * 100.0f + 32768.0f);
+}
+
+HAL_StatusTypeDef SendInverterConfig(const ECU_StateData *stateData)
+{
+	GRCAN_INV_CONFIG_MSG config = {
+		.max_ac_current = Encode_GR_Inv_Current(INV_CONFIG_MAX_AC_CURRENT_AMPS),
+		.max_dc_current =Encode_GR_Inv_Current(INV_CONFIG_MAX_DC_CURRENT_AMPS),
+		.absolute_max_rpm_limit = INV_CONFIG_RPM_NO_LIMIT_RAW,
+		.motor_direction = 0
+	};
+
+	return CubeCAN_Send(stateData->primary_can, GRCAN_GR_Inv, GRCAN_INV_CONFIG, &config, sizeof(config));
+}
+
+float InverterDCCurrentLimit(const ECU_StateData *stateData)
+{
+	if (stateData->ts_voltage < SAFE_VOLTAGE_LIMIT){
+		return 0.0f;
+	}
+
+	float limit = (float)stateData->max_power_to_use_kw * 1000.0f / stateData->ts_voltage;
+
+	return fminf(limit, INV_CONFIG_MAX_DC_CURRENT_AMPS);
 }

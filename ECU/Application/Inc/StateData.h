@@ -114,10 +114,12 @@ typedef volatile struct ECU_StateData {
 
 	uint16_t max_fwd_current;
 	uint16_t max_rev_current;
+	
 
 	uint32_t time_start_precharge; // for potential comms errors while precharging
 	uint32_t discharge_start_millis;
 	uint32_t last_discharge_request_millis;
+	uint32_t last_inv_config_millis;
 
 
 	uint8_t tractivebattery_soc;
