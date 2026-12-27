@@ -85,7 +85,8 @@ HAL_StatusTypeDef WS2812SPI_Write(WS2812SPI_Handle *const handle, const WS2812SP
 		}
 	}
 
-	private_handle->encoded_buffer_size = (uint16_t)((encoded_bit + 7U) / 8U);
+	uint16_t reset_bytes = (private_handle->config.spi_bits_per_pixel == 3U) ? WS2812SPI_RESET_BYTES_3B : WS2812SPI_RESET_BYTES_8B;
+	private_handle->encoded_buffer_size = (uint16_t)(((encoded_bit + 7U) / 8U) + reset_bytes);
 
 	private_handle->busy = true;
 	HAL_StatusTypeDef status;
