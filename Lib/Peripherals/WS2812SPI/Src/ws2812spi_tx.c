@@ -36,7 +36,7 @@ static void WS2812SPI_Private_Encode_8b_Color(uint8_t *const buffer, uint32_t *c
 {
 	for (int8_t bit = 7; bit >= 0; --bit) {
 		uint8_t neopixel_bit = (value >> bit) & 1U;
-		buffer[*encoded_bit / 8U] = neopixel_bit ? 0xFFU : 0x00U;
+		buffer[*encoded_bit / 8U] = neopixel_bit ? 0xF8U : 0xC0U;
 		*encoded_bit += 8U;
 	}
 }
