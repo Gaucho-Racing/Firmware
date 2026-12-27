@@ -7,7 +7,6 @@
 		"Gruntfuggly.todo-tree",
 		"github.vscode-github-actions",
 		"github.vscode-pull-request-github",
-		"eamodio.gitlens",
 		"davidanson.vscode-markdownlint",
 		"wombat.fancymon"
 	]

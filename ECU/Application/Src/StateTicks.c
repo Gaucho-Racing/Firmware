@@ -36,8 +36,6 @@ ECU_StateData stateLump = {
     .forward_ac_i_code = 4,
     // Startup at 60A regen current
     .regen_ac_i_code = 4,
-    // APPS Deadzone
-    .apps_deadzone = 0.08f,
     // BMS thresholds
     .bms_min_thresh = 0.3f,
     .bms_max_thresh = 1.6f,
@@ -202,9 +200,13 @@ void ECU_Precharge_Complete(ECU_StateData *stateData)
 		return;
 	}
 
-	if (PressingBrake(stateData) && stateData->rtd_button_pressed && (CalcAccPedalTravel(stateData) < stateData->apps_deadzone)) {
-		GRCAN_INV_CONFIG_MSG inverter_message = {.max_ac_current = 0xFFFF, .max_dc_current = 0xFFFF, .absolute_max_rpm_limit = 0xFFFF, .motor_direction = 0};
-		CubeCAN_Send(stateData->primary_can, GRCAN_GR_Inv, GRCAN_INV_CONFIG, &inverter_message, sizeof(inverter_message));
+	if (PressingBrake(stateData) && stateData->rtd_button_pressed && (CalcAccPedalTravel(stateData) < A_REV_MAX_END_POINT)) {
+		// GRCAN_INV_CONFIG_MSG inverter_message = {.max_ac_current = 0xFFFF, .max_dc_current = 0xFFFF, .absolute_max_rpm_limit = 0xFFFF, .motor_direction = 0};
+		// CubeCAN_Send(stateData->primary_can, GRCAN_GR_Inv, GRCAN_INV_CONFIG, &inverter_message, sizeof(inverter_message));
+		if (SendInverterConfig(stateData) == HAL_ERROR){
+			LOGOMATIC_ERROR("Inverter config didn;t send, staying in Precharge.\n");
+			return;
+		}
 		LOGOMATIC_INFO("PRECHARGE COMPLETE to DRIVE START/ACTIVE!\n");
 		ECU_Transition_To_Drive_Active(stateData);
 	}
@@ -239,9 +241,11 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 		return;
 	}
 
+	float pedal = CalcAccPedalTravel(stateData);
+
 	if (APPS_BSE_Violation(stateData)) {
 		stateData->apps_bse_violation = true;
-	} else if (CalcAccPedalTravel(stateData) < (stateData->apps_deadzone + 0.05f)) {
+	} else if (pedal < APPS_BSE_RESET_TRAVEL) {
 		stateData->apps_bse_violation = false;
 	}
 
@@ -253,63 +257,8 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 	float torque_request;
 	bool apps_plausible = (millis_since_boot - last_apps_plausible_frame_millis) <= MAX_APPS_IMPLAUSIBLE_TIME_MS;
 
-	float pedal = CalcAccPedalTravel(stateData);
-
-	switch (stateData->regen_ac_i_code) {
-		case 0:
-			stateData->max_rev_current = 0;
-			break;
-		case 1:
-			stateData->max_rev_current  = 15;
-			break;
-		case 2:
-			stateData->max_rev_current  = 30;
-			break;
-		case 3:
-			stateData->max_rev_current  = 45;
-			break;
-		case 4:
-			stateData->max_rev_current  = 60;
-			break;
-		case 5:
-			stateData->max_rev_current  = 75;
-			break;
-		case 6:
-			stateData->max_rev_current  = 90;
-			break;
-		case 7:
-			stateData->max_rev_current  = 105;
-			break;
-		case 8:
-			stateData->max_rev_current  = 120;
-			break;
-		default:
-			LOGOMATIC_INFO("Invalid power level: %d. Defaulting to no regen.\n", stateData->regen_ac_i_code);
-			stateData->max_rev_current  = 0;
-			break;
-	}
-
-	switch (stateData->forward_ac_i_code) {
-		case 0:
-			stateData->max_fwd_current = 50;
-			break;
-		case 1:
-			stateData->max_fwd_current = 100;
-			break;
-		case 2:
-			stateData->max_fwd_current = 200;
-			break;
-		case 3:
-			stateData->max_fwd_current = 300;
-			break;
-		case 4:
-			stateData->max_fwd_current = 325;
-			break;
-		default:
-			LOGOMATIC_ERROR("Invalid power level: %d. Defaulting to no forward torque.\n", stateData->forward_ac_i_code);
-			stateData->max_fwd_current = 0;
-			break;
-	}
+	stateData->max_rev_current = MaxCurrentFromCode(stateData->regen_ac_i_code, Regen_Max_Current_A, REGEN_TABLE_SIZE);
+	stateData->max_fwd_current = MaxCurrentFromCode(stateData->forward_ac_i_code, Forward_Max_Current_A, FORWARD_TABLE_SIZE);
 
 	// See https://www.desmos.com/calculator/nxxz5zxgku
 
@@ -339,19 +288,26 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 
 	static uint32_t last_can_inverter_request_millis = 0;
 	if (millis_since_boot - last_can_inverter_request_millis >= PERIOD_100_HZ_MS) {
-		GRCAN_INV_CMD_MSG message = {.set_ac_current = torque_request * 100 + 32768, .set_dc_current = torque_request * 100 + 32768, .drive_enable = 1, .rpm_limit = 0};
+		const float dc_limit = InverterDCCurrentLimit(stateData);
+
+		GRCAN_INV_CMD_MSG message = {
+			.set_ac_current = Encode_GR_Inv_Current(torque_request),
+			.set_dc_current = Encode_GR_Inv_Current(torque_request < 0 ? -dc_limit : dc_limit),
+			.rpm_limit = 0,
+			.field_weakening = 0,
+			.drive_enable = 1
+		};
 		CubeCAN_Send(stateData->primary_can, GRCAN_GR_Inv, GRCAN_INV_CMD, &message, sizeof(message));
+
+
 		ECU_CAN_Send_DTI(DTI_CONTROL_12_CAN_ID, &message.drive_enable, 1);
-		message.set_ac_current = torque_request * 10;
-
+		uint16_t dti_ac_current = (uint16_t)(fabsf(torque_request) * 10.0f);
 		if (torque_request < 0) {
-			message.set_ac_current = torque_request * -10;
-			ECU_CAN_Send_DTI(DTI_CONTROL_2_CAN_ID, &message.set_ac_current, 2);
+			ECU_CAN_Send_DTI(DTI_CONTROL_2_CAN_ID, &dti_ac_current, 2);
 		} else {
-			ECU_CAN_Send_DTI(DTI_CONTROL_1_CAN_ID, &message.set_ac_current, 2);
+			ECU_CAN_Send_DTI(DTI_CONTROL_1_CAN_ID, &dti_ac_current, 2);
 		}
-
-		uint16_t dti_control_10_max_dc_current = 10 * (stateData->max_power_to_use_kw * 1000 / stateData->ts_voltage);
+		uint16_t dti_control_10_max_dc_current = (uint16_t)(dc_limit * 10.0f);
 		ECU_CAN_Send_DTI(DTI_CONTROL_10_CAN_ID, &dti_control_10_max_dc_current, 2);
 
 		last_can_inverter_request_millis = millis_since_boot;

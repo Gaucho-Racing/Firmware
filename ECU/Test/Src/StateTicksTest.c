@@ -85,7 +85,7 @@ int main(void)
 				      // See CANdo specification
 				      .regen_ac_i_code = 1,
 				      // APPS Deadzone
-				      .apps_deadzone = 0.08f,
+				      //   .apps_deadzone = 0.08f,
 				      // BMS thresholds
 				      .bms_min_thresh = 0.3f,
 				      .bms_max_thresh = 1.6f,
