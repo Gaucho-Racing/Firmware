@@ -19,20 +19,6 @@ extern ECU_StateData stateLump;
 
 uint32_t lastTickECUStateDataSent = 0;
 
-// FIXME: Help double check this is correct, current no build errors on debug
-
-CubeCAN_Handle *ECU_GetCANHandle(GRCAN_BUS_ID bus)
-{
-	switch (bus) {
-		case GRCAN_BUS_PRIMARY:
-			return stateLump.primary_can;
-		case GRCAN_BUS_DATA:
-			return stateLump.data_can;
-		default:
-			return NULL;
-	}
-}
-
 
 HAL_StatusTypeDef ECU_CAN_Send_DTI(GRCAN_CUSTOM_ID msgID, const void *data, uint8_t size)
 {

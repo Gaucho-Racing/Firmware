@@ -29,7 +29,7 @@ void BrakeLightControl(ECU_StateData *stateLump)
 // PRECONDITION: IMD assumed to give valid readings before this is run
 void TSSILightControl(ECU_StateData *stateLump)
 {
-	// EV.5.11.5: Flash, 2 Hz to 5 Hz, 50% duty cycle
+	// EV.5.11.5: Flash, 2 Hz to 5 Hz, 50% duty cycle  //TODO: Stricter now so double check rules
 	//     Here we chose a period of 286ms
 
 	bool redCar;

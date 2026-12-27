@@ -111,18 +111,13 @@ bool imdFailure(volatile const ECU_StateData *stateData)
 
 bool bspdFailure(volatile const ECU_StateData *stateData)
 {
-#ifdef PLAN_C
-	return false;
-#endif
+
 	SDC_Level level = bspdLevel(stateData);
 	return level == SDC_ONGOING_FAILURE || level == SDC_LATCHED_FAILURE;
 }
 
 bool APPS_BSE_Violation(volatile const ECU_StateData *stateData)
 {
-#ifdef PLAN_C
-	return false;
-#endif
 
 	return PressingBrake(stateData) && CalcAccPedalTravel(stateData) > APPS_BSE_CUT_TRAVEL;
 }

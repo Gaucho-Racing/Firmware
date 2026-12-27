@@ -142,10 +142,6 @@ void ECU_GLV_On(ECU_StateData *stateData)
 		return;
 	}
 
-	if (stateData->rtd_button_pressed) {
-		stateData->max_power_to_use_kw = (stateData->max_power_to_use_kw == 40) ? 80 : 40;
-		LOGOMATIC_INFO("Max Power to use now at %d kW\n", stateData->max_power_to_use_kw);
-	}
 }
 
 
@@ -201,12 +197,6 @@ void ECU_Precharge_Complete(ECU_StateData *stateData)
 	}
 
 	if (PressingBrake(stateData) && stateData->rtd_button_pressed && (CalcAccPedalTravel(stateData) < A_REV_MAX_END_POINT)) {
-		// GRCAN_INV_CONFIG_MSG inverter_message = {.max_ac_current = 0xFFFF, .max_dc_current = 0xFFFF, .absolute_max_rpm_limit = 0xFFFF, .motor_direction = 0};
-		// CubeCAN_Send(stateData->primary_can, GRCAN_GR_Inv, GRCAN_INV_CONFIG, &inverter_message, sizeof(inverter_message));
-		if (SendInverterConfig(stateData) == HAL_ERROR){
-			LOGOMATIC_ERROR("Inverter config didn;t send, staying in Precharge.\n");
-			return;
-		}
 		LOGOMATIC_INFO("PRECHARGE COMPLETE to DRIVE START/ACTIVE!\n");
 		ECU_Transition_To_Drive_Active(stateData);
 	}
@@ -215,6 +205,10 @@ void ECU_Precharge_Complete(ECU_StateData *stateData)
 void ECU_Transition_To_Drive_Active(ECU_StateData *stateData)
 {
 	buzzer_rtd();
+	if (SendInverterConfig(stateData) == HAL_ERROR){
+			LOGOMATIC_ERROR("Inverter config didn;t send, staying in Precharge.\n");
+			return;
+		}
 	stateData->ecu_state = GR_DRIVE_ACTIVE;
 }
 

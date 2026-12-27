@@ -20,9 +20,9 @@ extern ECU_StateData stateLump;
 #define WHEEL_CIRCUMFERENCE_INCHES (2.0f * (float)M_PI * WHEEL_RADIUS_INCHES)
 #define WHEEL_RPM_TO_MPH_RATIO (WHEEL_CIRCUMFERENCE_INCHES / 63360.0f * 60.0f)
 #define NUM_MOTOR_POLE_PAIRS 10
-#define DRIVEN_SPROCKET_TEETH 51.0f
-#define DRIVING_SPROCKET_TEETH 19.0f
-#define GEAR_RATIO (51.0f / 19.0f)
+#define DRIVEN_SPROCKET_TEETH 51.0f  //TODO: Investigate can be changed in ECU Config msg
+#define DRIVING_SPROCKET_TEETH 19.0f // same as above
+#define GEAR_RATIO (DRIVEN_SPROCKET_TEETH / DRIVING_SPROCKET_TEETH) //TODO: CHeck with drivetrain is correct
 
 void ReportBadMessageLength(GRCAN_BUS_ID bus_id, GRCAN_MSG_ID msg_id, GRCAN_NODE_ID sender_id)
 {
@@ -31,14 +31,6 @@ void ReportBadMessageLength(GRCAN_BUS_ID bus_id, GRCAN_MSG_ID msg_id, GRCAN_NODE
 	LOGOMATIC_ERROR("Bad ECU CAN Rx length! Bus: %d, Msg: %X, Sender: %X\n", bus_id, msg_id, sender_id);
 }
 
-void ReportUnhandledMessage(GRCAN_BUS_ID bus_id, GRCAN_MSG_ID msg_id, GRCAN_NODE_ID sender_id)
-{
-	// Filtering likely needs to be adjusted if this is happening often
-	UNUSED(bus_id);
-	UNUSED(msg_id);
-	UNUSED(sender_id);
-	LOGOMATIC_ERROR("Unhandled ECU CAN Rx msg! Bus: %d, Msg: %X, Sender: %X\n", bus_id, msg_id, sender_id);
-}
 
 void ECU_CAN_MessageHandler(ECU_StateData *state_data, GRCAN_BUS_ID bus_id, GRCAN_MSG_ID msg_id, GRCAN_NODE_ID sender_id, const uint8_t *data, uint32_t data_length)
 {
@@ -243,7 +235,7 @@ void ECU_CAN_DTI_MessageHandler(ECU_StateData *state_data, uint32_t id, const ui
 void CANdler_Callback(const CubeCAN_Config_Context *const context, const CubeCAN_Identifier *const identifier, const uint8_t *const data, const uint8_t size)
 {
 
-	if (context == NULL || identifier == NULL || data == NULL || size == 0) {
+	if (context == NULL || identifier == NULL || data == NULL || size == 0) { // sixe of 0 actually works
 		LOGOMATIC_ERROR("CANdler_Callback: Invalid parameters received. context: %p, identifier: %p, data: %p, size: %u\n", (const void *)context, (const void *)identifier, (const void *)data,
 				size);
 		return;
