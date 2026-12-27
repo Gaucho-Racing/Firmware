@@ -25,6 +25,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "ws2812spi.h"
 
 /* USER CODE END Includes */
 
@@ -46,6 +47,13 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+static WS2812SPI_Handle *neopixel_handle;
+static const WS2812SPI_Color neopixel_colors[WS2812SPI_MAX_LEDS] = {
+	WS2812SPI_COLOR_RED,
+	WS2812SPI_COLOR_GREEN,
+	WS2812SPI_COLOR_BLUE,
+	WS2812SPI_COLOR_WHITE,
+};
 
 /* USER CODE END PV */
 
@@ -96,6 +104,14 @@ int main(void)
 	MX_ICACHE_Init();
 	MX_SPI1_Init();
 	/* USER CODE BEGIN 2 */
+	const WS2812SPI_Config neopixel_config = {
+		.led_count = WS2812SPI_MAX_LEDS,
+		.spi_bits_per_pixel = WS2812SPI_MAX_SPI_BITS_PER_PIXEL,
+	};
+	neopixel_handle = WS2812SPI_Entrance(&hspi1, &neopixel_config);
+	if (neopixel_handle == NULL) {
+		Error_Handler();
+	}
 
 	/* USER CODE END 2 */
 
@@ -105,6 +121,9 @@ int main(void)
 		/* USER CODE END WHILE */
 
 		/* USER CODE BEGIN 3 */
+		if (WS2812SPI_Write(neopixel_handle, neopixel_colors, WS2812SPI_MAX_LEDS) != HAL_OK) {
+			Error_Handler();
+		}
 	}
 	/* USER CODE END 3 */
 }
