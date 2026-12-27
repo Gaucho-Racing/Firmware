@@ -24,7 +24,7 @@
  * @note The specific duration should be determined before entering a controlled environment, such as competition, to
  * avoid triggering a red car violation due to a false critical error detection on startup.
  */
-#define IMD_SENSE_FAILURE_DELAY_MS 8000
+#define IMD_SENSE_FAILURE_DELAY_MS 5000
 
 uint32_t MillisecondsSinceBoot(void)
 {
