@@ -126,8 +126,8 @@ void MX_FDCAN2_Init(void)
   hfdcan2.Init.NominalTimeSeg2 = 40;
   hfdcan2.Init.DataPrescaler = 1;
   hfdcan2.Init.DataSyncJumpWidth = 5;
-  hfdcan2.Init.DataTimeSeg1 = 14;
-  hfdcan2.Init.DataTimeSeg2 = 5;
+  hfdcan2.Init.DataTimeSeg1 = 15;
+  hfdcan2.Init.DataTimeSeg2 = 4;
   hfdcan2.Init.StdFiltersNbr = 0;
   hfdcan2.Init.ExtFiltersNbr = 2;
   hfdcan2.Init.TxFifoQueueMode = FDCAN_TX_FIFO_OPERATION;
