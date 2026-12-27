@@ -55,4 +55,3 @@ void MX_ADC5_Init(void);
 #endif
 
 #endif /* __ADC_H__ */
-

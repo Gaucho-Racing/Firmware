@@ -144,7 +144,6 @@ void ECU_GLV_On(ECU_StateData *stateData)
 
 }
 
-
 void ECU_Transition_To_Precharge_Engaged(ECU_StateData *stateData)
 {
 	/*send message to ACU to start precharging*/
@@ -206,9 +205,9 @@ void ECU_Transition_To_Drive_Active(ECU_StateData *stateData)
 {
 	buzzer_rtd();
 	if (SendInverterConfig(stateData) == HAL_ERROR){
-			LOGOMATIC_ERROR("Inverter config didn;t send, staying in Precharge.\n");
-			return;
-		}
+		LOGOMATIC_ERROR("Inverter config didn;t send, staying in Precharge.\n");
+		return;
+	}
 	stateData->ecu_state = GR_DRIVE_ACTIVE;
 }
 
@@ -284,15 +283,12 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 	if (millis_since_boot - last_can_inverter_request_millis >= PERIOD_100_HZ_MS) {
 		const float dc_limit = InverterDCCurrentLimit(stateData);
 
-		GRCAN_INV_CMD_MSG message = {
-			.set_ac_current = Encode_GR_Inv_Current(torque_request),
-			.set_dc_current = Encode_GR_Inv_Current(torque_request < 0 ? -dc_limit : dc_limit),
-			.rpm_limit = 0,
-			.field_weakening = 0,
-			.drive_enable = 1
-		};
+		GRCAN_INV_CMD_MSG message = {.set_ac_current = Encode_GR_Inv_Current(torque_request),
+					     .set_dc_current = Encode_GR_Inv_Current(torque_request < 0 ? -dc_limit : dc_limit),
+					     .rpm_limit = 0,
+					     .field_weakening = 0,
+					     .drive_enable = 1};
 		CubeCAN_Send(stateData->primary_can, GRCAN_GR_Inv, GRCAN_INV_CMD, &message, sizeof(message));
-
 
 		ECU_CAN_Send_DTI(DTI_CONTROL_12_CAN_ID, &message.drive_enable, 1);
 		uint16_t dti_ac_current = (uint16_t)(fabsf(torque_request) * 10.0f);
