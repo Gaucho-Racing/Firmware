@@ -64,14 +64,10 @@ HAL_StatusTypeDef WS2812SPI_Exit(WS2812SPI_Handle *const handle)
 		return HAL_ERROR;
 	}
 
-	HAL_StatusTypeDef status = HAL_OK;
 	if (private_handle->busy) {
-		status = HAL_SPI_Abort(private_handle->spi);
+		return HAL_BUSY;
 	}
 
-	if (status == HAL_OK) {
-		memset(private_handle, 0, sizeof(*private_handle));
-	}
-
-	return status;
+	memset(private_handle, 0, sizeof(*private_handle));
+	return HAL_OK;
 }
