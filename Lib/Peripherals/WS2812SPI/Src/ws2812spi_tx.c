@@ -89,27 +89,12 @@ HAL_StatusTypeDef WS2812SPI_Write(WS2812SPI_Handle *const handle, const WS2812SP
 	private_handle->encoded_buffer_size = (uint16_t)(((encoded_bit + 7U) / 8U) + reset_bytes);
 
 	private_handle->busy = true;
-	HAL_StatusTypeDef status;
-	if (private_handle->spi->hdmatx != NULL) {
-		status = HAL_SPI_Transmit_DMA(private_handle->spi, private_handle->encoded_buffer, private_handle->encoded_buffer_size);
-	} else {
-		status = HAL_SPI_Transmit_IT(private_handle->spi, private_handle->encoded_buffer, private_handle->encoded_buffer_size);
-	}
+	HAL_StatusTypeDef status = HAL_SPI_Transmit(private_handle->spi, private_handle->encoded_buffer, private_handle->encoded_buffer_size, HAL_MAX_DELAY);
+	private_handle->busy = false;
 
 	if (status != HAL_OK) {
-		private_handle->busy = false;
 		LOGOMATIC_ERROR("WS2812SPI_Write: SPI transmit failed");
 	}
 
 	return status;
-}
-
-__weak void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef *hspi)
-{
-	for (uint32_t i = 0U; i < WS2812SPI_MAX_INSTANCES; ++i) {
-		if (handles[i].spi == hspi) {
-			handles[i].busy = false;
-			return;
-		}
-	}
 }
