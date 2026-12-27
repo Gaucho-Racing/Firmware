@@ -25,7 +25,7 @@ uint32_t MillisecondsSinceBoot(void);
 
 #define INV_CONFIG_MAX_AC_CURRENT_AMPS MAX_FORWARD_CURRENT_AMPS
 #define INV_CONFIG_MAX_DC_CURRENT_AMPS 327.67f
-#define INV_CONFIG_RPM_NO_LIMIT_RAW 0xFFFFu 	//check if raw or scaled no limit
+#define INV_CONFIG_RPM_NO_LIMIT_RAW 0xFFFFu // check if raw or scaled no limit
 
 #define REGEN_TABLE_SIZE 9
 #define FORWARD_TABLE_SIZE 5
@@ -45,7 +45,6 @@ typedef enum {
 static const uint16_t Forward_Max_Current_A[] = {50, 100, 200, 300, 325};
 static const uint16_t Regen_Max_Current_A[] = {0, 15, 30, 45, 60, 75, 90, 105, 120};
 
-
 // Checks stateData for critical errors
 bool CriticalError(volatile const ECU_StateData *stateData);
 SDC_Level bmsLevel(volatile const ECU_StateData *stateData);
@@ -64,12 +63,9 @@ void disable_inverter(const ECU_StateData *stateData);
 void Send_VCP_APPS(const ECU_StateData *stateData, uint16_t apps1_raw, uint16_t apps2_raw);
 // Return Max Current from Regen & Forward codes
 uint16_t MaxCurrentFromCode(uint8_t i_code, const uint16_t *max_current_table, uint8_t table_length);
-//GR Inverter
+// GR Inverter
 uint16_t Encode_GR_Inv_Current(float amps);
 HAL_StatusTypeDef SendInverterConfig(const ECU_StateData *stateData);
 float InverterDCCurrentLimit(const ECU_StateData *stateData);
-
-
-
 
 #endif

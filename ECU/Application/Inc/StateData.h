@@ -31,8 +31,6 @@
 #define APPS_BSE_CUT_TRAVEL 0.25f
 #define APPS_BSE_RESET_TRAVEL 0.05f
 
-
-
 typedef union {
 	struct {
 		uint8_t ECUState;
@@ -114,13 +112,11 @@ typedef volatile struct ECU_StateData {
 
 	uint16_t max_fwd_current;
 	uint16_t max_rev_current;
-	
 
 	uint32_t time_start_precharge; // for potential comms errors while precharging
 	uint32_t discharge_start_millis;
 	uint32_t last_discharge_request_millis;
 	uint32_t last_inv_config_millis;
-
 
 	uint8_t tractivebattery_soc;
 	uint8_t glv_soc;
@@ -140,7 +136,6 @@ typedef volatile struct ECU_StateData {
 	bool enable_regen;
 
 	bool apps_bse_violation;
-
 
 	GR_ECU_State ecu_state;
 

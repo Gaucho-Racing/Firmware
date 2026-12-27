@@ -33,7 +33,6 @@ CubeCAN_Handle *ECU_GetCANHandle(GRCAN_BUS_ID bus)
 	}
 }
 
-
 HAL_StatusTypeDef ECU_CAN_Send_DTI(GRCAN_CUSTOM_ID msgID, const void *data, uint8_t size)
 {
 	if (data == NULL || size > 8) {
@@ -121,8 +120,8 @@ void SendECUConfigOverCAN(const ECU_StateData *stateData)
 					.bspd_min_threshold = (uint8_t)(stateData->bspd_min_thresh * 20.0f),
 					.bspd_max_threshold = (uint8_t)(stateData->bspd_max_thresh * 20.0f),
 					.max_precharge_time = (uint8_t)(stateData->max_precharge_time_ms / 10)};
-					//.regen_strength = (uint8_t)(stateData->regen_strength * 10),
-					//.enable_regen = stateData->enable_regen};
+	//.regen_strength = (uint8_t)(stateData->regen_strength * 10),
+	//.enable_regen = stateData->enable_regen};
 
 	CubeCAN_Send(stateData->data_can, GRCAN_TCM, GRCAN_ECU_CONFIG, &message, sizeof(message));
 }
