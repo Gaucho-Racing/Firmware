@@ -29,6 +29,11 @@ WS2812SPI_Handle *WS2812SPI_Entrance(SPI_HandleTypeDef *const hspi, const WS2812
 		return NULL;
 	}
 
+	if (config->spi_bits_per_pixel > WS2812SPI_MAX_SPI_BITS_PER_PIXEL) {
+		LOGOMATIC_ERROR("WS2812SPI_Entrance: SPI bits per pixel exceeds configured maximum");
+		return NULL;
+	}
+
 	for (uint32_t i = 0U; i < WS2812SPI_MAX_INSTANCES; ++i) {
 		if (handles[i].spi == hspi) {
 			LOGOMATIC_ERROR("WS2812SPI_Entrance: SPI handle is already initialized");
