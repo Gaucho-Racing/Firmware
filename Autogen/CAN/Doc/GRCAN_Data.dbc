@@ -3951,37 +3951,37 @@ BO_ 2167426564 TireTemp_RR_Frame_23_to_TCM: 64 TireTemp_RR
 BO_ 2176844290 BrakeTemp_FL_Ping_to_ECU: 4 BrakeTemp_FL
  SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ECU
 
-BO_ 2176864258 BrakeTemp_FL_Wheel_Speed_to_ECU: 16 BrakeTemp_FL
+BO_ 2176864258 BrakeTemp_FL_Wheel_Speed_to_ECU: 2 BrakeTemp_FL
  SG_ speed : 0|16@1+ (0.125,0) [0|0] "RPM"  ECU
 
-BO_ 2176864002 BrakeTemp_FL_Temp_to_ECU: 16 BrakeTemp_FL
+BO_ 2176864002 BrakeTemp_FL_Temp_to_ECU: 2 BrakeTemp_FL
  SG_ temp : 0|16@1+ (1,0) [0|0] "C"  ECU
 
 BO_ 2177892866 BrakeTemp_FR_Ping_to_ECU: 4 BrakeTemp_FR
  SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ECU
 
-BO_ 2177912834 BrakeTemp_FR_Wheel_Speed_to_ECU: 16 BrakeTemp_FR
+BO_ 2177912834 BrakeTemp_FR_Wheel_Speed_to_ECU: 2 BrakeTemp_FR
  SG_ speed : 0|16@1+ (0.125,0) [0|0] "RPM"  ECU
 
-BO_ 2177912578 BrakeTemp_FR_Temp_to_ECU: 16 BrakeTemp_FR
+BO_ 2177912578 BrakeTemp_FR_Temp_to_ECU: 2 BrakeTemp_FR
  SG_ temp : 0|16@1+ (1,0) [0|0] "C"  ECU
 
 BO_ 2178941442 BrakeTemp_RL_Ping_to_ECU: 4 BrakeTemp_RL
  SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ECU
 
-BO_ 2178961410 BrakeTemp_RL_Wheel_Speed_to_ECU: 16 BrakeTemp_RL
+BO_ 2178961410 BrakeTemp_RL_Wheel_Speed_to_ECU: 2 BrakeTemp_RL
  SG_ speed : 0|16@1+ (0.125,0) [0|0] "RPM"  ECU
 
-BO_ 2178961154 BrakeTemp_RL_Temp_to_ECU: 16 BrakeTemp_RL
+BO_ 2178961154 BrakeTemp_RL_Temp_to_ECU: 2 BrakeTemp_RL
  SG_ temp : 0|16@1+ (1,0) [0|0] "C"  ECU
 
 BO_ 2179990018 BrakeTemp_RR_Ping_to_ECU: 4 BrakeTemp_RR
  SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ECU
 
-BO_ 2180009986 BrakeTemp_RR_Wheel_Speed_to_ECU: 16 BrakeTemp_RR
+BO_ 2180009986 BrakeTemp_RR_Wheel_Speed_to_ECU: 2 BrakeTemp_RR
  SG_ speed : 0|16@1+ (0.125,0) [0|0] "RPM"  ECU
 
-BO_ 2180009730 BrakeTemp_RR_Temp_to_ECU: 16 BrakeTemp_RR
+BO_ 2180009730 BrakeTemp_RR_Temp_to_ECU: 2 BrakeTemp_RR
  SG_ temp : 0|16@1+ (1,0) [0|0] "C"  ECU
 
 CM_ SG_ 2183159554 button_flags "[Byte 0 / Bits 0-7] bit 0 (mask 0x01) left held. Bit 1 (mask 0x02) right held. Bits 2-7 Reserved";

@@ -495,7 +495,7 @@ var CAN = Spec{
 		},
 		"Brake_Temp": {
 			MsgID:  Ptr[uint16](79),
-			Length: 16,
+			Length: 2,
 			Routes: []Route{
 				{Bus: "Data", Sender: "BrakeTemp_FL", Receiver: "ECU", CANID: 0x1c04f02, Extended: true, BRS: true},
 				{Bus: "Data", Sender: "BrakeTemp_FR", Receiver: "ECU", CANID: 0x1d04f02, Extended: true, BRS: true},
@@ -2420,7 +2420,7 @@ var CAN = Spec{
 		},
 		"Wheel_Speed": {
 			MsgID:  Ptr[uint16](80),
-			Length: 16,
+			Length: 2,
 			Routes: []Route{
 				{Bus: "Data", Sender: "BrakeTemp_FL", Receiver: "ECU", CANID: 0x1c05002, Extended: true, BRS: true},
 				{Bus: "Data", Sender: "BrakeTemp_FR", Receiver: "ECU", CANID: 0x1d05002, Extended: true, BRS: true},

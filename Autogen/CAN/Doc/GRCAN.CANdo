@@ -8667,7 +8667,7 @@ Message ID:
       map equation: "x*340*2^-16 - 40"
   Brake Temp:
     MSG ID: 0x04F
-    MSG LENGTH: 16
+    MSG LENGTH: 2
     temp:
       bit_start: 0
       comment: Brake rotor Temp
@@ -8676,7 +8676,7 @@ Message ID:
       map equation: "x*340*2^-16 - 40"
   Wheel Speed:
     MSG ID: 0x050
-    MSG LENGTH: 16
+    MSG LENGTH: 2
     speed:
       bit_start: 0
       comment: Wheel speed rpm
