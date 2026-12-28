@@ -8,7 +8,7 @@ TODO
 
 Set SPI mode to transmit-only master, 8-bit data size, MSB first
 
-Baud rate should be prescaled to match the encoding, for example ~2.4-3 MHz for 3 SPI bits per NoePixel bit
+Baud rate should be prescaled to match the encoding, for example TODO
 
 TODO
 
