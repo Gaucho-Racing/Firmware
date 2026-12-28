@@ -71,6 +71,7 @@ HAL_StatusTypeDef WS2812SPI_Write(WS2812SPI_Handle *const handle, const WS2812SP
 		return HAL_BUSY;
 	}
 
+	private_handle->busy = true;
 	memset(private_handle->encoded_buffer, 0, sizeof(private_handle->encoded_buffer));
 
 	uint32_t encoded_bit = 0U;
@@ -88,7 +89,6 @@ HAL_StatusTypeDef WS2812SPI_Write(WS2812SPI_Handle *const handle, const WS2812SP
 	uint16_t reset_bytes = (private_handle->config.spi_bits_per_pixel == 3U) ? WS2812SPI_RESET_BYTES_3B : WS2812SPI_RESET_BYTES_8B;
 	private_handle->encoded_buffer_size = (uint16_t)(((encoded_bit + 7U) / 8U) + reset_bytes);
 
-	private_handle->busy = true;
 	HAL_StatusTypeDef status = HAL_SPI_Transmit(private_handle->spi, private_handle->encoded_buffer, private_handle->encoded_buffer_size, HAL_MAX_DELAY);
 	private_handle->busy = false;
 
