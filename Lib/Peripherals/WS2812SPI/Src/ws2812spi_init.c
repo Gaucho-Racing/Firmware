@@ -14,6 +14,18 @@ WS2812SPI_Handle *WS2812SPI_Entrance(SPI_HandleTypeDef *const hspi, const WS2812
 		return NULL;
 	}
 
+	if (hspi->State != HAL_SPI_STATE_READY) {
+		LOGOMATIC_ERROR("WS2812SPI_Entrance: SPI must be initialized and ready");
+		return NULL;
+	}
+
+	if (hspi->Init.Mode != SPI_MODE_MASTER ||
+		hspi->Init.DataSize != SPI_DATASIZE_8BIT ||
+		hspi->Init.FirstBit != SPI_FIRSTBIT_MSB) {
+		LOGOMATIC_ERROR("WS2812SPI_Entrance: SPI must be master, 8-bit, and MSB first");
+		return NULL;
+	}
+
 	if (config == NULL) {
 		LOGOMATIC_ERROR("WS2812SPI: Config is NULL");
 		return NULL;
