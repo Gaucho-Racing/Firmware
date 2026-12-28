@@ -2077,16 +2077,12 @@ typedef struct {
 typedef struct {
 	/** Brake rotor Temp (Byte 0) */
 	uint16_t temp;
-	/** Reserved (Byte 2) */
-	uint8_t reserved[14];
 } GRCAN_BRAKE_TEMP_MSG;
 
 /** Wheel Speed */
 typedef struct {
 	/** Wheel speed rpm (Byte 0) */
 	uint16_t speed;
-	/** Reserved (Byte 2) */
-	uint8_t reserved[14];
 } GRCAN_WHEEL_SPEED_MSG;
 
 /** Suspension IMU Mag Data */
