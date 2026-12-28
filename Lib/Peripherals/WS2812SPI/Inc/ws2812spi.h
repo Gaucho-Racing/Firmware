@@ -41,23 +41,27 @@ HAL_StatusTypeDef WS2812SPI_Write(WS2812SPI_Handle *const handle, const WS2812SP
 #define WS2812SPI_MAX_SPI_BITS_PER_PIXEL 8U
 #endif
 
+#ifndef WS2812SPI_AVAILABLE_SPI_INSTANCES
+#if defined(SPI1) && defined(SPI2) && defined(SPI3) && defined(SPI4) && defined(SPI5) && defined(SPI6)
+#define WS2812SPI_AVAILABLE_SPI_INSTANCES 6U
+#elif defined(SPI1) && defined(SPI2) && defined(SPI3) && defined(SPI4) && defined(SPI5)
+#define WS2812SPI_AVAILABLE_SPI_INSTANCES 5U
+#elif defined(SPI1) && defined(SPI2) && defined(SPI3) && defined(SPI4)
+#define WS2812SPI_AVAILABLE_SPI_INSTANCES 4U
+#elif defined(SPI1) && defined(SPI2) && defined(SPI3)
+#define WS2812SPI_AVAILABLE_SPI_INSTANCES 3U
+#elif defined(SPI1) && defined(SPI2)
+#define WS2812SPI_AVAILABLE_SPI_INSTANCES 2U
+#elif defined(SPI1)
+#define WS2812SPI_AVAILABLE_SPI_INSTANCES 1U
+#else
+#define WS2812SPI_AVAILABLE_SPI_INSTANCES 0U
+#endif
+#endif
+
 #ifndef WS2812SPI_MAX_INSTANCES
 #pragma warning "WS2812SPI_MAX_INSTANCES is not defined. Please define it in `main.h` to use less than the maximum number of SPI instances available on your MCU"
-#if defined(SPI1) && defined(SPI2) && defined(SPI3) && defined(SPI4) && defined(SPI5) && defined(SPI6)
-#define WS2812SPI_MAX_INSTANCES 6U
-#elif defined(SPI1) && defined(SPI2) && defined(SPI3) && defined(SPI4) && defined(SPI5)
-#define WS2812SPI_MAX_INSTANCES 5U
-#elif defined(SPI1) && defined(SPI2) && defined(SPI3) && defined(SPI4)
-#define WS2812SPI_MAX_INSTANCES 4U
-#elif defined(SPI1) && defined(SPI2) && defined(SPI3)
-#define WS2812SPI_MAX_INSTANCES 3U
-#elif defined(SPI1) && defined(SPI2)
-#define WS2812SPI_MAX_INSTANCES 2U
-#elif defined(SPI1)
-#define WS2812SPI_MAX_INSTANCES 1U
-#else
-#define WS2812SPI_MAX_INSTANCES 0U
-#endif
+#define WS2812SPI_MAX_INSTANCES WS2812SPI_AVAILABLE_SPI_INSTANCES
 #endif
 
 #endif

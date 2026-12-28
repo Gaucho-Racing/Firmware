@@ -6,6 +6,7 @@
 
 static_assert(WS2812SPI_MAX_INSTANCES > 0, "WS2812SPI_MAX_INSTANCES must be greater than 0");
 static_assert(WS2812SPI_MAX_INSTANCES <= 6, "WS2812SPI_MAX_INSTANCES cannot exceed six SPI peripherals");
+static_assert(WS2812SPI_MAX_INSTANCES <= WS2812SPI_AVAILABLE_SPI_INSTANCES, "WS2812SPI_MAX_INSTANCES cannot exceed the number of SPI peripherals available on this MCU");
 
 static_assert(WS2812SPI_MAX_LEDS > 0, "WS2812SPI_MAX_LEDS must be greater than 0");
 static_assert(WS2812SPI_MAX_LEDS <= UINT16_MAX, "WS2812SPI_MAX_LEDS must fit in a uint16_t");
