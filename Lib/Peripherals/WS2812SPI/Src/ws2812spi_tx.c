@@ -14,9 +14,9 @@ static void WS2812SPI_Private_Pack(uint8_t *const buffer, uint32_t *const encode
 
 	const uint8_t masked_value = value & (uint8_t)((1U << width) - 1U);
 	for (int8_t bit = (int8_t)(width - 1U); bit >= 0; --bit) {
-		uint32_t byte_index = *encoded_bit / 8U;
-		uint32_t bit_index = *encoded_bit % 8U;
-		uint8_t output_bit = (masked_value >> bit) & 1U;
+		const uint32_t byte_index = *encoded_bit / 8U;
+		const uint32_t bit_index = *encoded_bit % 8U;
+		const uint8_t output_bit = (masked_value >> bit) & 1U;
 
 		buffer[byte_index] |= (uint8_t)(output_bit << (7U - bit_index));
 		++(*encoded_bit);
@@ -26,8 +26,8 @@ static void WS2812SPI_Private_Pack(uint8_t *const buffer, uint32_t *const encode
 static void WS2812SPI_Private_Encode_3b_Color(uint8_t *const buffer, uint32_t *const encoded_bit, const uint8_t value)
 {
 	for (int8_t bit = 7; bit >= 0; --bit) {
-		uint8_t neopixel_bit = (value >> bit) & 1U;
-		uint8_t pattern = neopixel_bit ? 0x6U : 0x4U;
+		const uint8_t neopixel_bit = (value >> bit) & 1U;
+		const uint8_t pattern = neopixel_bit ? 0x6U : 0x4U;
 		WS2812SPI_Private_Pack(buffer, encoded_bit, pattern, 3U);
 	}
 }
@@ -35,7 +35,7 @@ static void WS2812SPI_Private_Encode_3b_Color(uint8_t *const buffer, uint32_t *c
 static void WS2812SPI_Private_Encode_8b_Color(uint8_t *const buffer, uint32_t *const encoded_bit, const uint8_t value)
 {
 	for (int8_t bit = 7; bit >= 0; --bit) {
-		uint8_t neopixel_bit = (value >> bit) & 1U;
+		const uint8_t neopixel_bit = (value >> bit) & 1U;
 		buffer[*encoded_bit / 8U] = neopixel_bit ? 0xF8U : 0xC0U;
 		*encoded_bit += 8U;
 	}
@@ -76,7 +76,7 @@ HAL_StatusTypeDef WS2812SPI_Write(WS2812SPI_Handle *const handle, const WS2812SP
 	uint32_t encoded_bit = 0U;
 	for (uint16_t led = 0U; led < led_count; ++led) {
 		for (uint8_t channel = 0U; channel < 3U; ++channel) {
-			uint8_t value = WS2812SPI_Private_Channel(&colors[led], channel);
+			const uint8_t value = WS2812SPI_Private_Channel(&colors[led], channel);
 			if (private_handle->config.spi_bits_per_pixel == 3U) {
 				WS2812SPI_Private_Encode_3b_Color(private_handle->encoded_buffer, &encoded_bit, value);
 			} else {
