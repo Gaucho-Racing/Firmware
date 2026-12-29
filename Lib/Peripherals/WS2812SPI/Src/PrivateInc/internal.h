@@ -49,6 +49,6 @@ typedef struct WS2812SPI_Private_Handle {
 } WS2812SPI_Private_Handle;
 
 /// @brief Array of private handles
-extern WS2812SPI_Private_Handle handles[WS2812SPI_MAX_INSTANCES];
+extern WS2812SPI_Private_Handle ws2812spi_handles[WS2812SPI_MAX_INSTANCES];
 
 #endif

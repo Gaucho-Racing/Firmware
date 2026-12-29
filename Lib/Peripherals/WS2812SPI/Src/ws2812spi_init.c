@@ -47,19 +47,19 @@ WS2812SPI_Handle *WS2812SPI_Entrance(SPI_HandleTypeDef *const hspi, const WS2812
 	}
 
 	for (uint32_t i = 0U; i < WS2812SPI_MAX_INSTANCES; ++i) {
-		if (handles[i].spi == hspi) {
+		if (ws2812spi_handles[i].spi == hspi) {
 			LOGOMATIC_ERROR("WS2812SPI_Entrance: SPI handle is already initialized");
 			return NULL;
 		}
 	}
 
 	for (uint32_t i = 0U; i < WS2812SPI_MAX_INSTANCES; ++i) {
-		if (!handles[i].started) {
-			memset(&handles[i], 0, sizeof(handles[i]));
-			handles[i].spi = hspi;
-			handles[i].config = *config;
-			handles[i].started = true;
-			return &handles[i];
+		if (!ws2812spi_handles[i].started) {
+			memset(&ws2812spi_handles[i], 0, sizeof(ws2812spi_handles[i]));
+			ws2812spi_handles[i].spi = hspi;
+			ws2812spi_handles[i].config = *config;
+			ws2812spi_handles[i].started = true;
+			return &ws2812spi_handles[i];
 		}
 	}
 
