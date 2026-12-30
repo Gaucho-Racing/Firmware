@@ -26,40 +26,40 @@
  * @remark Intentionally not a globally accessible variable
  */
 
-ECU_StateData stateLump = {// Start on GLV On
-			   .ecu_state = GR_GLV_ON,
-			   // Assume ACU good at boot
-			   .acu_software_latch = 1,
-			   // Startup at minimum power
-			   .powerlevel = 0,
-			   // See CANdo specification
-			   .torquemap = 1,
-			   // APPS Deadzone
-			   .apps_deadzone = 0.08f,
-			   // BMS thresholds
-			   .bms_min_thresh = 0.3f,
-			   .bms_max_thresh = 1.6f,
-			   // IMD thresholds
-			   .imd_min_thresh = 0.3f,
-			   .imd_max_thresh = 1.6f,
-			   // BSPD thresholds
-			   .bspd_min_thresh = 0.6f,
-			   .bspd_max_thresh = 1.35f,
-			   // Timings
-			   .ping_timeout_delay_ms = 250,
-			   .max_precharge_time_ms = 8000,
-			   // Pedals
-			   .brake_f_min = 720,
-			   .brake_r_min = 700,
-			   .brake_bse_min = 720, // Same exact input as brake f
-			   .apps_1_min = 2375,
-			   .apps_2_min = 2430,
-			   .apps_1_max = 1897,
-			   .apps_2_max = 1926,
-			   // Regen
-			   .regen_strength = 2, // Not used
-			   .enable_regen = true,
-			   .SDC_startup_condition = true};
+ECU_StateData stateLump = { // Start on GLV On
+    .ecu_state = GR_GLV_ON,
+    // Assume ACU good at boot
+    .acu_software_latch = 1,
+    // Startup at minimum power
+    .powerlevel = 0,
+    // See CANdo specification
+    .torquemap = 1,
+    // APPS Deadzone
+    .apps_deadzone = 0.08f,
+    // BMS thresholds
+    .bms_min_thresh = 0.3f,
+    .bms_max_thresh = 1.6f,
+    // IMD thresholds
+    .imd_min_thresh = 0.3f,
+    .imd_max_thresh = 1.6f,
+    // BSPD thresholds
+    .bspd_min_thresh = 0.6f,
+    .bspd_max_thresh = 1.35f,
+    // Timings
+    .ping_timeout_delay_ms = 250,
+    .max_precharge_time_ms = 8000,
+    // Pedals
+    .brake_f_min = 720,
+    .brake_r_min = 700,
+    .brake_bse_min = 720, // Same exact input as brake f
+    .apps_1_min = 2375,
+    .apps_2_min = 2430,
+    .apps_1_max = 1897,
+    .apps_2_max = 1926,
+    // Regen
+    .regen_strength = 2, // Not used
+    .enable_regen = true,
+    .SDC_startup_condition = true};
 
 static uint32_t millis_since_boot;
 void ECU_State_Tick(void)

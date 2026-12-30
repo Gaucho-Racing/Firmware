@@ -1,5 +1,5 @@
-#include <stdint.h>
 #include <assert.h>
+#include <stdint.h>
 
 #ifndef GRCAN_CUSTOM_ID_H
 #define GRCAN_CUSTOM_ID_H
