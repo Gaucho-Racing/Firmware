@@ -109,7 +109,7 @@ int main(void)
 	/* USER CODE BEGIN 2 */
 	CubeCAN_Config primaryCanConfig = {.rx_callback = CANdler_Callback, .context.busid_user_context = GRCAN_BUS_PRIMARY, .sending_node_id = GRCAN_DEBUG};
 	CubeCAN_Config dataCanConfig = {.rx_callback = CANdler_Callback, .context.busid_user_context = GRCAN_BUS_DATA, .sending_node_id = GRCAN_DEBUG};
-	CubeCAN_Config chargerCanConfig = {.rx_callback = CANdler_Callback, .context.busid_user_context = GRCAN_BUS_CHARGER, .sending_node_id = GRCAN_DEBUG};
+	CubeCAN_Config chargerCanConfig = {.rx_callback = CANdler_Callback, .context.busid_user_context = GRCAN_BUS_CHARGING, .sending_node_id = GRCAN_DEBUG};
 
 	primaryHandle = CubeCAN_Entrance(&hfdcan1, &primaryCanConfig);
 	if (primaryHandle == NULL) {
