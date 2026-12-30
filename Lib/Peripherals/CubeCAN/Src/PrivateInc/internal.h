@@ -197,7 +197,7 @@ HAL_StatusTypeDef CubeCAN_Private_Release(CubeCAN_Handle *const handle);
  * @brief Sends a CAN message using the CubeCAN CAN handle, with the specified identifier, data payload, and size.
  * @param handle Pointer to the CubeCAN CAN handle.
  * @param id The identifier for the message.
- * @param data Pointer to the data payload of the message.
+ * @param data Pointer to the data payload of the message (can be null only when size is 0).
  * @param size The size of the data payload in bytes.
  * @return HAL_StatusTypeDef indicating the success or failure of the operation.
  * @note The size of the data payload must not exceed FDCAN_MAX_DATA_BYTES (64 bytes). If the size exceeds this limit, the function will return HAL_ERROR.
