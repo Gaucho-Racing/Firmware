@@ -1,68 +1,14 @@
-/**
- * @file GRCAN_CUSTOM_ID.h
- * @brief Gaucho Racing GR27 Third-Party / Vendor Custom CAN Identifier Definitions.
- *
- * Defines verified CAN identifiers for all five vendor-supplied nodes listed as
- * `GR ID = N/A` in `initcanspec27/nodes.md`:
- *
- * 1. **DTI HV-500 Inverter** (`Primary` bus, CAN 2.0B @ 1 Mbps, 29-bit Extended,
- *    Node ID `0x16` = 22, Big-Endian Motorola):
- *    - Protocol: **DTI CAN2 Map V2.4**.
- *    - Frame ID formula: `(packet_id << 8) | 0x16`.
- *    - Commands  (`ECU -> DTI`): PIDs `0x01..0x0C` -> `0x00000116..0x00000C16` (12 commands).
- *    - Telemetry (`DTI -> Bus`): PIDs `0x20..0x24` -> `0x00002016..0x00002416`.
- *    - `DTI_DATA_5_CAN_ID` (`0x00002416`) Byte 7 reports CAN map version `24`.
- *
- * 2. **2026 FSAE EV Standard Energy Meter** (`Charging` bus, 500 kbps FIXED,
- *    **11-bit Standard IDs**, Little-Endian Intel):
- *    - `0x10D` Meas (EM -> Bus), `0x40D` Status (EM -> Bus), `0x60D` Temp
- *      (ACU -> EM, **REQUIRED >= 4 Hz**), `0x30D`/`0x30E` Team Data (Optional).
- *    - Requires 11-bit Standard ID (`FDCAN_STANDARD_ID`) support in `CubeCAN`.
- *
- * 3. **Elcon / TC Charger HK-LF-540-14** (`Charging` bus, 29-bit Extended J1939,
- *    Big-Endian Motorola):
- *    - `0x1806E5F4` Control (ACU/BMS `0xF4` -> Charger `0xE5`; byte 4: `0`=Start, `1`=Stop).
- *    - `0x18FF50E5` Data (Charger `0xE5` -> Broadcast `0x50`).
- *
- * 4. **Bender ISOMETER iso175 IMD** (`Charging` bus, 29-bit Extended SAE J1939,
- *    default SA `0xF4`, Little-Endian Intel, D00415_03_N_XXEN 07.2025):
- *    - Warning: Bender iso175 reserves `0x400`, `0x401`, `0x410`, `0x500`, `0x501`,
- *      `0x510` for internal diagnostics — do not transmit on those IDs.
- *
- * 5. **Central Node — Inertial Sense IG-2-IMX-5 GPS/INS** (`Primary` bus, CAN 2.0B
- *    @ 1 Mbps, 29-bit Extended IDs, Little-Endian Intel):
- *    - Assigned block **`0x10000000 .. 0x1000001A`** (`0x10000000 | cid`,
- *      matching Inertial Sense SDK `enum can_cid_t` indices `0..26` 1-to-1):
- *      (a) Bit 28 = `1` -> zero collision with GR27 native frames (bit 28 = `0`),
- *          DTI HV-500 (`0x0000xxxx`), and J1939 (`0x18...`/`0x1C...`).
- *      (b) Lower CAN arbitration priority than DTI and GR27 control/safety frames.
- *      (c) `> 0x7FF` forces IMX-5 to transmit 29-bit Extended frames automatically.
- *      (d) Capturable in a single STM32 FDCAN extended range filter
- *          (`0x10000000 .. 0x1000001A`) or mask filter (`0x10000000 / 0x1FFFFFE0`).
- *      (e) Configure `DID_CAN_CONFIG.can_transmit_address[cid] = 0x10000000 + cid`
- *          and Save Persistent in EvalTool/CLTool.
- *
- * Target toolchain: GNU C11 (`arm-none-eabi-gcc` on STM32, host `gcc` for HOOTL).
- */
+#include <stdint.h>
+#include <assert.h>
 
 #ifndef GRCAN_CUSTOM_ID_H
 #define GRCAN_CUSTOM_ID_H
-
-#include <stdint.h>
 
 /**
  * @brief Third-party vendor CAN identifiers (29-bit Extended and 11-bit Standard).
  * @note All values fit within positive signed 32-bit `int` (`<= 0x7FFFFFFF`).
  */
 typedef enum {
-	/* =========================================================================
-	 * DTI HV-500 Inverter — CAN2 Map V2.4 (Node ID 0x16 = 22)
-	 * Bus: Primary (1 Mbps, CAN 2.0B) | 29-bit Extended | BIG-ENDIAN (Motorola)
-	 * Formula: (packet_id << 8) | 0x16
-	 * ========================================================================= */
-
-	/* --- Commands: ECU -> DTI (PIDs 0x01..0x0C; 12 commands) --- */
-
 	/** [29-bit Ext | ECU -> DTI | 2B/8B BE] V2.4 PID 0x01: Set AC current (i16 * 0.1 Apk). */
 	DTI_SET_AC_CURRENT_CAN_ID = 0x00000116,
 	/** [29-bit Ext | ECU -> DTI | 2B/8B BE] V2.4 PID 0x02: Set brake current (i16 * 0.1 Apk, positive only). */
@@ -87,9 +33,6 @@ typedef enum {
 	DTI_SET_MAX_DC_BRAKE_CURRENT_CAN_ID = 0x00000B16,
 	/** [29-bit Ext | ECU -> DTI | 1B/8B]    V2.4 PID 0x0C: Set drive enable (u8: 0x01 = enable, other = disable). */
 	DTI_SET_DRIVE_ENABLE_CAN_ID = 0x00000C16,
-
-	/* --- Telemetry: DTI -> Bus (PIDs 0x20..0x24) --- */
-
 	/** [29-bit Ext | DTI -> Bus | 8B BE] V2.4 PID 0x20: Motion & voltage (ERPM i32, Duty i16*0.1%, DC Voltage i16*1V). */
 	DTI_DATA_1_CAN_ID = 0x00002016,
 	/** [29-bit Ext | DTI -> Bus | 8B BE] V2.4 PID 0x21: Currents (AC current i16*0.1Apk, DC current i16*0.1Adc). */
@@ -101,11 +44,6 @@ typedef enum {
 	/** [29-bit Ext | DTI -> Bus | 8B BE] V2.4 PID 0x24: Inputs & status (Throttle, Brake, DIO, Drive Enable, Limits, Map Ver=24). */
 	DTI_DATA_5_CAN_ID = 0x00002416,
 
-	/* =========================================================================
-	 * 2026 FSAE EV Standard Energy Meter (Manual 10.27.2026)
-	 * Bus: Charging (500 kbps FIXED) | 11-bit STANDARD ID | LITTLE-ENDIAN
-	 * ========================================================================= */
-
 	/** [11-bit STD | EM -> Bus | 20 ms | 8B LE] Measurement: float Current [A], float Voltage [V]. */
 	EM_MEAS_CAN_ID = 0x10D,
 	/** [11-bit STD | Team -> EM | Optional | 8B LE] Team Data 1: int32 Signal 1, int32 Signal 2. */
@@ -116,12 +54,6 @@ typedef enum {
 	EM_STATUS_CAN_ID = 0x40D,
 	/** [11-bit STD | ACU -> EM | REQUIRED >= 4 Hz | 8B LE] Temperature: 3x u16 Max/Min/Avg cell temp (0.1 degC/bit). */
 	EM_TEMP_CAN_ID = 0x60D,
-
-	/* =========================================================================
-	 * Central Node — Inertial Sense IG-2-IMX-5 GPS/INS (Classic CAN 2.0B)
-	 * Bus: Primary (1 Mbps, CAN 2.0B) | 29-bit Extended | LITTLE-ENDIAN
-	 * Formula: 0x10000000 | can_cid_t (indices 0..26, matches SDK data_sets.h)
-	 * ========================================================================= */
 
 	/** [29-bit Ext | IMX-5 -> Bus | 8B LE] CID 0:  GPS week & time-of-week ms (`is_can_time`). */
 	IMX_INS_TIME_CAN_ID = 0x10000000,
@@ -178,20 +110,10 @@ typedef enum {
 	/** [29-bit Ext | IMX-5 -> Bus | 6B LE] CID 26: INS roll + dual IMU roll rates (`is_can_roll_rollRate`). */
 	IMX_ROLL_ROLLRATE_CAN_ID = 0x1000001A,
 
-	/* =========================================================================
-	 * Elcon / TC Charger HK-LF-540-14 (Elcon CAN Spec Doc 0010 Ver 0A)
-	 * Bus: Charging | 29-bit Extended J1939 | BIG-ENDIAN (Motorola)
-	 * ========================================================================= */
-
 	/** [29-bit Ext J1939 | ACU/BMS (0xF4) -> Charger (0xE5) | 8B BE] Max V (0.1V), Max I (0.1A), Control (0=Start, 1=Stop). */
 	CHARGER_CONTROL_CAN_ID = 0x1806E5F4,
 	/** [29-bit Ext J1939 | Charger (0xE5) -> Broadcast (0x50) | 8B BE] Out V (0.1V), Out I (0.1A), Status flags. */
 	CHARGER_DATA_CAN_ID = 0x18FF50E5,
-
-	/* =========================================================================
-	 * Bender ISOMETER iso175 IMD (SAE J1939, D00415_03_N_XXEN 07.2025)
-	 * Bus: Charging | 29-bit Extended J1939 | SA 0xF4 | LITTLE-ENDIAN
-	 * ========================================================================= */
 
 	/** [29-bit Ext J1939 | Host (0x17) -> IMD | 3B] Read PGN_Info_xx request (`[0x00..0x04, 0xFF, 0x00]`). */
 	IMD_PGN_REQUEST_CAN_ID = 0x18EAFF17,
@@ -213,6 +135,6 @@ typedef enum {
 	IMD_DEVICE_INFO_BAM_CAN_ID = 0x1CECFFF4,
 } GRCAN_CUSTOM_ID;
 
-_Static_assert(sizeof(GRCAN_CUSTOM_ID) == sizeof(uint32_t), "GRCAN_CUSTOM_ID must be 32 bits wide to hold 29-bit extended CAN IDs");
+static_assert(sizeof(GRCAN_CUSTOM_ID) == sizeof(uint32_t), "GRCAN_CUSTOM_ID must be 32 bits wide to hold 29-bit extended CAN IDs");
 
-#endif /* GRCAN_CUSTOM_ID_H */
+#endif

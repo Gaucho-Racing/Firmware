@@ -1,29 +1,4 @@
-/**
- * @file GRCAN_NODE_ID.h
- * @brief Gaucho Racing GR27 CAN Node Identifier (GR ID) Definitions.
- *
- * Derived from `initcanspec27/nodes.md`.
- * Target toolchain: GNU C11 (`arm-none-eabi-gcc` on STM32, host `gcc` for HOOTL).
- *
- * GR27 29-bit extended CAN identifier wire layout (`CubeCAN_Identifier`):
- *   raw_id = ((uint32_t)tx_node_id << 20) | ((uint32_t)msg_id << 8) | rx_node_id
- *
- * Notes:
- * - `GRCAN_ECU` and `GRCAN_CCU` intentionally share GR ID `0x02` because they
- *   reside on disjoint buses (ECU: Primary + Data; CCU: Charging only).
- * - `GRCAN_ALL = 0xFF` keeps `GRCAN_NODE_ID` 8-bit unsigned (`[0x00, 0xFF]`)
- *   under `-fshort-enums` for `CubeCAN_Identifier`'s 8-bit `tx_node_id` /
- *   `rx_node_id` bitfields, and guarantees every GR27 frame has
- *   `raw_id >= 0x00100000` (zero overlap with DTI HV-500 extended frames
- *   `0x00000116..0x00002416`).
- * - Vendor-supplied nodes listed as `N/A` in `initcanspec27/nodes.md` are
- *   omitted here; their CAN IDs live in `GRCAN_CUSTOM_ID.h`:
- *     * DTI Inverter  (Primary bus)  — DTI HV-500, CAN2 v2.4, Node ID `0x16`
- *     * Charger       (Charging bus) — Elcon / TC HK-LF-540-14 (J1939 SA `0xE5`)
- *     * Energy Meter  (Charging bus) — 2026 FSAE EV Energy Meter (11-bit Std IDs)
- *     * IMD           (Charging bus) — Bender ISOMETER iso175 (J1939 SA `0xF4`)
- *     * Central Node  (Primary bus)  — Inertial Sense IG-2-IMX-5 (`0x10000000..0x1000001A`)
- */
+#include <assert.h>
 
 #ifndef GRCAN_NODE_ID_H
 #define GRCAN_NODE_ID_H
@@ -98,6 +73,6 @@ typedef enum {
 	GRCAN_ALL = 0xFF,
 } GRCAN_NODE_ID;
 
-_Static_assert(GRCAN_ALL == 0xFF, "GRCAN_ALL must be 0xFF per initcanspec27/nodes.md");
+static_assert(GRCAN_ALL == 0xFF, "GRCAN_ALL must be 0xFF per initcanspec27/nodes.md");
 
-#endif /* GRCAN_NODE_ID_H */
+#endif
