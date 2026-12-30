@@ -11,6 +11,11 @@ No claims to accuracy are made herein, a lot of these files were assisted with G
 
 With that, please change these files as you see fit and send a message in [Discord `Electrical > CAN Specification`](https://discord.com/channels/756738476887638107/1565195363843833976) so that the changes can be propogated to other branches.
 
+> [!NOTE]
+> You will need to remove this entire folder and finish migrating to Autogen before asking for your branch to be merged into `main`
+>
+> You can, of course, ask for reviews and other help; but your PR will not be approved if it contains this
+
 ## Propogation
 
 If you change the underlying specification in [`FalseInc`](./) please note it may not be propogated into the actual CAN specification, this is a **temporary** false autogen of the header files.
