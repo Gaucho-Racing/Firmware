@@ -20,3 +20,6 @@ If you change the underlying specification in [`FalseInc`](./) please note it ma
 These files will not be inspected before being replaced by the actual autogen files. Names may change as a function of this replacement.
 
 See [`initcanspec27`](https://github.com/Gaucho-Racing/Firmware/tree/initcanspec27) as the old truth, and [Discord `Electrical > CAN Specification`](https://discord.com/channels/756738476887638107/1565195363843833976) as the new source of truth on the CAN specification.
+
+> [!CAUTION]
+> You must uncomment the line in [`FalseInc_Disclaimer.h`](FalseInc_Disclaimer.h) to accept that this is unofficial and temporary!
