@@ -91,7 +91,7 @@ uint32_t getRTT(uint8_t ID)
 
 void respondToPing(uint8_t busID, uint8_t srcID, uint32_t timestamp)
 {
-	if (srcID == GRCAN_Debugger) {
+	if (srcID == GRCAN_DEBUG) {
 		// bounce ping instead of logging RTT
 		// TODO: verify if this creates a feedback-loop.
 		ECU_CAN_Send(busID, srcID, GRCAN_PING, &(GRCAN_PING_MSG){timestamp}, sizeof(GRCAN_PING_MSG));

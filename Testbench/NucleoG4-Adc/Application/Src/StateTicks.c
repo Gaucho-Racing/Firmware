@@ -26,41 +26,40 @@
  * @remark Intentionally not a globally accessible variable
  */
 
-ECU_StateData stateLump = {
-    // Start on GLV On
-    .ecu_state = GR_GLV_ON,
-    // Assume ACU good at boot
-    .acu_software_latch = 1,
-    // Startup at minimum power
-    .powerlevel = 0,
-    // See CANdo specification
-    .torquemap = 1,
-    // APPS Deadzone
-    .apps_deadzone = 0.08f,
-    // BMS thresholds
-    .bms_min_thresh = 0.3f,
-    .bms_max_thresh = 1.6f,
-    // IMD thresholds
-    .imd_min_thresh = 0.3f,
-    .imd_max_thresh = 1.6f,
-    // BSPD thresholds
-    .bspd_min_thresh = 0.6f,
-    .bspd_max_thresh = 1.35f,
-    // Timings
-    .ping_timeout_delay_ms = 250,
-    .max_precharge_time_ms = 8000,
-    // Pedals
-    .brake_f_min = 720,
-    .brake_r_min = 700,
-    .brake_bse_min = 720, // Same exact input as brake f
-    .apps_1_min = 2375,
-    .apps_2_min = 2430,
-    .apps_1_max = 1897,
-    .apps_2_max = 1926,
-    // Regen
-    .regen_strength = 2, // Not used
-    .enable_regen = true,
-    .SDC_startup_condition = true};
+ECU_StateData stateLump = {// Start on GLV On
+			   .ecu_state = GR_GLV_ON,
+			   // Assume ACU good at boot
+			   .acu_software_latch = 1,
+			   // Startup at minimum power
+			   .powerlevel = 0,
+			   // See CANdo specification
+			   .torquemap = 1,
+			   // APPS Deadzone
+			   .apps_deadzone = 0.08f,
+			   // BMS thresholds
+			   .bms_min_thresh = 0.3f,
+			   .bms_max_thresh = 1.6f,
+			   // IMD thresholds
+			   .imd_min_thresh = 0.3f,
+			   .imd_max_thresh = 1.6f,
+			   // BSPD thresholds
+			   .bspd_min_thresh = 0.6f,
+			   .bspd_max_thresh = 1.35f,
+			   // Timings
+			   .ping_timeout_delay_ms = 250,
+			   .max_precharge_time_ms = 8000,
+			   // Pedals
+			   .brake_f_min = 720,
+			   .brake_r_min = 700,
+			   .brake_bse_min = 720, // Same exact input as brake f
+			   .apps_1_min = 2375,
+			   .apps_2_min = 2430,
+			   .apps_1_max = 1897,
+			   .apps_2_max = 1926,
+			   // Regen
+			   .regen_strength = 2, // Not used
+			   .enable_regen = true,
+			   .SDC_startup_condition = true};
 
 static uint32_t millis_since_boot;
 void ECU_State_Tick(void)
@@ -129,7 +128,7 @@ void ECU_GLV_On(ECU_StateData *stateData)
 	if (stateData->ts_voltage >= SAFE_VOLTAGE_LIMIT) {
 		LOGOMATIC_ERROR("Error: TS Voltage >= %d!\n", SAFE_VOLTAGE_LIMIT);
 		ECU_Transition_To_Tractive_System_Discharge(stateData);
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_Debugger, GRCAN_DEBUG_2_0, "TS-Runwy", 8);
+		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_DEBUG, GRCAN_DEBUG_2_0B, "TS-Runwy", 8);
 		return;
 	}
 
@@ -170,13 +169,13 @@ void ECU_Precharge_Engaged(ECU_StateData *stateData)
 
 	if (CriticalError(stateData) || (millis_since_boot - time_start_precharge) >= stateData->max_precharge_time_ms) {
 		LOGOMATIC_CRITICAL("CRITICAL ERROR! PRECHARGE ENGAGED to TS DISCHARGE START!\n");
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_Debugger, GRCAN_DEBUG_2_0, "TS-P-ITR", 8);
+		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_DEBUG, GRCAN_DEBUG_2_0B, "TS-P-ITR", 8);
 		ECU_Transition_To_Tractive_System_Discharge(stateData);
 		return;
 	}
 	if (stateData->ts_active_button_pressed) {
 		LOGOMATIC_ERROR("ERROR: ts_active PRESSED! PRECHARGE ENGAGED to TS DISCHARGE START!\n");
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_Debugger, GRCAN_DEBUG_2_0, "TS-P-ITR", 8);
+		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_DEBUG, GRCAN_DEBUG_2_0B, "TS-P-ITR", 8);
 		ECU_Transition_To_Tractive_System_Discharge(stateData);
 		return;
 	}
@@ -195,7 +194,7 @@ void ECU_Precharge_Complete(ECU_StateData *stateData)
 	if (CriticalError(stateData)) {
 		LOGOMATIC_CRITICAL("Error: Critical Error Occurred. Discharging Tractive System.\n");
 		ECU_Transition_To_Tractive_System_Discharge(stateData);
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_Debugger, GRCAN_DEBUG_2_0, "HV-CritE", 8);
+		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_DEBUG, GRCAN_DEBUG_2_0B, "HV-CritE", 8);
 		return;
 	}
 
@@ -220,13 +219,13 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 	if (CriticalError(stateData)) {
 		LOGOMATIC_CRITICAL("Error: Critical Error Occured. Discharging Tractive System.\n");
 		ECU_Transition_To_Tractive_System_Discharge(stateData);
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_Debugger, GRCAN_DEBUG_2_0, "DA-CritE", 8);
+		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_DEBUG, GRCAN_DEBUG_2_0B, "DA-CritE", 8);
 		return;
 	}
 	if (stateData->ts_active_button_pressed) {
 		LOGOMATIC_ERROR("Error: TS active button pressed in Drive Active state. Discharging Tractive System.\n");
 		ECU_Transition_To_Tractive_System_Discharge(stateData);
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_Debugger, GRCAN_DEBUG_2_0, "DA-CritE", 8);
+		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_DEBUG, GRCAN_DEBUG_2_0B, "DA-CritE", 8);
 		return;
 	}
 
@@ -380,7 +379,7 @@ void ECU_Tractive_System_Discharge(ECU_StateData *stateData)
 	if (RATE_LIMIT_100_HZ(millis_since_boot, last_discharge_request_millis)) {
 		if (millis_since_boot - discharge_start_millis > TRACTIVE_SYSTEM_MAX_PERMITTED_DISCHARGE_TIME_MILLIS) {
 			LOGOMATIC_WARNING("Warning: Tractive System fails to discharge in %d ms.\n", TRACTIVE_SYSTEM_MAX_PERMITTED_DISCHARGE_TIME_MILLIS);
-			ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_Debugger, GRCAN_DEBUG_2_0, "TS-D-TLE", 8);
+			ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_DEBUG, GRCAN_DEBUG_2_0B, "TS-D-TLE", 8);
 		}
 
 		GRCAN_ACU_PRECHARGE_MSG message = {.set_ts_active = 0};

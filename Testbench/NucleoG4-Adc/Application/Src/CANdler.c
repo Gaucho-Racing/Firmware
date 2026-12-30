@@ -42,7 +42,7 @@ void ReportUnhandledMessage(GRCAN_BUS_ID bus_id, GRCAN_MSG_ID msg_id, GRCAN_NODE
 void ECU_CAN_MessageHandler(ECU_StateData *state_data, GRCAN_BUS_ID bus_id, GRCAN_MSG_ID msg_id, GRCAN_NODE_ID sender_id, const uint8_t *data, uint32_t data_length)
 {
 	switch (msg_id) {
-		case GRCAN_DEBUG_2_0:
+		case GRCAN_DEBUG_2_0B:
 			if (data_length > 8) {
 				ReportBadMessageLength(bus_id, msg_id, sender_id);
 				break;
