@@ -10,62 +10,47 @@
 #define GRCAN_PACKED __attribute__((packed))
 #endif
 
-/** Ping */
-typedef struct GRCAN_PACKED {
-	/** Time in millis (Byte 0) */
-	uint32_t timestamp;
-} GRCAN_PING_MSG;
-_Static_assert(sizeof(GRCAN_PING_MSG) == 4, "GRCAN_PING_MSG must match its 4-byte frame");
-
 /** ECU Status 1 */
 typedef struct GRCAN_PACKED {
-	/** [Byte 0 / Bits 0-7] ECU state machine data 0: GLV Off State 1: GLV On State 2: Precharge Engaged State 3: Precharge Complete State 4: Drive Active State 5: TS Discharge State 6-7: Reserved
-	 * See diagram in StateMachine.h (Byte 0) */
-	uint8_t ecu_state;
-	/** [Byte 1 / Bits 8-15] ECU ping targets 8: ACU (1: OK, 0: Timeout) 9: GR Inv (1: OK, 0: Timeout) 10: Fan Ctrl 1 (1: OK, 0: Timeout) 11: Fan Ctrl 2 (1: OK, 0: Timeout) 12: Fan Ctrl 3 (1: OK,
-	 * 0: Timeout) 13: Dash Panel (1: OK, 0: Timeout) 14: TCM (1: OK, 0: Timeout) 15: DGPS (1: OK, 0: Timeout) (Byte 1) */
-	uint8_t ping_group_1;
-	/** [Byte 2 / Bits 16-23] ECU ping targets 16: Suspension FL (1: OK, 0: Timeout) 17: Suspension FR (1: OK, 0: Timeout) 18: Suspension RL (1: OK, 0: Timeout) 19: Suspension RR (1: OK, 0:
-	 * Timeout) 20: InboardFloor FL (1: OK, 0: Timeout) 21: InboardFloor FR (1: OK, 0: Timeout) 22: InboardFloor RL (1: OK, 0: Timeout) 23: InboardFloor RR (1: OK, 0: Timeout) (Byte 2) */
-	uint8_t ping_group_2;
-	/** [Byte 3 / Bits 24-31] ECU ping targets 24: TireTemp FL (1: OK, 0: Timeout) 25: TireTemp FR (1: OK, 0: Timeout) 26: TireTemp RL (1: OK, 0: Timeout) 27: TireTemp RR (1: OK, 0: Timeout) 28:
-	 * BrakeTemp FL (1: OK, 0: Timeout) 29: BrakeTemp FR (1: OK, 0: Timeout) 30: BrakeTemp RL (1: OK, 0: Timeout) 31: BrakeTemp RR (1: OK, 0: Timeout) (Byte 3) */
-	uint8_t ping_group_3;
-	/** Determines the forward current based on a mapping (0 = 50A, 1 = 100A, 2 = 200A, 3 = 300A, 4 = 325A, >4 invalid) Determines the regen current based on a mapping (0 = 0A, 1 = 15A, 2 = 30A, 3
-	 * = 45A, 4 = 60A, 5 = 75A, 6 = 90A, 7 = 105A, 8 = 120A, >8 invalid) (Byte 4) */
-	uint8_t forward_ac_i_code_regen_ac_i_code;
-	/** the Temp of the hottest cell of the accumulator (Byte 5) */
-	uint8_t max_cell_temp;
-	/** % charged of the Accumulator (Byte 6) */
-	uint8_t accumulator_state_of_chg;
-	/** % charged of the Low Voltage Bat (Byte 7) */
-	uint8_t glv_state_of_chg;
+	/** ECU State ECU State ECU State ECU State ECU State ECU State (Byte 0) */
+	uint8_t glv_off_glv_on_precharge_engaged_precharge_complete_drive_active_ts_discharge;
+	/** Max inverter forward current (0-12) Max inverter regen current (Byte 1) */
+	uint8_t power_level_regen_level;
+	/** Percent charged of the accumulator (Byte 2) */
+	uint8_t accumulator_soc;
+	/** Percent charged of the low voltage battery (Byte 3) */
+	uint8_t glv_soc;
+	/** Absolute value of speed (Byte 4) */
+	uint16_t vehicle_speed;
+	/** Output terminal voltage of accumulator (Byte 6) */
+	uint16_t ts_voltage;
 } GRCAN_ECU_STATUS_1_MSG;
 _Static_assert(sizeof(GRCAN_ECU_STATUS_1_MSG) == 8, "GRCAN_ECU_STATUS_1_MSG must match its 8-byte frame");
 
 /** ECU Status 2 */
 typedef struct GRCAN_PACKED {
-	/** Output terminal voltage of accumulator (Byte 0) */
-	uint16_t tractive_system_voltage;
-	/** Absolute value of speed (Byte 2) */
-	uint16_t vehicle_speed;
-	/** FL Wheel RPM (Byte 4) */
-	uint16_t fl_wheel_rpm;
-	/** FR Wheel RPM (Byte 6) */
-	uint16_t fr_wheel_rpm;
+	/** Temperature of the hottest cell of the accumulator (Byte 0) */
+	uint8_t max_cell_temp;
+	/** If the traction control is active or not If the launch control is active or not If the the throttle is blocked or not via BSE/APPS If the the BMS has tripped the SDC or not If the the IMD
+	 * has tripped the SDC or not If the the BSPD has tripped the SDC or not If the boot-only lamp check is in progress or not If the APPS has been detected as implausible (Byte 1) */
+	uint8_t traction_control_launch_control_bse_apps_violation_bms_tripped_imd_tripped_bspd_tripped_lamp_check_apps_implausibility;
+	/** Rotations per minute of the FL wheel (Byte 2) */
+	uint16_t front_left_wheel_rpm;
+	/** Rotations per minute of the FR wheel (Byte 4) */
+	uint16_t front_right_wheel_rpm;
+	/** Rotations per minute of the RL wheel (Byte 6) */
+	uint16_t rear_left_wheel_rpm;
 } GRCAN_ECU_STATUS_2_MSG;
 _Static_assert(sizeof(GRCAN_ECU_STATUS_2_MSG) == 8, "GRCAN_ECU_STATUS_2_MSG must match its 8-byte frame");
 
 /** ECU Status 3 */
 typedef struct GRCAN_PACKED {
-	/** RL Wheel RPM (Byte 0) */
-	uint16_t rl_wheel_rpm;
-	/** RR Wheel RPM (Byte 2) */
-	uint16_t rr_wheel_rpm;
-	/** [Byte 4 / Bits 32-39] 0: BMS OK 1: IMD OK 2: BSPD OK 3: Software OK 4-7: Reserved (Byte 4) */
-	uint8_t relay_states;
+	/** Rotations per minute of the RR wheel (Byte 0) */
+	uint16_t rear_right_wheel_rpm;
+	/** Rotations per minute of the wheel as reported by eRPM (Byte 2) */
+	uint16_t inverter_rpm;
 } GRCAN_ECU_STATUS_3_MSG;
-_Static_assert(sizeof(GRCAN_ECU_STATUS_3_MSG) == 5, "GRCAN_ECU_STATUS_3_MSG must match its 5-byte frame");
+_Static_assert(sizeof(GRCAN_ECU_STATUS_3_MSG) == 4, "GRCAN_ECU_STATUS_3_MSG must match its 4-byte frame");
 
 /** ACU Status 1 */
 typedef struct GRCAN_PACKED {
@@ -75,9 +60,9 @@ typedef struct GRCAN_PACKED {
 	uint16_t ts_voltage;
 	/** Current output of accumulator (Byte 4) */
 	uint16_t accumulator_current;
-	/** Accumulator state of Chg (Based on lowest cell) (Byte 6) */
+	/** Accumulator state of charge (Based on lowest cell) (Byte 6) */
 	uint8_t accumulator_soc;
-	/** GLV state of Chg (Byte 7) */
+	/** GLV state of charge (Byte 7) */
 	uint8_t glv_soc;
 } GRCAN_ACU_STATUS_1_MSG;
 _Static_assert(sizeof(GRCAN_ACU_STATUS_1_MSG) == 8, "GRCAN_ACU_STATUS_1_MSG must match its 8-byte frame");
@@ -88,57 +73,57 @@ typedef struct GRCAN_PACKED {
 	uint8_t _20v_voltage;
 	/** 12v supply voltage (Byte 1) */
 	uint8_t _12v_voltage;
-	/** Voltage before ACU Latch (Byte 2) */
+	/** Voltage before ACU latch (Byte 2) */
 	uint8_t sdc_voltage;
 	/** Lowest cell voltage in accumulator (Byte 3) */
 	uint8_t min_cell_voltage;
 	/** Hottest cell in accumulator (Byte 4) */
 	uint8_t max_cell_temp;
-	/** [Byte 5 / Bits 40-47] 40: Over Temp (>60C) 41: Over Voltage (>4.2V/cell) 42: Under Volt (<2.5V/cell) 43: Over Current (Discharge) 44: Under Current (Chg) 45: 20V GLV Warning 46: 12V Supply
-	 * Warning 47: SDC Warning (Byte 5) */
-	uint8_t status_flags;
-	/** [Byte 6 / Bits 48-55] 55: Precharge Timeout 54: IR- / Precharge State (0:Open, 1:Closed) 53: IR+ State (0:Open, 1:Closed) 52: Software Latch (0:Open, 1:Closed) 48-51: Reserved (Byte 6) */
-	uint8_t precharge_latch_flags;
+	/** Over temp (>60c) Over voltage (>4.2v per cell) Under voltage (<2.5v per cell) Over current (discharge) Under current (charging) 20v GLV too low (<15?) 12v GLV too low (<10?) SDC too low
+	 * (<9?) (Byte 5) */
+	uint8_t over_temp_error_over_voltage_error_under_voltage_error_over_current_error_under_current_error_under_voltage_20v_warning_under_voltage_12v_warning_under_voltage_sdc_warning;
+	/** Precharge timed out 0: Open 1: Closed 0: Open 1: Closed 0: Open 1: Closed (Byte 6) */
+	uint8_t precharge_error_ir_minus_precharge_state_ir_plus_state_software_latch;
 } GRCAN_ACU_STATUS_2_MSG;
 _Static_assert(sizeof(GRCAN_ACU_STATUS_2_MSG) == 7, "GRCAN_ACU_STATUS_2_MSG must match its 7-byte frame");
 
 /** ACU Status 3 */
 typedef struct GRCAN_PACKED {
-	/** 600v input voltage (Byte 0) */
+	/** 600v Input Voltage (Byte 0) */
 	uint16_t hv_input_voltage;
-	/** 20v output voltage (Byte 2) */
+	/** 20v Output Voltage (Byte 2) */
 	uint16_t hv_output_voltage;
-	/** 600v input current (Byte 4) */
+	/** 600v Input Current (Byte 4) */
 	uint16_t hv_input_current;
-	/** 20v output current (Byte 6) */
+	/** 20v Output Current (Byte 6) */
 	uint16_t hv_output_current;
 } GRCAN_ACU_STATUS_3_MSG;
 _Static_assert(sizeof(GRCAN_ACU_STATUS_3_MSG) == 8, "GRCAN_ACU_STATUS_3_MSG must match its 8-byte frame");
 
 /** ACU Precharge */
 typedef struct GRCAN_PACKED {
-	/** 0: shutdown, 1: go TS Active/Precharge (Byte 0) */
+	/** 0: shutdown, 1: go TS active/precharge (Byte 0) */
 	uint8_t set_ts_active;
 } GRCAN_ACU_PRECHARGE_MSG;
 _Static_assert(sizeof(GRCAN_ACU_PRECHARGE_MSG) == 1, "GRCAN_ACU_PRECHARGE_MSG must match its 1-byte frame");
 
-/** ACU Config Chg Params */
+/** ACU Config Charge Parameters */
 typedef struct GRCAN_PACKED {
-	/** Sets the Target Charging voltage (Byte 0) */
-	uint16_t chg_voltage;
-	/** Sets the Target Charging Current (Byte 2) */
-	uint16_t chg_current;
-} GRCAN_ACU_CONFIG_CHG_PARAMS_MSG;
-_Static_assert(sizeof(GRCAN_ACU_CONFIG_CHG_PARAMS_MSG) == 4, "GRCAN_ACU_CONFIG_CHG_PARAMS_MSG must match its 4-byte frame");
+	/** Sets the target charging voltage (Byte 0) */
+	uint16_t charge_voltage;
+	/** Sets the target charging current (Byte 2) */
+	uint16_t charge_current;
+} GRCAN_ACU_CONFIG_CHARGE_PARAMETERS_MSG;
+_Static_assert(sizeof(GRCAN_ACU_CONFIG_CHARGE_PARAMETERS_MSG) == 4, "GRCAN_ACU_CONFIG_CHARGE_PARAMETERS_MSG must match its 4-byte frame");
 
-/** ACU Config Op Params */
+/** ACU Config Operation Parameters */
 typedef struct GRCAN_PACKED {
-	/** Sets the threshold for Minimum Cell Voltage before Shutdown (Byte 0) */
-	uint8_t minimium_cell_voltage;
-	/** Sets the threshold for Max Cell Temp before Shutdown (Byte 1) */
-	uint8_t max_cell_temp;
-} GRCAN_ACU_CONFIG_OP_PARAMS_MSG;
-_Static_assert(sizeof(GRCAN_ACU_CONFIG_OP_PARAMS_MSG) == 2, "GRCAN_ACU_CONFIG_OP_PARAMS_MSG must match its 2-byte frame");
+	/** Sets the threshold for minimum cell voltage before shutdown (Byte 0) */
+	uint8_t minimum_cell_voltage;
+	/** Sets the threshold for Max Cell Temperature before Shutdown (Byte 1) */
+	uint8_t max_cell_temperature;
+} GRCAN_ACU_CONFIG_OPERATION_PARAMETERS_MSG;
+_Static_assert(sizeof(GRCAN_ACU_CONFIG_OPERATION_PARAMETERS_MSG) == 2, "GRCAN_ACU_CONFIG_OPERATION_PARAMETERS_MSG must match its 2-byte frame");
 
 /** ACU Cell Data 1 */
 typedef struct GRCAN_PACKED {
@@ -185,2057 +170,461 @@ typedef struct GRCAN_PACKED {
 } GRCAN_ACU_CELL_DATA_5_MSG;
 _Static_assert(sizeof(GRCAN_ACU_CELL_DATA_5_MSG) == 64, "GRCAN_ACU_CELL_DATA_5_MSG must match its 64-byte frame");
 
-/** DC DC Status */
+/** GR Inverter Status 1 */
 typedef struct GRCAN_PACKED {
-	/** ~20v for LV (LV only. Send 0 for HV) (Byte 0) */
-	uint16_t input_voltage;
-	/** ~12v for LV and ~20v for HV (Byte 2) */
-	uint16_t output_voltage;
-	/** Input current (LV only. Send 0 for HV) (Byte 4) */
-	uint8_t input_current;
-	/** Output current (Byte 5) */
-	uint8_t output_current;
-	/** Temp of DC-DC converter (Byte 6) */
-	uint8_t dc_dc_temp;
-} GRCAN_DC_DC_STATUS_MSG;
-_Static_assert(sizeof(GRCAN_DC_DC_STATUS_MSG) == 7, "GRCAN_DC_DC_STATUS_MSG must match its 7-byte frame");
-
-/** Inv Status 1 */
-typedef struct GRCAN_PACKED {
-	/** 0.01 * current, int16_t (Byte 0) */
+	/** AC current of the inverter output (Byte 0) */
 	uint16_t ac_current;
-	/** 0.01 * current, int16_t (Byte 2) */
+	/** DC current of the inverter input (Byte 2) */
 	uint16_t dc_current;
-	/** RPM, int16_t (Byte 4) */
+	/** Output motor eRPM (Byte 4) */
 	uint16_t motor_rpm;
-} GRCAN_INV_STATUS_1_MSG;
-_Static_assert(sizeof(GRCAN_INV_STATUS_1_MSG) == 6, "GRCAN_INV_STATUS_1_MSG must match its 6-byte frame");
+} GRCAN_GR_INVERTER_STATUS_1_MSG;
+_Static_assert(sizeof(GRCAN_GR_INVERTER_STATUS_1_MSG) == 6, "GRCAN_GR_INVERTER_STATUS_1_MSG must match its 6-byte frame");
 
-/** Inv Status 2 */
+/** GR Inverter Status 2 */
 typedef struct GRCAN_PACKED {
-	/** Celsius + 40, uint8_t (Byte 0) */
-	uint16_t u_mosfet_temp;
-	/** Celsius + 40, uint8_t (Byte 2) */
-	uint16_t v_mosfet_temp;
-	/** Celsius + 40, uint8_t (Byte 4) */
-	uint16_t w_mosfet_temp;
-} GRCAN_INV_STATUS_2_MSG;
-_Static_assert(sizeof(GRCAN_INV_STATUS_2_MSG) == 6, "GRCAN_INV_STATUS_2_MSG must match its 6-byte frame");
-
-/** Inv Status 3 */
-typedef struct GRCAN_PACKED {
-	/** Celsius + 40, uint8_t (Byte 0) */
-	uint8_t motor_temp;
-	/** TS above set max voltage, TS below set min voltage, Inv over set max temp, Motor over set max temp, Mosfet or mosfet drive error, Encoder communication or calc error, CAN message error or
-	 * timeout (Byte 1) */
-	uint8_t fault_bits;
-	/** Reserved (Byte 2) */
+	/** Temperature of the U mosfet (Byte 0) */
+	uint8_t u_temperature;
+	/** Reserved (Byte 1) */
 	uint8_t reserved;
-} GRCAN_INV_STATUS_3_MSG;
-_Static_assert(sizeof(GRCAN_INV_STATUS_3_MSG) == 3, "GRCAN_INV_STATUS_3_MSG must match its 3-byte frame");
+	/** Temperature of the V mosfet (Byte 2) */
+	uint8_t v_temperature;
+	/** Reserved (Byte 3) */
+	uint8_t reserved_1;
+	/** Temperature of the W mosfet (Byte 4) */
+	uint8_t w_temperature;
+	/** Reserved (Byte 5) */
+	uint8_t reserved_2;
+} GRCAN_GR_INVERTER_STATUS_2_MSG;
+_Static_assert(sizeof(GRCAN_GR_INVERTER_STATUS_2_MSG) == 6, "GRCAN_GR_INVERTER_STATUS_2_MSG must match its 6-byte frame");
 
-/** Inv Config */
+/** GR Inverter Status 3 */
 typedef struct GRCAN_PACKED {
-	/** Max AC Current (Byte 0) */
+	/** Temperature of the motor (Byte 0) */
+	uint8_t motor_temperature;
+	/** TS above set max voltage TS below set min voltage Inverter over set max temperature Motor over set max temperature Mosfet or mosfet drive error Encoder communication or calc error CAN
+	 * message error or timeout (Byte 1) */
+	uint8_t over_voltage_fault_under_voltage_fault_inverter_overtemp_fault_motor_overtemp_fault_transistor_fault_encoder_fault_can_fault;
+} GRCAN_GR_INVERTER_STATUS_3_MSG;
+_Static_assert(sizeof(GRCAN_GR_INVERTER_STATUS_3_MSG) == 2, "GRCAN_GR_INVERTER_STATUS_3_MSG must match its 2-byte frame");
+
+/** GR Inverter Config */
+typedef struct GRCAN_PACKED {
+	/** Max AC current of the inverter output (Byte 0) */
 	uint16_t max_ac_current;
-	/** Max DC Current (Byte 2) */
+	/** Max DC current of the inverter output (Byte 2) */
 	uint16_t max_dc_current;
-	/** 0: No limit      n :limited at n RPM (Byte 4) */
+	/** 0 is no limit, otherwise limited at the limit (Byte 4) */
 	uint16_t absolute_max_rpm_limit;
-	/** Write 1 inverts direction (Byte 6) */
+	/** If the motor is inverted (Byte 6) */
 	uint8_t motor_direction;
-} GRCAN_INV_CONFIG_MSG;
-_Static_assert(sizeof(GRCAN_INV_CONFIG_MSG) == 7, "GRCAN_INV_CONFIG_MSG must match its 7-byte frame");
+	/** Reserved (Byte 7) */
+	uint8_t reserved;
+} GRCAN_GR_INVERTER_CONFIG_MSG;
+_Static_assert(sizeof(GRCAN_GR_INVERTER_CONFIG_MSG) == 8, "GRCAN_GR_INVERTER_CONFIG_MSG must match its 8-byte frame");
 
-/** Inv Cmd */
+/** GR Inverter Command */
 typedef struct GRCAN_PACKED {
-	/** Commanded AC Current (Byte 0) */
+	/** Commanded AC current (Byte 0) */
 	uint16_t set_ac_current;
-	/** Commanded DC Current (Byte 2) */
+	/** Commanded DC current (Byte 2) */
 	uint16_t set_dc_current;
-	/** 0: No limit      n :limited at n RPM (Byte 4) */
+	/** 0 is no limit, otherwise limited at the limit (Byte 4) */
 	uint16_t rpm_limit;
 	/** Field weakening strength (Byte 6) */
 	uint8_t field_weakening;
-	/** Write this to 1 every 100ms to enable Inv (Byte 7) */
-	uint8_t drive_enable;
-} GRCAN_INV_CMD_MSG;
-_Static_assert(sizeof(GRCAN_INV_CMD_MSG) == 8, "GRCAN_INV_CMD_MSG must match its 8-byte frame");
+	/** Write this to 1 every 100ms to enable inverter (Byte 7) */
+	uint8_t enable;
+} GRCAN_GR_INVERTER_COMMAND_MSG;
+_Static_assert(sizeof(GRCAN_GR_INVERTER_COMMAND_MSG) == 8, "GRCAN_GR_INVERTER_COMMAND_MSG must match its 8-byte frame");
 
-/** Fan Status */
+/** Dashpanel Status */
 typedef struct GRCAN_PACKED {
-	/** Fan RPM (Byte 0) */
-	uint16_t fan_speed;
-	/** 0-22 (Byte 2) */
-	uint8_t input_voltage;
-	/** 0-10 (Byte 3) */
-	uint8_t input_current;
-} GRCAN_FAN_STATUS_MSG;
-_Static_assert(sizeof(GRCAN_FAN_STATUS_MSG) == 4, "GRCAN_FAN_STATUS_MSG must match its 4-byte frame");
+	/** If the TS Active button was pressed and released quickly If the TS Active button was pressed and released slowly If the RTD button was pressed and released quickly If the RTD button was
+	 * pressed and released slowly If the BMS light is currently illuminated If the IMD light is currently illuminated If the BSPD light is currently illuminated If the traction control switch is
+	 * currently engaged (Byte 0) */
+	uint8_t ts_active_button_pressed_ts_active_button_long_press_rtd_button_pressed_rtd_button_long_press_bms_light_on_imd_light_on_bspd_light_on_traction_control_engaged;
+	/** If the rumble effect for the light bar is active If the brake light is currently illuminated (Byte 1) */
+	uint8_t rumble_active_brake_light_on;
+	/** Percentage of the light bar that is green (Byte 2) */
+	uint8_t percent_green;
+	/** Percentage of the light bar that is red (Byte 3) */
+	uint8_t percent_red;
+} GRCAN_DASHPANEL_STATUS_MSG;
+_Static_assert(sizeof(GRCAN_DASHPANEL_STATUS_MSG) == 4, "GRCAN_DASHPANEL_STATUS_MSG must match its 4-byte frame");
 
-/** Fan Cmd */
+/** Dashpanel Command */
 typedef struct GRCAN_PACKED {
-	/** 0-100 Percent (Byte 0) */
-	uint8_t fan_cmd;
-} GRCAN_FAN_CMD_MSG;
-_Static_assert(sizeof(GRCAN_FAN_CMD_MSG) == 1, "GRCAN_FAN_CMD_MSG must match its 1-byte frame");
+	/** State of the BMS light State of the IMD light State of the BSPD light State of the brake light indicator If the rumble effect for the light bar is active (Byte 0) */
+	uint8_t bms_light_on_imd_light_on_bspd_light_on_brake_light_on_rumble_active;
+	/** Percentage of the light bar that is green (Byte 1) */
+	uint8_t percent_green;
+	/** Percentage of the light bar that is red (Byte 2) */
+	uint8_t percent_red;
+} GRCAN_DASHPANEL_COMMAND_MSG;
+_Static_assert(sizeof(GRCAN_DASHPANEL_COMMAND_MSG) == 3, "GRCAN_DASHPANEL_COMMAND_MSG must match its 3-byte frame");
 
-/** Dash Status */
+/** ECU Data */
 typedef struct GRCAN_PACKED {
-	/** [Byte 0 / Bits 0-7] 0-3: Reserved 4: RTD Off 5: TS Off 6: RTD On 7: TS On (Byte 0) */
-	uint8_t button_flags;
-	/** [Byte 1 / Bits 8-15] 0-5: Reserved 6: IMD 7: BMS (Byte 1) */
-	uint8_t led_flags;
-} GRCAN_DASH_STATUS_MSG;
-_Static_assert(sizeof(GRCAN_DASH_STATUS_MSG) == 2, "GRCAN_DASH_STATUS_MSG must match its 2-byte frame");
-
-/** Dash Config */
-typedef struct GRCAN_PACKED {
-	/** [Byte 0 / Bits 0-7] 0: BSPD led 1: IMD led 2: BMS led 3: BSPD latch 4: IMD latch 5: BMS latch 6-7: Reserved (Byte 0) */
-	uint8_t led_latch_flags;
-} GRCAN_DASH_CONFIG_MSG;
-_Static_assert(sizeof(GRCAN_DASH_CONFIG_MSG) == 1, "GRCAN_DASH_CONFIG_MSG must match its 1-byte frame");
-
-/** ECU Pinging RTT */
-typedef struct GRCAN_PACKED {
-	/** Round trip time (Byte 0) */
-	uint8_t acu_rtt;
-	/** Round trip time (Byte 1) */
-	uint8_t gr_inv_rtt;
-	/** Round trip time (Byte 2) */
-	uint8_t fan_ctrl_1_rtt;
-	/** Round trip time (Byte 3) */
-	uint8_t fan_ctrl_2_rtt;
-	/** Round trip time (Byte 4) */
-	uint8_t fan_ctrl_3_rtt;
-	/** Round trip time (Byte 5) */
-	uint8_t dash_panel_rtt;
-	/** Round trip time (Byte 6) */
-	uint8_t tcm_rtt;
-	/** Round trip time (Byte 7) */
-	uint8_t tire_temp_fl_rtt;
-	/** Round trip time (Byte 8) */
-	uint8_t tire_temp_fr_rtt;
-	/** Round trip time (Byte 9) */
-	uint8_t tire_temp_rl_rtt;
-	/** Round trip time (Byte 10) */
-	uint8_t tire_temp_rr_rtt;
-	/** Round trip time (Byte 11) */
-	uint8_t suspension_node_fl_rtt;
-	/** Round trip time (Byte 12) */
-	uint8_t suspension_node_fr_rtt;
-	/** Round trip time (Byte 13) */
-	uint8_t suspension_node_rl_rtt;
-	/** Round trip time (Byte 14) */
-	uint8_t suspension_node_rr_rtt;
-	/** Round trip time (Byte 15) */
-	uint8_t inboard_floor_fl_rtt;
-	/** Round trip time (Byte 16) */
-	uint8_t inboard_floor_fr_rtt;
-	/** Round trip time (Byte 17) */
-	uint8_t inboard_floor_rl_rtt;
-	/** Round trip time (Byte 18) */
-	uint8_t inboard_floor_rr_rtt;
-	/** Round trip time (Byte 19) */
-	uint8_t brake_temp_fl_rtt;
-	/** Round trip time (Byte 20) */
-	uint8_t brake_temp_fr_rtt;
-	/** Round trip time (Byte 21) */
-	uint8_t brake_temp_rl_rtt;
-	/** Round trip time (Byte 22) */
-	uint8_t brake_temp_rr_rtt;
-	/** Round trip time (Byte 23) */
-	uint8_t dgps_rtt;
-} GRCAN_ECU_PINGING_RTT_MSG;
-_Static_assert(sizeof(GRCAN_ECU_PINGING_RTT_MSG) == 24, "GRCAN_ECU_PINGING_RTT_MSG must match its 24-byte frame");
-
-/** ECU Analog Data */
-typedef struct GRCAN_PACKED {
-	/** 4-20 mA signal (Byte 0) */
-	uint16_t bspd_signal;
-	/** 4-20 mA signal (Byte 2) */
-	uint16_t bse_signal;
-	/** 4-20 mA signal (Byte 4) */
-	uint16_t apps_1_signal;
-	/** 4-20 mA signal (Byte 6) */
-	uint16_t apps_2_signal;
-	/** 4-20 mA signal (Byte 8) */
-	uint16_t brakeline_f_signal;
-	/** 4-20 mA signal (Byte 10) */
-	uint16_t brakeline_r_signal;
-	/** 4-20 mA signal (Byte 12) */
-	uint16_t steering_angle_signal;
-	/** 4-20 mA signal (Byte 14) */
-	uint16_t aux_signal;
-	/** 0-100% percentage (Byte 16) */
-	uint16_t acc_pedal_travel;
-	/** Pressure (Byte 18) */
-	uint16_t brake_pedal_pressure;
-} GRCAN_ECU_ANALOG_DATA_MSG;
-_Static_assert(sizeof(GRCAN_ECU_ANALOG_DATA_MSG) == 20, "GRCAN_ECU_ANALOG_DATA_MSG must match its 20-byte frame");
+	/** Front brake pressure (Byte 0) */
+	uint16_t brake_f;
+	/** Rear brake pressure (Byte 2) */
+	uint16_t brake_r;
+	/** Percentage of the accelerator travel that APPS 1 reports (Byte 4) */
+	uint8_t apps_1_percentage;
+	/** Percentage of the accelerator travel that APPS 2 reports (Byte 5) */
+	uint8_t apps_2_percentage;
+	/** Raw ADC counts for the steering angle (Byte 6) */
+	uint16_t steering_angle;
+} GRCAN_ECU_DATA_MSG;
+_Static_assert(sizeof(GRCAN_ECU_DATA_MSG) == 8, "GRCAN_ECU_DATA_MSG must match its 8-byte frame");
 
 /** ECU Config */
 typedef struct GRCAN_PACKED {
-	/** Delay for which to consider pings timed out (Byte 0) */
-	uint8_t ping_timeout_delay;
-	/** Minimum brake f psi for which to consider the brakes pressed (Byte 1) */
-	uint8_t brake_f_min;
-	/** Minimum brake r psi for which to consider the brakes pressed (Byte 2) */
-	uint8_t brake_r_min;
-	/** Minimum brake bse psi for which to consider the brakes pressed (Byte 3) */
-	uint8_t brake_bse_min;
-	/** Minimum value that the APPS 1 sensor is expected to read (Byte 4) */
-	uint8_t apps_1_min;
-	/** Minimum value that the APPS 2 sensor is expected to read (Byte 5) */
-	uint8_t apps_2_min;
-	/** Maximum value that the APPS 1 sensor is expected to read (Byte 6) */
-	uint8_t apps_1_max;
-	/** Maximum value that the APPS 2 sensor is expected to read (Byte 7) */
-	uint8_t apps_2_max;
-	/** Percentage deadzone of the APPS for which to not consider the pedals to have traveled (Byte 8) */
-	uint8_t apps_deadzone;
-	/** Minimum acceptable BMS sense value such that the BMS is not considered in failure (Byte 9) */
-	uint8_t bms_min_threshold;
-	/** Maximum acceptable BMS sense value such that the BMS is not considered in failure (Byte 10) */
-	uint8_t bms_max_threshold;
-	/** Minimum acceptable IMD sense value such that the BMS is not considered in failure (Byte 11) */
-	uint8_t imd_min_threshold;
-	/** Maximum acceptable IMD sense value such that the BMS is not considered in failure (Byte 12) */
-	uint8_t imd_max_threshold;
-	/** Minimum acceptable BSPD sense value such that the BMS is not considered in failure (Byte 13) */
-	uint8_t bspd_min_threshold;
-	/** Maximum acceptable BSPD sense value such that the BMS is not considered in failure (Byte 14) */
-	uint8_t bspd_max_threshold;
-	/** Maximum acceptable time to remain precharging before discharging (Byte 15) */
-	uint8_t max_precharge_time;
-	/** TBD (Byte 16) */
-	uint8_t regen_strength;
-	/** Enable or disable regenerative braking (Byte 17) */
-	uint8_t enable_regen;
-	/** Reserved (Byte 18) */
-	uint16_t reserved;
+	/** Brake BSE minimum to be counted as mechanical braking (Byte 0) */
+	uint8_t brake_bse_minimum;
+	/** BMS maximum threshold to be in an ongoing failure (Byte 1) */
+	uint8_t bms_minimum_threshold;
+	/** BMS minimum threshold to be in a latched failure (Byte 2) */
+	uint8_t bms_maximum_threshold;
+	/** IMD maximum threshold to be in an ongoing failure (Byte 3) */
+	uint8_t imd_minimum_threshold;
+	/** IMD minimum threshold to be in a latched failure (Byte 4) */
+	uint8_t imd_maximum_threshold;
+	/** BSPD maximum threshold to be in an ongoing failure (Byte 5) */
+	uint8_t bspd_minimum_threshold;
+	/** BSPD minimum threshold to be in a latched failure (Byte 6) */
+	uint8_t bspd_maximum_threshold;
+	/** Maximum precharge time (Byte 7) */
+	uint8_t maximum_precharge_time;
 } GRCAN_ECU_CONFIG_MSG;
-_Static_assert(sizeof(GRCAN_ECU_CONFIG_MSG) == 20, "GRCAN_ECU_CONFIG_MSG must match its 20-byte frame");
+_Static_assert(sizeof(GRCAN_ECU_CONFIG_MSG) == 8, "GRCAN_ECU_CONFIG_MSG must match its 8-byte frame");
 
-/** UVW DGPS */
+/** Central Node Velocity */
 typedef struct GRCAN_PACKED {
-	/** U (Byte 0) */
-	uint16_t dgps_u;
-	/** V (Byte 2) */
-	uint16_t dgps_v;
-	/** W (Byte 4) */
-	uint16_t dgps_w;
-} GRCAN_UVW_DGPS_MSG;
-_Static_assert(sizeof(GRCAN_UVW_DGPS_MSG) == 6, "GRCAN_UVW_DGPS_MSG must match its 6-byte frame");
+	/** Body frame forward velocity (Byte 0) */
+	uint16_t u_velocity;
+	/** Body frame right velocity (Byte 2) */
+	uint16_t v_velocity;
+	/** Body frame down velocity (Byte 4) */
+	uint16_t w_velocity;
+} GRCAN_CENTRAL_NODE_VELOCITY_MSG;
+_Static_assert(sizeof(GRCAN_CENTRAL_NODE_VELOCITY_MSG) == 6, "GRCAN_CENTRAL_NODE_VELOCITY_MSG must match its 6-byte frame");
 
-/** GPS LAT */
+/** Central Node Latitude */
 typedef struct GRCAN_PACKED {
-	/** lattitude (Byte 0) */
-	uint64_t lat;
-} GRCAN_GPS_LAT_MSG;
-_Static_assert(sizeof(GRCAN_GPS_LAT_MSG) == 8, "GRCAN_GPS_LAT_MSG must match its 8-byte frame");
+	/** WGS84 latitude (Byte 0) */
+	uint64_t latitude;
+} GRCAN_CENTRAL_NODE_LATITUDE_MSG;
+_Static_assert(sizeof(GRCAN_CENTRAL_NODE_LATITUDE_MSG) == 8, "GRCAN_CENTRAL_NODE_LATITUDE_MSG must match its 8-byte frame");
 
-/** GPS LON */
+/** Central Node Longitude */
 typedef struct GRCAN_PACKED {
-	/** longitude (Byte 0) */
-	uint64_t lon;
-} GRCAN_GPS_LON_MSG;
-_Static_assert(sizeof(GRCAN_GPS_LON_MSG) == 8, "GRCAN_GPS_LON_MSG must match its 8-byte frame");
+	/** WGS84 longitude (Byte 0) */
+	uint64_t longitude;
+} GRCAN_CENTRAL_NODE_LONGITUDE_MSG;
+_Static_assert(sizeof(GRCAN_CENTRAL_NODE_LONGITUDE_MSG) == 8, "GRCAN_CENTRAL_NODE_LONGITUDE_MSG must match its 8-byte frame");
 
-/** GPS ALT */
+/** Central Node Altitude */
 typedef struct GRCAN_PACKED {
-	/** altitude (Byte 0) */
-	uint64_t alt;
-} GRCAN_GPS_ALT_MSG;
-_Static_assert(sizeof(GRCAN_GPS_ALT_MSG) == 8, "GRCAN_GPS_ALT_MSG must match its 8-byte frame");
+	/** WGS84 height above ellipsoid (Byte 0) */
+	uint32_t altitude;
+	/** Number of satellites used in the GNSS 1 solution (Byte 4) */
+	uint8_t satellites_used;
+	/** GNSS 1 fix type, see eGnssStatus (3: 3D, 12: RTK fix) (Bits 40-44) */
+	unsigned int fix_type : 5;
+	/** GNSS 1 status flags, see eGnssStatus (Bits 45-63) */
+	unsigned int gnss_status_flags : 19;
+} GRCAN_CENTRAL_NODE_ALTITUDE_MSG;
+_Static_assert(sizeof(GRCAN_CENTRAL_NODE_ALTITUDE_MSG) == 8, "GRCAN_CENTRAL_NODE_ALTITUDE_MSG must match its 8-byte frame");
 
-/** GPS PX */
+/** Central Node IMU X */
 typedef struct GRCAN_PACKED {
-	/** Byte 0 (Byte 0) */
-	uint16_t theta;
-	/** Byte 2 (Byte 2) */
-	uint16_t acc;
-	/** Byte 4 (Byte 4) */
-	uint32_t status;
-} GRCAN_GPS_PX_MSG;
-_Static_assert(sizeof(GRCAN_GPS_PX_MSG) == 8, "GRCAN_GPS_PX_MSG must match its 8-byte frame");
+	/** X axis angular rate, IMU frame (Byte 0) */
+	uint16_t x_angular_rate;
+	/** X axis acceleration, IMU frame (Byte 2) */
+	uint16_t x_acceleration;
+	/** IMU status flags, see eImuStatus (Byte 4) */
+	uint32_t imu_status;
+} GRCAN_CENTRAL_NODE_IMU_X_MSG;
+_Static_assert(sizeof(GRCAN_CENTRAL_NODE_IMU_X_MSG) == 8, "GRCAN_CENTRAL_NODE_IMU_X_MSG must match its 8-byte frame");
 
-/** GPS QY */
+/** Central Node IMU Y */
 typedef struct GRCAN_PACKED {
-	/** Byte 0 (Byte 0) */
-	uint16_t theta;
-	/** Byte 2 (Byte 2) */
-	uint16_t acc;
-	/** Byte 4 (Byte 4) */
-	uint32_t status;
-} GRCAN_GPS_QY_MSG;
-_Static_assert(sizeof(GRCAN_GPS_QY_MSG) == 8, "GRCAN_GPS_QY_MSG must match its 8-byte frame");
+	/** Y axis angular rate, IMU frame (Byte 0) */
+	uint16_t y_angular_rate;
+	/** Y axis acceleration, IMU frame (Byte 2) */
+	uint16_t y_acceleration;
+	/** IMU status flags, see eImuStatus (Byte 4) */
+	uint32_t imu_status;
+} GRCAN_CENTRAL_NODE_IMU_Y_MSG;
+_Static_assert(sizeof(GRCAN_CENTRAL_NODE_IMU_Y_MSG) == 8, "GRCAN_CENTRAL_NODE_IMU_Y_MSG must match its 8-byte frame");
 
-/** GPS RZ */
+/** Central Node IMU Z */
 typedef struct GRCAN_PACKED {
-	/** Byte 0 (Byte 0) */
-	uint16_t theta;
-	/** Byte 2 (Byte 2) */
-	uint16_t acc;
-	/** Byte 4 (Byte 4) */
-	uint32_t status;
-} GRCAN_GPS_RZ_MSG;
-_Static_assert(sizeof(GRCAN_GPS_RZ_MSG) == 8, "GRCAN_GPS_RZ_MSG must match its 8-byte frame");
+	/** Z axis angular rate, IMU frame (Byte 0) */
+	uint16_t z_angular_rate;
+	/** Z axis acceleration, IMU frame (Byte 2) */
+	uint16_t z_acceleration;
+	/** IMU status flags, see eImuStatus (Byte 4) */
+	uint32_t imu_status;
+} GRCAN_CENTRAL_NODE_IMU_Z_MSG;
+_Static_assert(sizeof(GRCAN_CENTRAL_NODE_IMU_Z_MSG) == 8, "GRCAN_CENTRAL_NODE_IMU_Z_MSG must match its 8-byte frame");
 
-/** Tire Temp Frame 0 */
+/** Inboard Data */
 typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 0 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 0 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 0 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 0 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 0 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 0 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 0 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 0 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 0 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 0 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 0 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 0 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 0 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 0 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 0 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 0 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 0 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 0 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 0 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 0 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 0 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 0 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 0 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 0 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 0 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 0 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 0 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 0 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 0 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 0 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 0 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 0 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_0_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_0_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_0_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 1 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 1 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 1 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 1 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 1 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 1 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 1 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 1 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 1 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 1 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 1 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 1 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 1 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 1 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 1 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 1 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 1 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 1 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 1 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 1 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 1 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 1 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 1 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 1 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 1 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 1 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 1 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 1 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 1 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 1 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 1 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 1 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 1 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_1_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_1_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_1_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 2 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 2 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 2 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 2 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 2 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 2 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 2 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 2 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 2 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 2 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 2 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 2 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 2 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 2 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 2 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 2 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 2 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 2 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 2 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 2 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 2 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 2 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 2 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 2 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 2 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 2 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 2 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 2 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 2 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 2 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 2 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 2 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 2 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_2_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_2_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_2_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 3 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 3 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 3 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 3 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 3 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 3 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 3 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 3 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 3 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 3 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 3 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 3 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 3 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 3 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 3 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 3 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 3 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 3 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 3 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 3 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 3 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 3 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 3 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 3 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 3 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 3 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 3 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 3 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 3 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 3 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 3 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 3 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 3 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_3_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_3_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_3_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 4 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 4 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 4 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 4 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 4 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 4 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 4 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 4 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 4 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 4 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 4 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 4 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 4 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 4 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 4 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 4 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 4 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 4 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 4 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 4 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 4 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 4 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 4 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 4 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 4 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 4 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 4 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 4 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 4 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 4 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 4 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 4 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 4 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_4_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_4_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_4_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 5 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 5 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 5 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 5 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 5 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 5 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 5 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 5 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 5 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 5 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 5 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 5 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 5 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 5 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 5 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 5 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 5 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 5 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 5 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 5 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 5 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 5 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 5 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 5 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 5 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 5 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 5 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 5 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 5 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 5 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 5 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 5 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 5 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_5_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_5_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_5_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 6 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 6 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 6 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 6 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 6 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 6 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 6 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 6 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 6 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 6 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 6 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 6 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 6 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 6 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 6 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 6 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 6 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 6 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 6 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 6 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 6 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 6 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 6 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 6 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 6 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 6 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 6 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 6 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 6 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 6 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 6 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 6 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 6 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_6_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_6_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_6_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 7 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 7 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 7 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 7 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 7 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 7 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 7 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 7 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 7 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 7 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 7 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 7 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 7 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 7 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 7 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 7 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 7 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 7 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 7 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 7 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 7 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 7 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 7 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 7 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 7 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 7 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 7 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 7 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 7 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 7 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 7 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 7 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 7 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_7_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_7_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_7_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 8 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 8 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 8 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 8 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 8 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 8 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 8 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 8 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 8 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 8 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 8 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 8 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 8 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 8 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 8 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 8 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 8 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 8 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 8 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 8 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 8 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 8 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 8 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 8 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 8 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 8 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 8 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 8 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 8 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 8 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 8 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 8 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 8 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_8_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_8_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_8_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 9 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 9 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 9 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 9 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 9 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 9 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 9 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 9 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 9 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 9 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 9 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 9 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 9 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 9 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 9 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 9 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 9 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 9 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 9 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 9 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 9 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 9 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 9 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 9 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 9 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 9 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 9 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 9 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 9 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 9 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 9 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 9 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 9 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_9_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_9_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_9_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 10 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 10 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 10 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 10 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 10 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 10 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 10 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 10 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 10 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 10 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 10 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 10 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 10 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 10 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 10 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 10 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 10 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 10 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 10 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 10 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 10 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 10 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 10 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 10 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 10 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 10 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 10 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 10 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 10 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 10 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 10 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 10 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 10 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_10_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_10_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_10_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 11 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 11 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 11 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 11 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 11 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 11 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 11 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 11 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 11 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 11 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 11 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 11 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 11 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 11 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 11 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 11 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 11 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 11 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 11 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 11 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 11 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 11 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 11 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 11 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 11 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 11 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 11 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 11 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 11 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 11 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 11 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 11 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 11 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_11_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_11_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_11_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 12 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 12 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 12 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 12 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 12 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 12 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 12 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 12 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 12 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 12 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 12 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 12 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 12 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 12 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 12 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 12 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 12 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 12 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 12 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 12 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 12 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 12 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 12 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 12 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 12 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 12 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 12 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 12 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 12 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 12 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 12 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 12 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 12 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_12_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_12_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_12_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 13 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 13 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 13 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 13 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 13 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 13 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 13 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 13 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 13 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 13 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 13 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 13 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 13 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 13 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 13 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 13 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 13 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 13 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 13 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 13 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 13 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 13 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 13 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 13 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 13 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 13 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 13 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 13 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 13 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 13 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 13 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 13 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 13 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_13_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_13_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_13_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 14 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 14 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 14 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 14 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 14 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 14 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 14 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 14 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 14 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 14 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 14 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 14 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 14 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 14 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 14 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 14 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 14 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 14 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 14 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 14 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 14 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 14 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 14 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 14 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 14 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 14 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 14 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 14 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 14 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 14 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 14 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 14 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 14 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_14_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_14_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_14_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 15 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 15 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 15 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 15 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 15 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 15 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 15 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 15 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 15 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 15 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 15 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 15 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 15 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 15 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 15 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 15 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 15 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 15 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 15 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 15 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 15 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 15 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 15 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 15 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 15 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 15 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 15 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 15 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 15 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 15 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 15 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 15 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 15 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_15_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_15_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_15_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 16 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 16 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 16 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 16 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 16 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 16 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 16 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 16 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 16 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 16 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 16 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 16 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 16 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 16 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 16 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 16 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 16 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 16 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 16 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 16 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 16 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 16 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 16 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 16 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 16 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 16 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 16 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 16 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 16 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 16 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 16 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 16 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 16 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_16_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_16_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_16_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 17 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 17 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 17 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 17 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 17 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 17 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 17 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 17 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 17 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 17 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 17 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 17 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 17 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 17 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 17 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 17 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 17 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 17 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 17 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 17 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 17 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 17 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 17 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 17 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 17 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 17 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 17 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 17 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 17 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 17 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 17 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 17 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 17 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_17_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_17_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_17_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 18 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 18 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 18 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 18 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 18 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 18 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 18 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 18 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 18 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 18 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 18 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 18 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 18 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 18 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 18 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 18 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 18 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 18 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 18 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 18 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 18 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 18 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 18 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 18 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 18 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 18 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 18 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 18 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 18 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 18 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 18 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 18 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 18 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_18_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_18_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_18_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 19 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 19 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 19 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 19 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 19 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 19 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 19 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 19 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 19 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 19 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 19 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 19 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 19 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 19 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 19 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 19 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 19 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 19 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 19 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 19 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 19 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 19 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 19 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 19 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 19 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 19 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 19 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 19 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 19 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 19 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 19 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 19 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 19 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_19_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_19_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_19_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 20 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 20 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 20 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 20 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 20 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 20 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 20 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 20 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 20 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 20 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 20 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 20 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 20 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 20 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 20 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 20 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 20 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 20 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 20 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 20 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 20 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 20 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 20 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 20 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 20 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 20 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 20 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 20 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 20 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 20 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 20 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 20 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 20 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_20_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_20_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_20_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 21 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 21 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 21 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 21 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 21 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 21 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 21 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 21 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 21 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 21 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 21 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 21 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 21 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 21 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 21 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 21 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 21 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 21 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 21 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 21 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 21 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 21 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 21 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 21 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 21 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 21 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 21 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 21 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 21 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 21 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 21 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 21 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 21 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_21_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_21_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_21_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 22 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 22 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 22 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 22 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 22 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 22 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 22 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 22 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 22 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 22 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 22 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 22 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 22 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 22 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 22 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 22 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 22 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 22 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 22 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 22 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 22 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 22 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 22 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 22 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 22 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 22 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 22 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 22 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 22 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 22 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 22 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 22 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 22 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_22_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_22_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_22_MSG must match its 64-byte frame");
-
-/** Tire Temp Frame 23 */
-typedef struct GRCAN_PACKED {
-	/** Tire Temp frame 23 pixel 0 (Byte 0) */
-	uint16_t pixel0;
-	/** Tire Temp frame 23 pixel 1 (Byte 2) */
-	uint16_t pixel1;
-	/** Tire Temp frame 23 pixel 2 (Byte 4) */
-	uint16_t pixel2;
-	/** Tire Temp frame 23 pixel 3 (Byte 6) */
-	uint16_t pixel3;
-	/** Tire Temp frame 23 pixel 4 (Byte 8) */
-	uint16_t pixel4;
-	/** Tire Temp frame 23 pixel 5 (Byte 10) */
-	uint16_t pixel5;
-	/** Tire Temp frame 23 pixel 6 (Byte 12) */
-	uint16_t pixel6;
-	/** Tire Temp frame 23 pixel 7 (Byte 14) */
-	uint16_t pixel7;
-	/** Tire Temp frame 23 pixel 8 (Byte 16) */
-	uint16_t pixel8;
-	/** Tire Temp frame 23 pixel 9 (Byte 18) */
-	uint16_t pixel9;
-	/** Tire Temp frame 23 pixel 10 (Byte 20) */
-	uint16_t pixel10;
-	/** Tire Temp frame 23 pixel 11 (Byte 22) */
-	uint16_t pixel11;
-	/** Tire Temp frame 23 pixel 12 (Byte 24) */
-	uint16_t pixel12;
-	/** Tire Temp frame 23 pixel 13 (Byte 26) */
-	uint16_t pixel13;
-	/** Tire Temp frame 23 pixel 14 (Byte 28) */
-	uint16_t pixel14;
-	/** Tire Temp frame 23 pixel 15 (Byte 30) */
-	uint16_t pixel15;
-	/** Tire Temp frame 23 pixel 16 (Byte 32) */
-	uint16_t pixel16;
-	/** Tire Temp frame 23 pixel 17 (Byte 34) */
-	uint16_t pixel17;
-	/** Tire Temp frame 23 pixel 18 (Byte 36) */
-	uint16_t pixel18;
-	/** Tire Temp frame 23 pixel 19 (Byte 38) */
-	uint16_t pixel19;
-	/** Tire Temp frame 23 pixel 20 (Byte 40) */
-	uint16_t pixel20;
-	/** Tire Temp frame 23 pixel 21 (Byte 42) */
-	uint16_t pixel21;
-	/** Tire Temp frame 23 pixel 22 (Byte 44) */
-	uint16_t pixel22;
-	/** Tire Temp frame 23 pixel 23 (Byte 46) */
-	uint16_t pixel23;
-	/** Tire Temp frame 23 pixel 24 (Byte 48) */
-	uint16_t pixel24;
-	/** Tire Temp frame 23 pixel 25 (Byte 50) */
-	uint16_t pixel25;
-	/** Tire Temp frame 23 pixel 26 (Byte 52) */
-	uint16_t pixel26;
-	/** Tire Temp frame 23 pixel 27 (Byte 54) */
-	uint16_t pixel27;
-	/** Tire Temp frame 23 pixel 28 (Byte 56) */
-	uint16_t pixel28;
-	/** Tire Temp frame 23 pixel 29 (Byte 58) */
-	uint16_t pixel29;
-	/** Tire Temp frame 23 pixel 30 (Byte 60) */
-	uint16_t pixel30;
-	/** Tire Temp frame 23 pixel 31 (Byte 62) */
-	uint16_t pixel31;
-} GRCAN_TIRE_TEMP_FRAME_23_MSG;
-_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_23_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_23_MSG must match its 64-byte frame");
-
-/** Brake Temp */
-typedef struct GRCAN_PACKED {
-	/** Brake rotor Temp (Byte 0) */
-	uint16_t temp;
-} GRCAN_BRAKE_TEMP_MSG;
-_Static_assert(sizeof(GRCAN_BRAKE_TEMP_MSG) == 2, "GRCAN_BRAKE_TEMP_MSG must match its 2-byte frame");
-
-/** Wheel Speed */
-typedef struct GRCAN_PACKED {
-	/** Wheel speed rpm (Byte 0) */
-	uint16_t speed;
-} GRCAN_WHEEL_SPEED_MSG;
-_Static_assert(sizeof(GRCAN_WHEEL_SPEED_MSG) == 2, "GRCAN_WHEEL_SPEED_MSG must match its 2-byte frame");
-
-/** Suspension IMU Mag Data */
-typedef struct GRCAN_PACKED {
-	/** BMI323 accelerometer X (Byte 0) */
-	uint16_t bmi323_acc_x;
-	/** BMI323 accelerometer Y (Byte 2) */
-	uint16_t bmi323_acc_y;
-	/** BMI323 accelerometer Z (Byte 4) */
-	uint16_t bmi323_acc_z;
-	/** BMI323 gyroscope X (Byte 6) */
-	uint16_t bmi323_gyro_x;
-	/** BMI323 gyroscope Y (Byte 8) */
-	uint16_t bmi323_gyro_y;
-	/** BMI323 gyroscope Z (Byte 10) */
-	uint16_t bmi323_gyro_z;
-	/** BMI323 temperature (Byte 12) */
-	uint16_t bmi323_temp;
-	/** BMI323 status (Byte 14) */
-	uint16_t bmi323_status;
-	/** Magnetic encoder temperature (Byte 16) */
-	uint16_t mag_temp;
-	/** The lineation of groupings for hysteresis (Byte 18) */
-	uint16_t mag_hysteresis;
-	/** Magnetic encoder angle (Byte 20) */
-	uint16_t mag_angle;
-	/** Magnetic encoder turns (Byte 22) */
-	uint16_t mag_turns;
-} GRCAN_SUSPENSION_IMU_MAG_DATA_MSG;
-_Static_assert(sizeof(GRCAN_SUSPENSION_IMU_MAG_DATA_MSG) == 24, "GRCAN_SUSPENSION_IMU_MAG_DATA_MSG must match its 24-byte frame");
-
-/** InboardFloor IMU ToF Data */
-typedef struct GRCAN_PACKED {
-	/** BMI323 accelerometer X (Byte 0) */
-	uint16_t bmi323_acc_x;
-	/** BMI323 accelerometer Y (Byte 2) */
-	uint16_t bmi323_acc_y;
-	/** BMI323 accelerometer Z (Byte 4) */
-	uint16_t bmi323_acc_z;
-	/** BMI323 gyroscope X (Byte 6) */
-	uint16_t bmi323_gyro_x;
-	/** BMI323 gyroscope Y (Byte 8) */
-	uint16_t bmi323_gyro_y;
-	/** BMI323 gyroscope Z (Byte 10) */
-	uint16_t bmi323_gyro_z;
-	/** BMI323 temperature (Byte 12) */
-	uint16_t bmi323_temp;
-	/** BMI323 status (Byte 14) */
-	uint16_t bmi323_status;
-	/** Time-of-flight range status (Byte 16) */
+	/** Measured distance of the target (Byte 0) */
+	uint16_t distance;
+	/** Sigma estimator for the noise in reported target distance (Byte 2) */
+	uint16_t sigma;
+	/** See UM3177 Section 4.3 Table 7 (if bad other data sketchy) (Byte 4) */
 	uint8_t range_status;
-	/** Time-of-flight distance (Byte 17) */
-	uint16_t distance_mm;
-	/** Time-of-flight ambient rate (Byte 19) */
-	uint16_t ambient_rate_kcps;
-	/** Time-of-flight ambient rate per SPAD (Byte 21) */
-	uint16_t ambient_per_spad_kcps;
-	/** Time-of-flight signal rate (Byte 23) */
-	uint16_t signal_rate_kcps;
-	/** Time-of-flight signal rate per SPAD (Byte 25) */
-	uint16_t signal_per_spad_kcps;
-	/** Time-of-flight SPAD count (Byte 27) */
-	uint16_t number_of_spad;
-	/** Time-of-flight sigma (Byte 29) */
-	uint16_t sigma_mm;
-	/** Reserved (Byte 31) */
+} GRCAN_INBOARD_DATA_MSG;
+_Static_assert(sizeof(GRCAN_INBOARD_DATA_MSG) == 5, "GRCAN_INBOARD_DATA_MSG must match its 5-byte frame");
+
+/** Steering Wheel Status */
+typedef struct GRCAN_PACKED {
+	/** If the left regen paddle is held, non-latching If the right regen paddle is held, non-latching If the launch control button is being held down (Byte 0) */
+	uint8_t left_regen_paddle_held_right_regen_paddle_held_launch_control_engaged;
+	/** Setting of the left dial Setting of the right dial (Byte 1) */
+	uint8_t left_dial_setting_right_dial_setting;
+} GRCAN_STEERING_WHEEL_STATUS_MSG;
+_Static_assert(sizeof(GRCAN_STEERING_WHEEL_STATUS_MSG) == 2, "GRCAN_STEERING_WHEEL_STATUS_MSG must match its 2-byte frame");
+
+/** Accelerator Pedal Position */
+typedef struct GRCAN_PACKED {
+	/** Percentage that the pedal is pressed as read by APPS 1 (Byte 0) */
+	uint8_t apps_1_percentage;
+	/** Percentage that the pedal is pressed as read by APPS 2 (Byte 1) */
+	uint8_t apps_2_percentage;
+	/** APPS 1 has been sensed as disconnected, an implausibility APPS 2 has been sensed as disconnected, an implausibility Over 10% travel and APPS signals disagree by over 10% (Byte 2) */
+	uint8_t apps_1_disconnected_apps_2_disconnected_apps_signals_differ;
+} GRCAN_ACCELERATOR_PEDAL_POSITION_MSG;
+_Static_assert(sizeof(GRCAN_ACCELERATOR_PEDAL_POSITION_MSG) == 3, "GRCAN_ACCELERATOR_PEDAL_POSITION_MSG must match its 3-byte frame");
+
+/** GLVPD Command */
+typedef struct GRCAN_PACKED {
+	/** Enable efuse 1 on mcu 1 Enable efuse 2 on mcu 1 Enable efuse 3 on mcu 1 Enable efuse 4 on mcu 1 Enable efuse 5 on mcu 2 Enable efuse 6 on mcu 2 Enable efuse 7 on mcu 2 Enable efuse 8 on
+	 * mcu 2 (Byte 0) */
+	uint8_t enable_efuse_1_enable_efuse_2_enable_efuse_3_enable_efuse_4_enable_efuse_5_enable_efuse_6_enable_efuse_7_enable_efuse_8;
+	/** Enable efuse 9 on mcu 3 Enable efuse 10 on mcu 3 Enable efuse 11 on mcu 3 Enable efuse 12 on mcu 3 (Byte 1) */
+	uint8_t enable_efuse_9_enable_efuse_10_enable_efuse_11_enable_efuse_12;
+} GRCAN_GLVPD_COMMAND_MSG;
+_Static_assert(sizeof(GRCAN_GLVPD_COMMAND_MSG) == 2, "GRCAN_GLVPD_COMMAND_MSG must match its 2-byte frame");
+
+/** RTD Speaker Command */
+typedef struct GRCAN_PACKED {
+	/** Index of the audio file on the SD card to begin playing (Byte 0) */
+	uint8_t file_index;
+	/** Length of time to play the audio file, 0 for until it ends Whether or not to play at maximum volume, true for quieter (Byte 1) */
+	uint8_t duration_debug;
+} GRCAN_RTD_SPEAKER_COMMAND_MSG;
+_Static_assert(sizeof(GRCAN_RTD_SPEAKER_COMMAND_MSG) == 2, "GRCAN_RTD_SPEAKER_COMMAND_MSG must match its 2-byte frame");
+
+/** RTD Speaker Status */
+typedef struct GRCAN_PACKED {
+	/** Index of the currenty playing audio file, 0 for not playing (Byte 0) */
+	uint8_t file_index;
+	/** Length of time to play the audio file, 0 for longer Last requested audio file not found, unable to play (Byte 1) */
+	uint8_t duration_not_found;
+} GRCAN_RTD_SPEAKER_STATUS_MSG;
+_Static_assert(sizeof(GRCAN_RTD_SPEAKER_STATUS_MSG) == 2, "GRCAN_RTD_SPEAKER_STATUS_MSG must match its 2-byte frame");
+
+/** Radio */
+typedef struct GRCAN_PACKED {
+	/** 1: transmit, 0: don't When to time out an active transmission. 0 is the default timeout (Byte 0) */
+	uint8_t transmit_transmit_timeout;
+} GRCAN_RADIO_MSG;
+_Static_assert(sizeof(GRCAN_RADIO_MSG) == 1, "GRCAN_RADIO_MSG must match its 1-byte frame");
+
+/** GLVPD Input Status */
+typedef struct GRCAN_PACKED {
+	/** Input current from the GLV battery on mcu 2 (Byte 0) */
+	uint16_t input_current;
+	/** Input voltage from the GLV battery on mcu 2 (Byte 2) */
+	uint8_t input_voltage;
+} GRCAN_GLVPD_INPUT_STATUS_MSG;
+_Static_assert(sizeof(GRCAN_GLVPD_INPUT_STATUS_MSG) == 3, "GRCAN_GLVPD_INPUT_STATUS_MSG must match its 3-byte frame");
+
+/** GLVPD Rail Status 1 */
+typedef struct GRCAN_PACKED {
+	/** Current draw through efuse 1 on mcu 1 (Bits 0-11) */
+	unsigned int current_draw_1 : 12;
+	/** If the supply is good on efuse 1 on mcu 1 (Bit 12) */
+	unsigned int supply_good_1 : 1;
+	/** If their is a fault on the efuse 1 on mcu 1 (Bit 13) */
+	unsigned int efuse_1_faulted : 1;
+	/** If efuse 1 on mcu 1 is enabled (Bit 14) */
+	unsigned int efuse_1_enabled : 1;
+	unsigned int : 1;
+	/** Current draw through efuse 2 on mcu 1 (Bits 16-27) */
+	unsigned int current_draw_2 : 12;
+	/** If the supply is good on efuse 2 on mcu 1 (Bit 28) */
+	unsigned int supply_good_2 : 1;
+	/** If their is a fault on efuse 2 on mcu 1 (Bit 29) */
+	unsigned int efuse_2_faulted : 1;
+	/** If efuse 2 on mcu 1 is enabled (Bit 30) */
+	unsigned int efuse_2_enabled : 1;
+	unsigned int : 1;
+	/** Current draw through efuse 3 on mcu 1 (Bits 32-43) */
+	unsigned int current_draw_3 : 12;
+	/** If the supply is good on efuse 3 on mcu 1 (Bit 44) */
+	unsigned int supply_good_3 : 1;
+	/** If their is a fault on efuse 3 on mcu 1 (Bit 45) */
+	unsigned int efuse_3_faulted : 1;
+	/** If efuse 3 on mcu 1 is enabled (Bit 46) */
+	unsigned int efuse_3_enabled : 1;
+	unsigned int : 1;
+	/** Current draw through efuse 4 on mcu 1 (Bits 48-59) */
+	unsigned int current_draw_4 : 12;
+	/** If the supply is good on efuse 4 on mcu 1 (Bit 60) */
+	unsigned int supply_good_4 : 1;
+	/** If their is a fault on efuse 4 on mcu 1 (Bit 61) */
+	unsigned int efuse_4_faulted : 1;
+	/** If efuse 4 on mcu 1 is enabled (Bit 62) */
+	unsigned int efuse_4_enabled : 1;
+	unsigned int : 1;
+} GRCAN_GLVPD_RAIL_STATUS_1_MSG;
+_Static_assert(sizeof(GRCAN_GLVPD_RAIL_STATUS_1_MSG) == 8, "GRCAN_GLVPD_RAIL_STATUS_1_MSG must match its 8-byte frame");
+
+/** GLVPD Rail Status 2 */
+typedef struct GRCAN_PACKED {
+	/** Current draw through efuse 5 on mcu 2 (Bits 0-11) */
+	unsigned int current_draw_5 : 12;
+	/** If the supply is good on efuse 5 on mcu 2 (Bit 12) */
+	unsigned int supply_good_5 : 1;
+	/** If their is a fault on the efuse 5 on mcu 2 (Bit 13) */
+	unsigned int efuse_5_faulted : 1;
+	/** If efuse 5 on mcu 2 is enabled (Bit 14) */
+	unsigned int efuse_5_enabled : 1;
+	unsigned int : 1;
+	/** Current draw through efuse 6 on mcu 2 (Bits 16-27) */
+	unsigned int current_draw_6 : 12;
+	/** If the supply is good on efuse 6 on mcu 2 (Bit 28) */
+	unsigned int supply_good_6 : 1;
+	/** If their is a fault on efuse 6 on mcu 2 (Bit 29) */
+	unsigned int efuse_6_faulted : 1;
+	/** If efuse 6 on mcu 2 is enabled (Bit 30) */
+	unsigned int efuse_6_enabled : 1;
+	unsigned int : 1;
+	/** Current draw through efuse 7 on mcu 2 (Bits 32-43) */
+	unsigned int current_draw_7 : 12;
+	/** If the supply is good on efuse 7 on mcu 2 (Bit 44) */
+	unsigned int supply_good_7 : 1;
+	/** If their is a fault on efuse 7 on mcu 2 (Bit 45) */
+	unsigned int efuse_7_faulted : 1;
+	/** If efuse 7 on mcu 2 is enabled (Bit 46) */
+	unsigned int efuse_7_enabled : 1;
+	unsigned int : 1;
+	/** Current draw through efuse 8 on mcu 2 (Bits 48-59) */
+	unsigned int current_draw_8 : 12;
+	/** If the supply is good on efuse 8 on mcu 2 (Bit 60) */
+	unsigned int supply_good_8 : 1;
+	/** If their is a fault on efuse 8 on mcu 2 (Bit 61) */
+	unsigned int efuse_8_faulted : 1;
+	/** If efuse 8 on mcu 2 is enabled (Bit 62) */
+	unsigned int efuse_8_enabled : 1;
+	unsigned int : 1;
+} GRCAN_GLVPD_RAIL_STATUS_2_MSG;
+_Static_assert(sizeof(GRCAN_GLVPD_RAIL_STATUS_2_MSG) == 8, "GRCAN_GLVPD_RAIL_STATUS_2_MSG must match its 8-byte frame");
+
+/** GLVPD Rail Status 3 */
+typedef struct GRCAN_PACKED {
+	/** Current draw through efuse 9 on mcu 3 (Bits 0-11) */
+	unsigned int current_draw_9 : 12;
+	/** If the supply is good on efuse 9 on mcu 3 (Bit 12) */
+	unsigned int supply_good_9 : 1;
+	/** If their is a fault on the efuse 9 on mcu 3 (Bit 13) */
+	unsigned int efuse_9_faulted : 1;
+	/** If efuse 9 on mcu 3 is enabled (Bit 14) */
+	unsigned int efuse_9_enabled : 1;
+	unsigned int : 1;
+	/** Current draw through efuse 10 on mcu 3 (Bits 16-27) */
+	unsigned int current_draw_10 : 12;
+	/** If the supply is good on efuse 10 on mcu 3 (Bit 28) */
+	unsigned int supply_good_10 : 1;
+	/** If their is a fault on efuse 10 on mcu 3 (Bit 29) */
+	unsigned int efuse_10_faulted : 1;
+	/** If efuse 10 on mcu 3 is enabled (Bit 30) */
+	unsigned int efuse_10_enabled : 1;
+	unsigned int : 1;
+	/** Current draw through efuse 11 on mcu 3 (Bits 32-43) */
+	unsigned int current_draw_11 : 12;
+	/** If the supply is good on efuse 11 on mcu 3 (Bit 44) */
+	unsigned int supply_good_11 : 1;
+	/** If their is a fault on efuse 11 on mcu 3 (Bit 45) */
+	unsigned int efuse_11_faulted : 1;
+	/** If efuse 11 on mcu 3 is enabled (Bit 46) */
+	unsigned int efuse_11_enabled : 1;
+	unsigned int : 1;
+	/** Current draw through efuse 12 on mcu 3 (Bits 48-59) */
+	unsigned int current_draw_12 : 12;
+	/** If the supply is good on efuse 12 on mcu 3 (Bit 60) */
+	unsigned int supply_good_12 : 1;
+	/** If their is a fault on efuse 12 on mcu 3 (Bit 61) */
+	unsigned int efuse_12_faulted : 1;
+	/** If efuse 12 on mcu 3 is enabled (Bit 62) */
+	unsigned int efuse_12_enabled : 1;
+	unsigned int : 1;
+} GRCAN_GLVPD_RAIL_STATUS_3_MSG;
+_Static_assert(sizeof(GRCAN_GLVPD_RAIL_STATUS_3_MSG) == 8, "GRCAN_GLVPD_RAIL_STATUS_3_MSG must match its 8-byte frame");
+
+/** Outboard Data */
+typedef struct GRCAN_PACKED {
+	/** X acceleration (in the standard car coordinate plane) (Byte 0) */
+	uint16_t x_acceleration;
+	/** Y acceleration (in the standard car coordinate plane) (Byte 2) */
+	uint16_t y_acceleration;
+	/** Z acceleration (in the standard car coordinate plane) (Byte 4) */
+	uint16_t z_acceleration;
+	/** X roll rate (in the standard car coordinate plane) (Byte 6) */
+	uint16_t x_gyroscope;
+	/** Y roll rate (in the standard car coordinate plane) (Byte 8) */
+	uint16_t y_gyroscope;
+	/** Z roll rate (in the standard car coordinate plane) (Byte 10) */
+	uint16_t z_gyroscope;
+	/** Absolute value of the calculated wheel speed (Byte 12) */
+	uint16_t wheel_speed;
+	/** X acceleration measurement has been saturated Y acceleration measurement has been saturated Z acceleration measurement has been saturated X roll rate measurement has been saturated Y roll
+	 * rate measurement has been saturated Z roll rate measurement has been saturated The IMU rejected the configuration (other data sketchy) The IMU reported a fatal internal error (drop IMU
+	 * data) (Byte 14) */
+	uint8_t x_acceleration_saturated_y_acceleration_saturated_z_acceleration_saturated_x_gyroscope_saturated_y_gyroscope_saturated_z_gyroscope_saturated_bmi_configuration_error_bmi_fatal_error;
+	/** Reserved (Byte 15) */
 	uint8_t reserved;
-} GRCAN_INBOARDFLOOR_IMU_TOF_DATA_MSG;
-_Static_assert(sizeof(GRCAN_INBOARDFLOOR_IMU_TOF_DATA_MSG) == 32, "GRCAN_INBOARDFLOOR_IMU_TOF_DATA_MSG must match its 32-byte frame");
+} GRCAN_OUTBOARD_DATA_MSG;
+_Static_assert(sizeof(GRCAN_OUTBOARD_DATA_MSG) == 16, "GRCAN_OUTBOARD_DATA_MSG must match its 16-byte frame");
 
-/** RTD Light Ctrl */
+/** Suspension Data */
 typedef struct GRCAN_PACKED {
-	/** Intensity of the red channel on the RTD button dash light ONLY when in GLV On, ignored otherwise (Byte 0) */
-	uint8_t red;
-	/** Intensity of the green channel on the RTD button dash light ONLY when in GLV On, ignored otherwise (Byte 1) */
-	uint8_t green;
-	/** Intensity of the blue channel on the RTD button dash light ONLY when in GLV On, ignored otherwise (Byte 2) */
-	uint8_t blue;
-} GRCAN_RTD_LIGHT_CTRL_MSG;
-_Static_assert(sizeof(GRCAN_RTD_LIGHT_CTRL_MSG) == 3, "GRCAN_RTD_LIGHT_CTRL_MSG must match its 3-byte frame");
+	/** Heave spring linpot measured distance, 0 is disconnected (Bits 0-11) */
+	unsigned int heave_distance : 12;
+	/** Roll spring linpot measured distance, 0 is disconnected (Bits 12-23) */
+	unsigned int roll_distance : 12;
+	/** Load measured on the left pushrod, 0 is disconnected (Bits 24-35) */
+	unsigned int left_pushrod_load : 12;
+	/** Load measured on the right pushrod, 0 is disconnected (Bits 36-47) */
+	unsigned int right_pushrod_load : 12;
+} GRCAN_SUSPENSION_DATA_MSG;
+_Static_assert(sizeof(GRCAN_SUSPENSION_DATA_MSG) == 6, "GRCAN_SUSPENSION_DATA_MSG must match its 6-byte frame");
 
-/** Regen Buttons */
+/** Central Node INS Status */
 typedef struct GRCAN_PACKED {
-	/** [Byte 0 / Bits 0-7] bit 0 (mask 0x01) left held. Bit 1 (mask 0x02) right held. Bits 2-7 Reserved (Byte 0) */
-	uint8_t button_flags;
-} GRCAN_REGEN_BUTTONS_MSG;
-_Static_assert(sizeof(GRCAN_REGEN_BUTTONS_MSG) == 1, "GRCAN_REGEN_BUTTONS_MSG must match its 1-byte frame");
+	/** INS status flags, see eInsStatusFlags (Byte 0) */
+	uint32_t ins_status;
+	/** Hardware status flags, see eHdwStatusFlags (Byte 4) */
+	uint32_t hardware_status;
+} GRCAN_CENTRAL_NODE_INS_STATUS_MSG;
+_Static_assert(sizeof(GRCAN_CENTRAL_NODE_INS_STATUS_MSG) == 8, "GRCAN_CENTRAL_NODE_INS_STATUS_MSG must match its 8-byte frame");
+
+/** Central Node Orientation */
+typedef struct GRCAN_PACKED {
+	/** Roll with respect to NED (Byte 0) */
+	uint16_t roll;
+	/** Pitch with respect to NED (Byte 2) */
+	uint16_t pitch;
+	/** Yaw (heading) with respect to NED (Byte 4) */
+	uint16_t yaw;
+} GRCAN_CENTRAL_NODE_ORIENTATION_MSG;
+_Static_assert(sizeof(GRCAN_CENTRAL_NODE_ORIENTATION_MSG) == 6, "GRCAN_CENTRAL_NODE_ORIENTATION_MSG must match its 6-byte frame");
 
 #endif
