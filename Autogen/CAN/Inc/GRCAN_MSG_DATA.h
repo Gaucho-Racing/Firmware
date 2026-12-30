@@ -4,14 +4,21 @@
 
 #include <stdint.h>
 
+#if defined(__MINGW32__)
+#define GRCAN_PACKED __attribute__((packed, gcc_struct))
+#else
+#define GRCAN_PACKED __attribute__((packed))
+#endif
+
 /** Ping */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Time in millis (Byte 0) */
 	uint32_t timestamp;
 } GRCAN_PING_MSG;
+_Static_assert(sizeof(GRCAN_PING_MSG) == 4, "GRCAN_PING_MSG must match its 4-byte frame");
 
 /** ECU Status 1 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** [Byte 0 / Bits 0-7] ECU state machine data 0: GLV Off State 1: GLV On State 2: Precharge Engaged State 3: Precharge Complete State 4: Drive Active State 5: TS Discharge State 6-7: Reserved
 	 * See diagram in StateMachine.h (Byte 0) */
 	uint8_t ecu_state;
@@ -34,9 +41,10 @@ typedef struct {
 	/** % charged of the Low Voltage Bat (Byte 7) */
 	uint8_t glv_state_of_chg;
 } GRCAN_ECU_STATUS_1_MSG;
+_Static_assert(sizeof(GRCAN_ECU_STATUS_1_MSG) == 8, "GRCAN_ECU_STATUS_1_MSG must match its 8-byte frame");
 
 /** ECU Status 2 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Output terminal voltage of accumulator (Byte 0) */
 	uint16_t tractive_system_voltage;
 	/** Absolute value of speed (Byte 2) */
@@ -46,9 +54,10 @@ typedef struct {
 	/** FR Wheel RPM (Byte 6) */
 	uint16_t fr_wheel_rpm;
 } GRCAN_ECU_STATUS_2_MSG;
+_Static_assert(sizeof(GRCAN_ECU_STATUS_2_MSG) == 8, "GRCAN_ECU_STATUS_2_MSG must match its 8-byte frame");
 
 /** ECU Status 3 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** RL Wheel RPM (Byte 0) */
 	uint16_t rl_wheel_rpm;
 	/** RR Wheel RPM (Byte 2) */
@@ -56,9 +65,10 @@ typedef struct {
 	/** [Byte 4 / Bits 32-39] 0: BMS OK 1: IMD OK 2: BSPD OK 3: Software OK 4-7: Reserved (Byte 4) */
 	uint8_t relay_states;
 } GRCAN_ECU_STATUS_3_MSG;
+_Static_assert(sizeof(GRCAN_ECU_STATUS_3_MSG) == 5, "GRCAN_ECU_STATUS_3_MSG must match its 5-byte frame");
 
 /** ACU Status 1 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** All cell voltages added up (Byte 0) */
 	uint16_t accumulator_voltage;
 	/** Output terminal voltage of accumulator (Byte 2) */
@@ -70,9 +80,10 @@ typedef struct {
 	/** GLV state of Chg (Byte 7) */
 	uint8_t glv_soc;
 } GRCAN_ACU_STATUS_1_MSG;
+_Static_assert(sizeof(GRCAN_ACU_STATUS_1_MSG) == 8, "GRCAN_ACU_STATUS_1_MSG must match its 8-byte frame");
 
 /** ACU Status 2 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** 20v GLV voltage (Byte 0) */
 	uint8_t _20v_voltage;
 	/** 12v supply voltage (Byte 1) */
@@ -89,9 +100,10 @@ typedef struct {
 	/** [Byte 6 / Bits 48-55] 55: Precharge Timeout 54: IR- / Precharge State (0:Open, 1:Closed) 53: IR+ State (0:Open, 1:Closed) 52: Software Latch (0:Open, 1:Closed) 48-51: Reserved (Byte 6) */
 	uint8_t precharge_latch_flags;
 } GRCAN_ACU_STATUS_2_MSG;
+_Static_assert(sizeof(GRCAN_ACU_STATUS_2_MSG) == 7, "GRCAN_ACU_STATUS_2_MSG must match its 7-byte frame");
 
 /** ACU Status 3 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** 600v input voltage (Byte 0) */
 	uint16_t hv_input_voltage;
 	/** 20v output voltage (Byte 2) */
@@ -101,71 +113,80 @@ typedef struct {
 	/** 20v output current (Byte 6) */
 	uint16_t hv_output_current;
 } GRCAN_ACU_STATUS_3_MSG;
+_Static_assert(sizeof(GRCAN_ACU_STATUS_3_MSG) == 8, "GRCAN_ACU_STATUS_3_MSG must match its 8-byte frame");
 
 /** ACU Precharge */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** 0: shutdown, 1: go TS Active/Precharge (Byte 0) */
 	uint8_t set_ts_active;
 } GRCAN_ACU_PRECHARGE_MSG;
+_Static_assert(sizeof(GRCAN_ACU_PRECHARGE_MSG) == 1, "GRCAN_ACU_PRECHARGE_MSG must match its 1-byte frame");
 
 /** ACU Config Chg Params */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Sets the Target Charging voltage (Byte 0) */
 	uint16_t chg_voltage;
 	/** Sets the Target Charging Current (Byte 2) */
 	uint16_t chg_current;
 } GRCAN_ACU_CONFIG_CHG_PARAMS_MSG;
+_Static_assert(sizeof(GRCAN_ACU_CONFIG_CHG_PARAMS_MSG) == 4, "GRCAN_ACU_CONFIG_CHG_PARAMS_MSG must match its 4-byte frame");
 
 /** ACU Config Op Params */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Sets the threshold for Minimum Cell Voltage before Shutdown (Byte 0) */
 	uint8_t minimium_cell_voltage;
 	/** Sets the threshold for Max Cell Temp before Shutdown (Byte 1) */
 	uint8_t max_cell_temp;
 } GRCAN_ACU_CONFIG_OP_PARAMS_MSG;
+_Static_assert(sizeof(GRCAN_ACU_CONFIG_OP_PARAMS_MSG) == 2, "GRCAN_ACU_CONFIG_OP_PARAMS_MSG must match its 2-byte frame");
 
 /** ACU Cell Data 1 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	struct {
 		uint8_t voltage;
 		uint8_t temperature;
 	} cells[32];
 } GRCAN_ACU_CELL_DATA_1_MSG;
+_Static_assert(sizeof(GRCAN_ACU_CELL_DATA_1_MSG) == 64, "GRCAN_ACU_CELL_DATA_1_MSG must match its 64-byte frame");
 
 /** ACU Cell Data 2 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	struct {
 		uint8_t voltage;
 		uint8_t temperature;
 	} cells[32];
 } GRCAN_ACU_CELL_DATA_2_MSG;
+_Static_assert(sizeof(GRCAN_ACU_CELL_DATA_2_MSG) == 64, "GRCAN_ACU_CELL_DATA_2_MSG must match its 64-byte frame");
 
 /** ACU Cell Data 3 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	struct {
 		uint8_t voltage;
 		uint8_t temperature;
 	} cells[32];
 } GRCAN_ACU_CELL_DATA_3_MSG;
+_Static_assert(sizeof(GRCAN_ACU_CELL_DATA_3_MSG) == 64, "GRCAN_ACU_CELL_DATA_3_MSG must match its 64-byte frame");
 
 /** ACU Cell Data 4 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	struct {
 		uint8_t voltage;
 		uint8_t temperature;
 	} cells[32];
 } GRCAN_ACU_CELL_DATA_4_MSG;
+_Static_assert(sizeof(GRCAN_ACU_CELL_DATA_4_MSG) == 64, "GRCAN_ACU_CELL_DATA_4_MSG must match its 64-byte frame");
 
 /** ACU Cell Data 5 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	struct {
 		uint8_t voltage;
 		uint8_t temperature;
 	} cells[32];
 } GRCAN_ACU_CELL_DATA_5_MSG;
+_Static_assert(sizeof(GRCAN_ACU_CELL_DATA_5_MSG) == 64, "GRCAN_ACU_CELL_DATA_5_MSG must match its 64-byte frame");
 
 /** DC DC Status */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** ~20v for LV (LV only. Send 0 for HV) (Byte 0) */
 	uint16_t input_voltage;
 	/** ~12v for LV and ~20v for HV (Byte 2) */
@@ -177,9 +198,10 @@ typedef struct {
 	/** Temp of DC-DC converter (Byte 6) */
 	uint8_t dc_dc_temp;
 } GRCAN_DC_DC_STATUS_MSG;
+_Static_assert(sizeof(GRCAN_DC_DC_STATUS_MSG) == 7, "GRCAN_DC_DC_STATUS_MSG must match its 7-byte frame");
 
 /** Inv Status 1 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** 0.01 * current, int16_t (Byte 0) */
 	uint16_t ac_current;
 	/** 0.01 * current, int16_t (Byte 2) */
@@ -187,9 +209,10 @@ typedef struct {
 	/** RPM, int16_t (Byte 4) */
 	uint16_t motor_rpm;
 } GRCAN_INV_STATUS_1_MSG;
+_Static_assert(sizeof(GRCAN_INV_STATUS_1_MSG) == 6, "GRCAN_INV_STATUS_1_MSG must match its 6-byte frame");
 
 /** Inv Status 2 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Celsius + 40, uint8_t (Byte 0) */
 	uint16_t u_mosfet_temp;
 	/** Celsius + 40, uint8_t (Byte 2) */
@@ -197,9 +220,10 @@ typedef struct {
 	/** Celsius + 40, uint8_t (Byte 4) */
 	uint16_t w_mosfet_temp;
 } GRCAN_INV_STATUS_2_MSG;
+_Static_assert(sizeof(GRCAN_INV_STATUS_2_MSG) == 6, "GRCAN_INV_STATUS_2_MSG must match its 6-byte frame");
 
 /** Inv Status 3 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Celsius + 40, uint8_t (Byte 0) */
 	uint8_t motor_temp;
 	/** TS above set max voltage, TS below set min voltage, Inv over set max temp, Motor over set max temp, Mosfet or mosfet drive error, Encoder communication or calc error, CAN message error or
@@ -208,9 +232,10 @@ typedef struct {
 	/** Reserved (Byte 2) */
 	uint8_t reserved;
 } GRCAN_INV_STATUS_3_MSG;
+_Static_assert(sizeof(GRCAN_INV_STATUS_3_MSG) == 3, "GRCAN_INV_STATUS_3_MSG must match its 3-byte frame");
 
 /** Inv Config */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Max AC Current (Byte 0) */
 	uint16_t max_ac_current;
 	/** Max DC Current (Byte 2) */
@@ -220,9 +245,10 @@ typedef struct {
 	/** Write 1 inverts direction (Byte 6) */
 	uint8_t motor_direction;
 } GRCAN_INV_CONFIG_MSG;
+_Static_assert(sizeof(GRCAN_INV_CONFIG_MSG) == 7, "GRCAN_INV_CONFIG_MSG must match its 7-byte frame");
 
 /** Inv Cmd */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Commanded AC Current (Byte 0) */
 	uint16_t set_ac_current;
 	/** Commanded DC Current (Byte 2) */
@@ -234,9 +260,10 @@ typedef struct {
 	/** Write this to 1 every 100ms to enable Inv (Byte 7) */
 	uint8_t drive_enable;
 } GRCAN_INV_CMD_MSG;
+_Static_assert(sizeof(GRCAN_INV_CMD_MSG) == 8, "GRCAN_INV_CMD_MSG must match its 8-byte frame");
 
 /** Fan Status */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Fan RPM (Byte 0) */
 	uint16_t fan_speed;
 	/** 0-22 (Byte 2) */
@@ -244,29 +271,33 @@ typedef struct {
 	/** 0-10 (Byte 3) */
 	uint8_t input_current;
 } GRCAN_FAN_STATUS_MSG;
+_Static_assert(sizeof(GRCAN_FAN_STATUS_MSG) == 4, "GRCAN_FAN_STATUS_MSG must match its 4-byte frame");
 
 /** Fan Cmd */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** 0-100 Percent (Byte 0) */
 	uint8_t fan_cmd;
 } GRCAN_FAN_CMD_MSG;
+_Static_assert(sizeof(GRCAN_FAN_CMD_MSG) == 1, "GRCAN_FAN_CMD_MSG must match its 1-byte frame");
 
 /** Dash Status */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** [Byte 0 / Bits 0-7] 0-3: Reserved 4: RTD Off 5: TS Off 6: RTD On 7: TS On (Byte 0) */
 	uint8_t button_flags;
 	/** [Byte 1 / Bits 8-15] 0-5: Reserved 6: IMD 7: BMS (Byte 1) */
 	uint8_t led_flags;
 } GRCAN_DASH_STATUS_MSG;
+_Static_assert(sizeof(GRCAN_DASH_STATUS_MSG) == 2, "GRCAN_DASH_STATUS_MSG must match its 2-byte frame");
 
 /** Dash Config */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** [Byte 0 / Bits 0-7] 0: BSPD led 1: IMD led 2: BMS led 3: BSPD latch 4: IMD latch 5: BMS latch 6-7: Reserved (Byte 0) */
 	uint8_t led_latch_flags;
 } GRCAN_DASH_CONFIG_MSG;
+_Static_assert(sizeof(GRCAN_DASH_CONFIG_MSG) == 1, "GRCAN_DASH_CONFIG_MSG must match its 1-byte frame");
 
 /** ECU Pinging RTT */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Round trip time (Byte 0) */
 	uint8_t acu_rtt;
 	/** Round trip time (Byte 1) */
@@ -316,9 +347,10 @@ typedef struct {
 	/** Round trip time (Byte 23) */
 	uint8_t dgps_rtt;
 } GRCAN_ECU_PINGING_RTT_MSG;
+_Static_assert(sizeof(GRCAN_ECU_PINGING_RTT_MSG) == 24, "GRCAN_ECU_PINGING_RTT_MSG must match its 24-byte frame");
 
 /** ECU Analog Data */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** 4-20 mA signal (Byte 0) */
 	uint16_t bspd_signal;
 	/** 4-20 mA signal (Byte 2) */
@@ -340,9 +372,10 @@ typedef struct {
 	/** Pressure (Byte 18) */
 	uint16_t brake_pedal_pressure;
 } GRCAN_ECU_ANALOG_DATA_MSG;
+_Static_assert(sizeof(GRCAN_ECU_ANALOG_DATA_MSG) == 20, "GRCAN_ECU_ANALOG_DATA_MSG must match its 20-byte frame");
 
 /** ECU Config */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Delay for which to consider pings timed out (Byte 0) */
 	uint8_t ping_timeout_delay;
 	/** Minimum brake f psi for which to consider the brakes pressed (Byte 1) */
@@ -382,9 +415,10 @@ typedef struct {
 	/** Reserved (Byte 18) */
 	uint16_t reserved;
 } GRCAN_ECU_CONFIG_MSG;
+_Static_assert(sizeof(GRCAN_ECU_CONFIG_MSG) == 20, "GRCAN_ECU_CONFIG_MSG must match its 20-byte frame");
 
 /** UVW DGPS */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** U (Byte 0) */
 	uint16_t dgps_u;
 	/** V (Byte 2) */
@@ -392,27 +426,31 @@ typedef struct {
 	/** W (Byte 4) */
 	uint16_t dgps_w;
 } GRCAN_UVW_DGPS_MSG;
+_Static_assert(sizeof(GRCAN_UVW_DGPS_MSG) == 6, "GRCAN_UVW_DGPS_MSG must match its 6-byte frame");
 
 /** GPS LAT */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** lattitude (Byte 0) */
 	uint64_t lat;
 } GRCAN_GPS_LAT_MSG;
+_Static_assert(sizeof(GRCAN_GPS_LAT_MSG) == 8, "GRCAN_GPS_LAT_MSG must match its 8-byte frame");
 
 /** GPS LON */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** longitude (Byte 0) */
 	uint64_t lon;
 } GRCAN_GPS_LON_MSG;
+_Static_assert(sizeof(GRCAN_GPS_LON_MSG) == 8, "GRCAN_GPS_LON_MSG must match its 8-byte frame");
 
 /** GPS ALT */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** altitude (Byte 0) */
 	uint64_t alt;
 } GRCAN_GPS_ALT_MSG;
+_Static_assert(sizeof(GRCAN_GPS_ALT_MSG) == 8, "GRCAN_GPS_ALT_MSG must match its 8-byte frame");
 
 /** GPS PX */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Byte 0 (Byte 0) */
 	uint16_t theta;
 	/** Byte 2 (Byte 2) */
@@ -420,9 +458,10 @@ typedef struct {
 	/** Byte 4 (Byte 4) */
 	uint32_t status;
 } GRCAN_GPS_PX_MSG;
+_Static_assert(sizeof(GRCAN_GPS_PX_MSG) == 8, "GRCAN_GPS_PX_MSG must match its 8-byte frame");
 
 /** GPS QY */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Byte 0 (Byte 0) */
 	uint16_t theta;
 	/** Byte 2 (Byte 2) */
@@ -430,9 +469,10 @@ typedef struct {
 	/** Byte 4 (Byte 4) */
 	uint32_t status;
 } GRCAN_GPS_QY_MSG;
+_Static_assert(sizeof(GRCAN_GPS_QY_MSG) == 8, "GRCAN_GPS_QY_MSG must match its 8-byte frame");
 
 /** GPS RZ */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Byte 0 (Byte 0) */
 	uint16_t theta;
 	/** Byte 2 (Byte 2) */
@@ -440,9 +480,10 @@ typedef struct {
 	/** Byte 4 (Byte 4) */
 	uint32_t status;
 } GRCAN_GPS_RZ_MSG;
+_Static_assert(sizeof(GRCAN_GPS_RZ_MSG) == 8, "GRCAN_GPS_RZ_MSG must match its 8-byte frame");
 
 /** Tire Temp Frame 0 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 0 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 0 pixel 1 (Byte 2) */
@@ -508,9 +549,10 @@ typedef struct {
 	/** Tire Temp frame 0 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_0_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_0_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_0_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 1 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 1 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 1 pixel 1 (Byte 2) */
@@ -576,9 +618,10 @@ typedef struct {
 	/** Tire Temp frame 1 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_1_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_1_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_1_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 2 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 2 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 2 pixel 1 (Byte 2) */
@@ -644,9 +687,10 @@ typedef struct {
 	/** Tire Temp frame 2 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_2_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_2_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_2_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 3 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 3 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 3 pixel 1 (Byte 2) */
@@ -712,9 +756,10 @@ typedef struct {
 	/** Tire Temp frame 3 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_3_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_3_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_3_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 4 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 4 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 4 pixel 1 (Byte 2) */
@@ -780,9 +825,10 @@ typedef struct {
 	/** Tire Temp frame 4 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_4_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_4_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_4_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 5 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 5 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 5 pixel 1 (Byte 2) */
@@ -848,9 +894,10 @@ typedef struct {
 	/** Tire Temp frame 5 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_5_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_5_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_5_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 6 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 6 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 6 pixel 1 (Byte 2) */
@@ -916,9 +963,10 @@ typedef struct {
 	/** Tire Temp frame 6 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_6_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_6_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_6_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 7 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 7 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 7 pixel 1 (Byte 2) */
@@ -984,9 +1032,10 @@ typedef struct {
 	/** Tire Temp frame 7 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_7_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_7_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_7_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 8 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 8 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 8 pixel 1 (Byte 2) */
@@ -1052,9 +1101,10 @@ typedef struct {
 	/** Tire Temp frame 8 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_8_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_8_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_8_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 9 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 9 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 9 pixel 1 (Byte 2) */
@@ -1120,9 +1170,10 @@ typedef struct {
 	/** Tire Temp frame 9 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_9_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_9_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_9_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 10 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 10 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 10 pixel 1 (Byte 2) */
@@ -1188,9 +1239,10 @@ typedef struct {
 	/** Tire Temp frame 10 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_10_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_10_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_10_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 11 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 11 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 11 pixel 1 (Byte 2) */
@@ -1256,9 +1308,10 @@ typedef struct {
 	/** Tire Temp frame 11 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_11_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_11_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_11_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 12 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 12 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 12 pixel 1 (Byte 2) */
@@ -1324,9 +1377,10 @@ typedef struct {
 	/** Tire Temp frame 12 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_12_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_12_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_12_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 13 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 13 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 13 pixel 1 (Byte 2) */
@@ -1392,9 +1446,10 @@ typedef struct {
 	/** Tire Temp frame 13 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_13_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_13_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_13_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 14 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 14 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 14 pixel 1 (Byte 2) */
@@ -1460,9 +1515,10 @@ typedef struct {
 	/** Tire Temp frame 14 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_14_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_14_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_14_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 15 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 15 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 15 pixel 1 (Byte 2) */
@@ -1528,9 +1584,10 @@ typedef struct {
 	/** Tire Temp frame 15 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_15_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_15_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_15_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 16 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 16 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 16 pixel 1 (Byte 2) */
@@ -1596,9 +1653,10 @@ typedef struct {
 	/** Tire Temp frame 16 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_16_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_16_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_16_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 17 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 17 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 17 pixel 1 (Byte 2) */
@@ -1664,9 +1722,10 @@ typedef struct {
 	/** Tire Temp frame 17 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_17_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_17_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_17_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 18 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 18 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 18 pixel 1 (Byte 2) */
@@ -1732,9 +1791,10 @@ typedef struct {
 	/** Tire Temp frame 18 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_18_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_18_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_18_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 19 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 19 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 19 pixel 1 (Byte 2) */
@@ -1800,9 +1860,10 @@ typedef struct {
 	/** Tire Temp frame 19 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_19_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_19_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_19_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 20 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 20 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 20 pixel 1 (Byte 2) */
@@ -1868,9 +1929,10 @@ typedef struct {
 	/** Tire Temp frame 20 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_20_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_20_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_20_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 21 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 21 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 21 pixel 1 (Byte 2) */
@@ -1936,9 +1998,10 @@ typedef struct {
 	/** Tire Temp frame 21 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_21_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_21_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_21_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 22 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 22 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 22 pixel 1 (Byte 2) */
@@ -2004,9 +2067,10 @@ typedef struct {
 	/** Tire Temp frame 22 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_22_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_22_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_22_MSG must match its 64-byte frame");
 
 /** Tire Temp Frame 23 */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Tire Temp frame 23 pixel 0 (Byte 0) */
 	uint16_t pixel0;
 	/** Tire Temp frame 23 pixel 1 (Byte 2) */
@@ -2072,21 +2136,24 @@ typedef struct {
 	/** Tire Temp frame 23 pixel 31 (Byte 62) */
 	uint16_t pixel31;
 } GRCAN_TIRE_TEMP_FRAME_23_MSG;
+_Static_assert(sizeof(GRCAN_TIRE_TEMP_FRAME_23_MSG) == 64, "GRCAN_TIRE_TEMP_FRAME_23_MSG must match its 64-byte frame");
 
 /** Brake Temp */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Brake rotor Temp (Byte 0) */
 	uint16_t temp;
 } GRCAN_BRAKE_TEMP_MSG;
+_Static_assert(sizeof(GRCAN_BRAKE_TEMP_MSG) == 2, "GRCAN_BRAKE_TEMP_MSG must match its 2-byte frame");
 
 /** Wheel Speed */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Wheel speed rpm (Byte 0) */
 	uint16_t speed;
 } GRCAN_WHEEL_SPEED_MSG;
+_Static_assert(sizeof(GRCAN_WHEEL_SPEED_MSG) == 2, "GRCAN_WHEEL_SPEED_MSG must match its 2-byte frame");
 
 /** Suspension IMU Mag Data */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** BMI323 accelerometer X (Byte 0) */
 	uint16_t bmi323_acc_x;
 	/** BMI323 accelerometer Y (Byte 2) */
@@ -2112,9 +2179,10 @@ typedef struct {
 	/** Magnetic encoder turns (Byte 22) */
 	uint16_t mag_turns;
 } GRCAN_SUSPENSION_IMU_MAG_DATA_MSG;
+_Static_assert(sizeof(GRCAN_SUSPENSION_IMU_MAG_DATA_MSG) == 24, "GRCAN_SUSPENSION_IMU_MAG_DATA_MSG must match its 24-byte frame");
 
 /** InboardFloor IMU ToF Data */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** BMI323 accelerometer X (Byte 0) */
 	uint16_t bmi323_acc_x;
 	/** BMI323 accelerometer Y (Byte 2) */
@@ -2150,9 +2218,10 @@ typedef struct {
 	/** Reserved (Byte 31) */
 	uint8_t reserved;
 } GRCAN_INBOARDFLOOR_IMU_TOF_DATA_MSG;
+_Static_assert(sizeof(GRCAN_INBOARDFLOOR_IMU_TOF_DATA_MSG) == 32, "GRCAN_INBOARDFLOOR_IMU_TOF_DATA_MSG must match its 32-byte frame");
 
 /** RTD Light Ctrl */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** Intensity of the red channel on the RTD button dash light ONLY when in GLV On, ignored otherwise (Byte 0) */
 	uint8_t red;
 	/** Intensity of the green channel on the RTD button dash light ONLY when in GLV On, ignored otherwise (Byte 1) */
@@ -2160,11 +2229,13 @@ typedef struct {
 	/** Intensity of the blue channel on the RTD button dash light ONLY when in GLV On, ignored otherwise (Byte 2) */
 	uint8_t blue;
 } GRCAN_RTD_LIGHT_CTRL_MSG;
+_Static_assert(sizeof(GRCAN_RTD_LIGHT_CTRL_MSG) == 3, "GRCAN_RTD_LIGHT_CTRL_MSG must match its 3-byte frame");
 
 /** Regen Buttons */
-typedef struct {
+typedef struct GRCAN_PACKED {
 	/** [Byte 0 / Bits 0-7] bit 0 (mask 0x01) left held. Bit 1 (mask 0x02) right held. Bits 2-7 Reserved (Byte 0) */
 	uint8_t button_flags;
 } GRCAN_REGEN_BUTTONS_MSG;
+_Static_assert(sizeof(GRCAN_REGEN_BUTTONS_MSG) == 1, "GRCAN_REGEN_BUTTONS_MSG must match its 1-byte frame");
 
 #endif

@@ -67,5 +67,19 @@ if(BUILD_TESTING)
 		Autogen_CAN_Node_ID_Compilation_Test
 	)
 
+	add_executable(Autogen_CAN_Msg_Layout_Test)
+	target_sources(
+		Autogen_CAN_Msg_Layout_Test
+		PRIVATE
+			${CMAKE_CURRENT_LIST_DIR}/Test/Src/autogen_can_msg_layout_test.c
+	)
+	# headers generated from Test/DBC, not the real ones
+	target_include_directories(
+		Autogen_CAN_Msg_Layout_Test
+		PRIVATE
+			${CMAKE_CURRENT_LIST_DIR}/Test/Inc
+	)
+	add_test(Autogen_CAN_Msg_Layout_Test Autogen_CAN_Msg_Layout_Test)
+
 	# TODO Add more tests
 endif()

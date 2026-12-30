@@ -1,0 +1,111 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: Node_A Node_B ALL
+
+BO_ 2164261152 A_Flags: 2 Node_A
+ SG_ Flag_A : 0|1@1+ (1,0) [0|0] ""  Node_B
+ SG_ Flag_B : 1|1@1+ (1,0) [0|0] ""  Node_B
+ SG_ Level : 8|8@1+ (1,0) [0|0] ""  Node_B
+
+BO_ 2164261408 A_Shared_Byte: 4 Node_A
+ SG_ Current_1 : 0|12@1+ (1,0) [0|0] ""  Node_B
+ SG_ Good_1 : 12|1@1+ (1,0) [0|0] ""  Node_B
+ SG_ Fault_1 : 13|1@1+ (1,0) [0|0] ""  Node_B
+ SG_ Enabled_1 : 14|1@1+ (1,0) [0|0] ""  Node_B
+ SG_ Current_2 : 16|12@1+ (1,0) [0|0] ""  Node_B
+ SG_ Good_2 : 28|1@1+ (1,0) [0|0] ""  Node_B
+
+BO_ 2164261664 A_Packed_12: 6 Node_A
+ SG_ A : 0|12@1+ (1,0) [0|0] ""  Node_B
+ SG_ B : 12|12@1+ (1,0) [0|0] ""  Node_B
+ SG_ C : 24|12@1+ (1,0) [0|0] ""  Node_B
+ SG_ D : 36|12@1+ (1,0) [0|0] ""  Node_B
+
+BO_ 2164261920 A_Odd_Field: 8 Node_A
+ SG_ Altitude : 0|32@1- (1,0) [0|0] ""  Node_B
+ SG_ Count : 32|8@1+ (1,0) [0|0] ""  Node_B
+ SG_ Fix : 40|5@1+ (1,0) [0|0] ""  Node_B
+ SG_ Status : 45|19@1+ (1,0) [0|0] ""  Node_B
+
+BO_ 2164262176 A_Gaps: 6 Node_A
+ SG_ U : 0|8@1+ (1,0) [0|0] ""  Node_B
+ SG_ V : 16|8@1+ (1,0) [0|0] ""  Node_B
+ SG_ W : 32|8@1+ (1,0) [0|0] ""  Node_B
+
+BO_ 2164262432 A_Unaligned: 5 Node_A
+ SG_ A : 8|16@1+ (1,0) [0|0] ""  Node_B
+ SG_ B : 24|8@1+ (1,0) [0|0] ""  Node_B
+
+BO_ 2164262688 A_Signed: 3 Node_A
+ SG_ S : 0|16@1- (1,0) [0|0] ""  Node_B
+ SG_ T : 16|8@1+ (1,0) [0|0] ""  Node_B
+
+BO_ 2164262944 A_Wide: 8 Node_A
+ SG_ Lat : 0|64@1- (1,0) [0|0] ""  Node_B
+
+BO_ 2164263200 A_Text: 2 Node_A
+ SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Node_B
+ SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Node_B
+
+BO_ 2164263456 A_Heartbeat: 0 Node_A
+
+
+BA_DEF_  "BusType" STRING ;
+BA_DEF_  "DBName" STRING ;
+BA_DEF_  "GRBusID" INT 0 255;
+BA_DEF_ BU_  "GRID" INT 0 255;
+BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_ BO_  "GRMsgName" STRING ;
+BA_DEF_ BO_  "GRMsgID" INT -1 4095;
+BA_DEF_ SG_  "GRValueType" ENUM  "Number","ASCII";
+BA_DEF_DEF_  "BusType" "CAN";
+BA_DEF_DEF_  "DBName" "";
+BA_DEF_DEF_  "GRBusID" 0;
+BA_DEF_DEF_  "GRID" 0;
+BA_DEF_DEF_  "VFrameFormat" "StandardCAN";
+BA_DEF_DEF_  "GRMsgName" "";
+BA_DEF_DEF_  "GRMsgID" -1;
+BA_DEF_DEF_  "GRValueType" "Number";
+BA_ "DBName" "Fixture";
+BA_ "GRBusID" 9;
+BA_ "GRID" BU_ Node_A 16;
+BA_ "GRID" BU_ Node_B 32;
+BA_ "GRID" BU_ ALL 255;
+BA_ "VFrameFormat" BO_ 2164261152 1;
+BA_ "GRMsgName" BO_ 2164261152 "Flags";
+BA_ "GRMsgID" BO_ 2164261152 1;
+BA_ "VFrameFormat" BO_ 2164261408 1;
+BA_ "GRMsgName" BO_ 2164261408 "Shared_Byte";
+BA_ "GRMsgID" BO_ 2164261408 2;
+BA_ "VFrameFormat" BO_ 2164261664 1;
+BA_ "GRMsgName" BO_ 2164261664 "Packed_12";
+BA_ "GRMsgID" BO_ 2164261664 3;
+BA_ "VFrameFormat" BO_ 2164261920 1;
+BA_ "GRMsgName" BO_ 2164261920 "Odd_Field";
+BA_ "GRMsgID" BO_ 2164261920 4;
+BA_ "VFrameFormat" BO_ 2164262176 1;
+BA_ "GRMsgName" BO_ 2164262176 "Gaps";
+BA_ "GRMsgID" BO_ 2164262176 5;
+BA_ "VFrameFormat" BO_ 2164262432 1;
+BA_ "GRMsgName" BO_ 2164262432 "Unaligned";
+BA_ "GRMsgID" BO_ 2164262432 6;
+BA_ "VFrameFormat" BO_ 2164262688 1;
+BA_ "GRMsgName" BO_ 2164262688 "Signed";
+BA_ "GRMsgID" BO_ 2164262688 7;
+BA_ "VFrameFormat" BO_ 2164262944 1;
+BA_ "GRMsgName" BO_ 2164262944 "Wide";
+BA_ "GRMsgID" BO_ 2164262944 8;
+BA_ "GRValueType" SG_ 2164263200 Debug_0 1;
+BA_ "GRValueType" SG_ 2164263200 Debug_1 1;
+BA_ "VFrameFormat" BO_ 2164263200 1;
+BA_ "GRMsgName" BO_ 2164263200 "Text";
+BA_ "GRMsgID" BO_ 2164263200 9;
+BA_ "VFrameFormat" BO_ 2164263456 1;
+BA_ "GRMsgName" BO_ 2164263456 "Heartbeat";
+BA_ "GRMsgID" BO_ 2164263456 10;
+SIG_VALTYPE_ 2164261920 Altitude : 1;
+SIG_VALTYPE_ 2164262944 Lat : 2;
