@@ -25,10 +25,10 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
 	CRITICAL_SECTION
 	{
 		for (uint8_t i = 0U; i < CUBEMX_CAN_MAX_INSTANCES; ++i) {
-			if (handles[i].hfdcan == hfdcan) {
-				context = handles[i].config.context;
-				rx_callback = handles[i].config.rx_callback;
-				is_started = handles[i].started;
+			if (cubecan_handles[i].hfdcan == hfdcan) {
+				context = cubecan_handles[i].config.context;
+				rx_callback = cubecan_handles[i].config.rx_callback;
+				is_started = cubecan_handles[i].started;
 				break;
 			}
 		}

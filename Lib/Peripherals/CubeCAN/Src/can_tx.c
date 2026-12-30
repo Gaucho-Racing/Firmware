@@ -54,7 +54,7 @@ void CubeCAN_Tick(void)
 	}
 
 	for (uint8_t i = 0U; i < CUBEMX_CAN_MAX_INSTANCES; ++i) {
-		CubeCAN_Handle *handle = &handles[i];
+		CubeCAN_Handle *handle = &cubecan_handles[i];
 
 		if (handle->hfdcan == NULL || !handle->started) {
 			continue;

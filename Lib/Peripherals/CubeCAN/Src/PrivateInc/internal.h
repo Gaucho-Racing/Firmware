@@ -105,7 +105,7 @@ struct CubeCAN_Private_Handle {
  * @brief Array of CubeCAN CAN handles, one for each supported instance.
  * @note The number of instances is defined by CUBEMX_CAN_MAX_INSTANCES.
  */
-extern struct CubeCAN_Private_Handle handles[CUBEMX_CAN_MAX_INSTANCES];
+extern struct CubeCAN_Private_Handle cubecan_handles[CUBEMX_CAN_MAX_INSTANCES];
 
 /**
  * @brief Performs one-time internal checks for the CubeCAN CAN library.

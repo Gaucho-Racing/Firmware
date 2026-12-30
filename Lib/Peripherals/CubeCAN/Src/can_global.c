@@ -6,4 +6,4 @@
 #include "CubeCAN.h"
 #include "PrivateInc/internal.h"
 
-struct CubeCAN_Private_Handle handles[CUBEMX_CAN_MAX_INSTANCES] = {0};
+struct CubeCAN_Private_Handle cubecan_handles[CUBEMX_CAN_MAX_INSTANCES] = {0};
