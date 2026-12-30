@@ -135,7 +135,6 @@ typedef enum {
 	GRCAN_UNUSED = 0xFFF,
 } GRCAN_MSG_ID;
 
-_Static_assert(GRCAN_UNUSED == 0xFFF,
-	       "GRCAN_UNUSED must remain 0xFFF so GRCAN_MSG_ID fits CubeCAN_Identifier.msg_id : 12");
+_Static_assert(GRCAN_UNUSED == 0xFFF, "GRCAN_UNUSED must remain 0xFFF so GRCAN_MSG_ID fits CubeCAN_Identifier.msg_id : 12");
 
 #endif /* GRCAN_MSG_ID_H */

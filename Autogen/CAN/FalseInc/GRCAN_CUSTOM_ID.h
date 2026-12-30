@@ -213,7 +213,6 @@ typedef enum {
 	IMD_DEVICE_INFO_BAM_CAN_ID = 0x1CECFFF4,
 } GRCAN_CUSTOM_ID;
 
-_Static_assert(sizeof(GRCAN_CUSTOM_ID) == sizeof(uint32_t),
-	       "GRCAN_CUSTOM_ID must be 32 bits wide to hold 29-bit extended CAN IDs");
+_Static_assert(sizeof(GRCAN_CUSTOM_ID) == sizeof(uint32_t), "GRCAN_CUSTOM_ID must be 32 bits wide to hold 29-bit extended CAN IDs");
 
 #endif /* GRCAN_CUSTOM_ID_H */

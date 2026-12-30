@@ -83,12 +83,12 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t ecu_state;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t glv_off            : 1; /**< Bit 0: GLV Off state (bool). */
-			uint8_t glv_on             : 1; /**< Bit 1: GLV On state (bool). */
-			uint8_t precharge_engaged  : 1; /**< Bit 2: Precharge Engaged state (bool). */
+			uint8_t glv_off : 1;		/**< Bit 0: GLV Off state (bool). */
+			uint8_t glv_on : 1;		/**< Bit 1: GLV On state (bool). */
+			uint8_t precharge_engaged : 1;	/**< Bit 2: Precharge Engaged state (bool). */
 			uint8_t precharge_complete : 1; /**< Bit 3: Precharge Complete state (bool). */
-			uint8_t drive_active       : 1; /**< Bit 4: Drive Active state (bool). */
-			uint8_t ts_discharge       : 1; /**< Bit 5: TS Discharge state (bool). */
+			uint8_t drive_active : 1;	/**< Bit 4: Drive Active state (bool). */
+			uint8_t ts_discharge : 1;	/**< Bit 5: TS Discharge state (bool). */
 			uint8_t ecu_state_reserved : 2; /**< Bits 6-7: Reserved (0). */
 		};
 	};
@@ -128,13 +128,13 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t status_flags;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t traction_control    : 1; /**< Bit 8 (0): Traction control active (bool). */
-			uint8_t launch_control      : 1; /**< Bit 9 (1): Launch control active (bool). */
-			uint8_t bse_apps_violation  : 1; /**< Bit 10 (2): Throttle blocked via BSE/APPS (bool). */
-			uint8_t bms_tripped         : 1; /**< Bit 11 (3): BMS has tripped SDC (bool). */
-			uint8_t imd_tripped         : 1; /**< Bit 12 (4): IMD has tripped SDC (bool). */
-			uint8_t bspd_tripped        : 1; /**< Bit 13 (5): BSPD has tripped SDC (bool). */
-			uint8_t lamp_check          : 1; /**< Bit 14 (6): Boot-only lamp check in progress (bool). */
+			uint8_t traction_control : 1;	 /**< Bit 8 (0): Traction control active (bool). */
+			uint8_t launch_control : 1;	 /**< Bit 9 (1): Launch control active (bool). */
+			uint8_t bse_apps_violation : 1;	 /**< Bit 10 (2): Throttle blocked via BSE/APPS (bool). */
+			uint8_t bms_tripped : 1;	 /**< Bit 11 (3): BMS has tripped SDC (bool). */
+			uint8_t imd_tripped : 1;	 /**< Bit 12 (4): IMD has tripped SDC (bool). */
+			uint8_t bspd_tripped : 1;	 /**< Bit 13 (5): BSPD has tripped SDC (bool). */
+			uint8_t lamp_check : 1;		 /**< Bit 14 (6): Boot-only lamp check in progress (bool). */
 			uint8_t apps_implausibility : 1; /**< Bit 15 (7): APPS detected as implausible (bool). */
 		};
 	};
@@ -216,11 +216,11 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t status_flags;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t over_temp_error        : 1; /**< Bit 40 (0): Over temp (>60 deg C). */
-			uint8_t over_voltage_error     : 1; /**< Bit 41 (1): Over voltage (>4.2 V/cell). */
-			uint8_t under_voltage_error    : 1; /**< Bit 42 (2): Under voltage (<2.5 V/cell). */
-			uint8_t over_current_error     : 1; /**< Bit 43 (3): Over current (discharge). */
-			uint8_t under_current_error    : 1; /**< Bit 44 (4): Under current (charging). */
+			uint8_t over_temp_error : 1;	    /**< Bit 40 (0): Over temp (>60 deg C). */
+			uint8_t over_voltage_error : 1;	    /**< Bit 41 (1): Over voltage (>4.2 V/cell). */
+			uint8_t under_voltage_error : 1;    /**< Bit 42 (2): Under voltage (<2.5 V/cell). */
+			uint8_t over_current_error : 1;	    /**< Bit 43 (3): Over current (discharge). */
+			uint8_t under_current_error : 1;    /**< Bit 44 (4): Under current (charging). */
 			uint8_t under_voltage_20v_warn : 1; /**< Bit 45 (5): 20V GLV too low (<15 V). */
 			uint8_t under_voltage_12v_warn : 1; /**< Bit 46 (6): 12V GLV too low (<10 V). */
 			uint8_t under_voltage_sdc_warn : 1; /**< Bit 47 (7): SDC too low (<9 V). */
@@ -230,10 +230,10 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t precharge_latch_flags;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t precharge_error    : 1; /**< Bit 48 (0): Precharge timed out (bool). */
+			uint8_t precharge_error : 1;	/**< Bit 48 (0): Precharge timed out (bool). */
 			uint8_t ir_minus_precharge : 1; /**< Bit 49 (1): IR- / Precharge state (0: Open, 1: Closed). */
-			uint8_t ir_plus_state      : 1; /**< Bit 50 (2): IR+ state (0: Open, 1: Closed). */
-			uint8_t software_latch     : 1; /**< Bit 51 (3): Software latch (0: Open, 1: Closed). */
+			uint8_t ir_plus_state : 1;	/**< Bit 50 (2): IR+ state (0: Open, 1: Closed). */
+			uint8_t software_latch : 1;	/**< Bit 51 (3): Software latch (0: Open, 1: Closed). */
 			uint8_t precharge_reserved : 4; /**< Bits 52-55 (4-7): Reserved (0). */
 		};
 	};
@@ -276,7 +276,7 @@ typedef struct __attribute__((packed)) {
 		uint8_t raw;
 		__extension__ struct __attribute__((packed)) {
 			uint8_t set_ts_active : 1; /**< Bit 0: 0 = shutdown, 1 = go TS active/precharge. */
-			uint8_t reserved      : 7; /**< Bits 1-7: Reserved (0). */
+			uint8_t reserved : 7;	   /**< Bits 1-7: Reserved (0). */
 		};
 	};
 } GRCAN_ACU_PRECHARGE_MSG;
@@ -419,14 +419,14 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t fault_bits;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t over_voltage_fault      : 1; /**< Bit 8 (0): TS above set max voltage. */
-			uint8_t under_voltage_fault     : 1; /**< Bit 9 (1): TS below set min voltage. */
+			uint8_t over_voltage_fault : 1;	     /**< Bit 8 (0): TS above set max voltage. */
+			uint8_t under_voltage_fault : 1;     /**< Bit 9 (1): TS below set min voltage. */
 			uint8_t inverter_overtemp_fault : 1; /**< Bit 10 (2): Inverter over max temp. */
-			uint8_t motor_overtemp_fault    : 1; /**< Bit 11 (3): Motor over max temp. */
-			uint8_t transistor_fault        : 1; /**< Bit 12 (4): MOSFET / gate-driver error. */
-			uint8_t encoder_fault           : 1; /**< Bit 13 (5): Encoder comm/calc error. */
-			uint8_t can_fault               : 1; /**< Bit 14 (6): CAN error or timeout. */
-			uint8_t fault_reserved          : 1; /**< Bit 15 (7): Reserved (0). */
+			uint8_t motor_overtemp_fault : 1;    /**< Bit 11 (3): Motor over max temp. */
+			uint8_t transistor_fault : 1;	     /**< Bit 12 (4): MOSFET / gate-driver error. */
+			uint8_t encoder_fault : 1;	     /**< Bit 13 (5): Encoder comm/calc error. */
+			uint8_t can_fault : 1;		     /**< Bit 14 (6): CAN error or timeout. */
+			uint8_t fault_reserved : 1;	     /**< Bit 15 (7): Reserved (0). */
 		};
 	};
 } GRCAN_GR_INV_STATUS_3_MSG;
@@ -451,7 +451,7 @@ typedef struct __attribute__((packed)) {
 		uint8_t motor_direction_byte;
 		__extension__ struct __attribute__((packed)) {
 			uint8_t motor_direction : 1; /**< Bit 48 (0): 1 = motor direction inverted. */
-			uint8_t dir_reserved    : 7; /**< Bits 49-55 (1-7): Reserved (0). */
+			uint8_t dir_reserved : 7;    /**< Bits 49-55 (1-7): Reserved (0). */
 		};
 	};
 } GRCAN_GR_INV_CONFIG_MSG;
@@ -478,7 +478,7 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t enable_byte;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t enable          : 1; /**< Bit 56 (0): Write 1 every 100 ms to enable inverter. */
+			uint8_t enable : 1;	     /**< Bit 56 (0): Write 1 every 100 ms to enable inverter. */
 			uint8_t enable_reserved : 7; /**< Bits 57-63 (1-7): Reserved (0). */
 		};
 	};
@@ -503,13 +503,13 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t flags_0;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t ts_active_pressed     : 1; /**< Bit 0: TS Active button short press. */
-			uint8_t ts_active_long_press  : 1; /**< Bit 1: TS Active button long press. */
-			uint8_t rtd_pressed           : 1; /**< Bit 2: RTD button short press. */
-			uint8_t rtd_long_press        : 1; /**< Bit 3: RTD button long press. */
-			uint8_t bms_light_on          : 1; /**< Bit 4: BMS light illuminated. */
-			uint8_t imd_light_on          : 1; /**< Bit 5: IMD light illuminated. */
-			uint8_t bspd_light_on         : 1; /**< Bit 6: BSPD light illuminated. */
+			uint8_t ts_active_pressed : 1;	   /**< Bit 0: TS Active button short press. */
+			uint8_t ts_active_long_press : 1;  /**< Bit 1: TS Active button long press. */
+			uint8_t rtd_pressed : 1;	   /**< Bit 2: RTD button short press. */
+			uint8_t rtd_long_press : 1;	   /**< Bit 3: RTD button long press. */
+			uint8_t bms_light_on : 1;	   /**< Bit 4: BMS light illuminated. */
+			uint8_t imd_light_on : 1;	   /**< Bit 5: IMD light illuminated. */
+			uint8_t bspd_light_on : 1;	   /**< Bit 6: BSPD light illuminated. */
 			uint8_t traction_ctrl_engaged : 1; /**< Bit 7: Traction control switch engaged. */
 		};
 	};
@@ -517,8 +517,8 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t flags_1;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t rumble_active    : 1; /**< Bit 8 (0): Light bar rumble effect active. */
-			uint8_t brake_light_on   : 1; /**< Bit 9 (1): Brake light currently illuminated. */
+			uint8_t rumble_active : 1;    /**< Bit 8 (0): Light bar rumble effect active. */
+			uint8_t brake_light_on : 1;   /**< Bit 9 (1): Brake light currently illuminated. */
 			uint8_t flags_1_reserved : 6; /**< Bits 10-15 (2-7): Reserved (0). */
 		};
 	};
@@ -542,11 +542,11 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t flags;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t bms_light_on   : 1; /**< Bit 0: Command BMS light on/off. */
-			uint8_t imd_light_on   : 1; /**< Bit 1: Command IMD light on/off. */
-			uint8_t bspd_light_on  : 1; /**< Bit 2: Command BSPD light on/off. */
+			uint8_t bms_light_on : 1;   /**< Bit 0: Command BMS light on/off. */
+			uint8_t imd_light_on : 1;   /**< Bit 1: Command IMD light on/off. */
+			uint8_t bspd_light_on : 1;  /**< Bit 2: Command BSPD light on/off. */
 			uint8_t brake_light_on : 1; /**< Bit 3: Command brake light indicator on/off. */
-			uint8_t rumble_active  : 1; /**< Bit 4: Command light bar rumble active. */
+			uint8_t rumble_active : 1;  /**< Bit 4: Command light bar rumble active. */
 			uint8_t flags_reserved : 3; /**< Bits 5-7: Reserved (0). */
 		};
 	};
@@ -569,17 +569,17 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t buttons;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t left_regen_paddle_held  : 1; /**< Bit 0: Left regen paddle held (non-latching). */
+			uint8_t left_regen_paddle_held : 1;  /**< Bit 0: Left regen paddle held (non-latching). */
 			uint8_t right_regen_paddle_held : 1; /**< Bit 1: Right regen paddle held (non-latching). */
-			uint8_t launch_control_engaged  : 1; /**< Bit 2: Launch control button held. */
-			uint8_t buttons_reserved        : 5; /**< Bits 3-7: Reserved (0). */
+			uint8_t launch_control_engaged : 1;  /**< Bit 2: Launch control button held. */
+			uint8_t buttons_reserved : 5;	     /**< Bits 3-7: Reserved (0). */
 		};
 	};
 	/** Byte 1 (Bits 8-15): Left & right 12-position rotary dial settings (0..11). */
 	union {
 		uint8_t dials;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t left_dial_setting  : 4; /**< Bits 8-11 (u4): Left dial setting (0..11). */
+			uint8_t left_dial_setting : 4;	/**< Bits 8-11 (u4): Left dial setting (0..11). */
 			uint8_t right_dial_setting : 4; /**< Bits 12-15 (u4): Right dial setting (0..11). */
 		};
 	};
@@ -609,8 +609,8 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint16_t steering_angle_raw;
 		__extension__ struct __attribute__((packed)) {
-			uint16_t steering_angle          : 12; /**< Bits 48-59 (u12): Raw steering ADC counts (0..4095). */
-			uint16_t steering_angle_reserved : 4;  /**< Bits 60-63: Reserved (0). */
+			uint16_t steering_angle : 12;	      /**< Bits 48-59 (u12): Raw steering ADC counts (0..4095). */
+			uint16_t steering_angle_reserved : 4; /**< Bits 60-63: Reserved (0). */
 		};
 	};
 } GRCAN_ECU_DATA_MSG;
@@ -664,9 +664,9 @@ _Static_assert(offsetof(GRCAN_ECU_CONFIG_MSG, max_precharge_time) == 7U, "GRCAN_
 typedef union {
 	uint8_t raw[6]; /**< Raw 6-byte wire payload. */
 	__extension__ struct __attribute__((packed)) {
-		uint16_t heave_distance     : 12; /**< Bits 0-11  (u12): Heave linpot (0=disc) | 0..1.82 in | Eq: `x/2250`. */
-		uint16_t roll_distance      : 12; /**< Bits 12-23 (u12): Roll linpot (0=disc)  | 0..1.82 in | Eq: `x/2250`. */
-		uint16_t left_pushrod_load  : 12; /**< Bits 24-35 (u12): Left pushrod (0=disc) | 0..12      | Eq: `4*x/1365`. */
+		uint16_t heave_distance : 12;	  /**< Bits 0-11  (u12): Heave linpot (0=disc) | 0..1.82 in | Eq: `x/2250`. */
+		uint16_t roll_distance : 12;	  /**< Bits 12-23 (u12): Roll linpot (0=disc)  | 0..1.82 in | Eq: `x/2250`. */
+		uint16_t left_pushrod_load : 12;  /**< Bits 24-35 (u12): Left pushrod (0=disc) | 0..12      | Eq: `4*x/1365`. */
 		uint16_t right_pushrod_load : 12; /**< Bits 36-47 (u12): Right pushrod (0=disc)| 0..12      | Eq: `4*x/1365`. */
 	};
 } GRCAN_SUSPENSION_DATA_MSG;
@@ -710,7 +710,7 @@ typedef struct __attribute__((packed)) {
 			uint8_t apps_1_disconnected : 1; /**< Bit 16 (0): APPS 1 disconnected implausibility. */
 			uint8_t apps_2_disconnected : 1; /**< Bit 17 (1): APPS 2 disconnected implausibility. */
 			uint8_t apps_signals_differ : 1; /**< Bit 18 (2): >10% travel & >10% APPS disagreement. */
-			uint8_t fault_reserved      : 5; /**< Bits 19-23 (3-7): Reserved (0). */
+			uint8_t fault_reserved : 5;	 /**< Bits 19-23 (3-7): Reserved (0). */
 		};
 	};
 } GRCAN_ACCELERATOR_PEDAL_POSITION_MSG;
@@ -745,11 +745,11 @@ typedef struct __attribute__((packed)) {
 			uint8_t accel_x_saturated : 1; /**< Bit 112 (0): X acceleration saturated. */
 			uint8_t accel_y_saturated : 1; /**< Bit 113 (1): Y acceleration saturated. */
 			uint8_t accel_z_saturated : 1; /**< Bit 114 (2): Z acceleration saturated. */
-			uint8_t gyro_x_saturated  : 1; /**< Bit 115 (3): X gyroscope saturated. */
-			uint8_t gyro_y_saturated  : 1; /**< Bit 116 (4): Y gyroscope saturated. */
-			uint8_t gyro_z_saturated  : 1; /**< Bit 117 (5): Z gyroscope saturated. */
-			uint8_t bmi_config_error  : 1; /**< Bit 118 (6): BMI IMU rejected configuration. */
-			uint8_t bmi_fatal_error   : 1; /**< Bit 119 (7): BMI IMU fatal internal error. */
+			uint8_t gyro_x_saturated : 1;  /**< Bit 115 (3): X gyroscope saturated. */
+			uint8_t gyro_y_saturated : 1;  /**< Bit 116 (4): Y gyroscope saturated. */
+			uint8_t gyro_z_saturated : 1;  /**< Bit 117 (5): Z gyroscope saturated. */
+			uint8_t bmi_config_error : 1;  /**< Bit 118 (6): BMI IMU rejected configuration. */
+			uint8_t bmi_fatal_error : 1;   /**< Bit 119 (7): BMI IMU fatal internal error. */
 		};
 	};
 	/** Byte 15 (Bits 120-127): Reserved padding (aligns to 16-byte CAN FD DLC). */
@@ -774,19 +774,19 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint16_t efuse_enable_mask;
 		__extension__ struct __attribute__((packed)) {
-			uint16_t enable_efuse_1  : 1; /**< Bit 0:  Enable eFuse 1 (MCU 1). */
-			uint16_t enable_efuse_2  : 1; /**< Bit 1:  Enable eFuse 2 (MCU 1). */
-			uint16_t enable_efuse_3  : 1; /**< Bit 2:  Enable eFuse 3 (MCU 1). */
-			uint16_t enable_efuse_4  : 1; /**< Bit 3:  Enable eFuse 4 (MCU 1). */
-			uint16_t enable_efuse_5  : 1; /**< Bit 4:  Enable eFuse 5 (MCU 2). */
-			uint16_t enable_efuse_6  : 1; /**< Bit 5:  Enable eFuse 6 (MCU 2). */
-			uint16_t enable_efuse_7  : 1; /**< Bit 6:  Enable eFuse 7 (MCU 2). */
-			uint16_t enable_efuse_8  : 1; /**< Bit 7:  Enable eFuse 8 (MCU 2). */
-			uint16_t enable_efuse_9  : 1; /**< Bit 8:  Enable eFuse 9 (MCU 3). */
+			uint16_t enable_efuse_1 : 1;  /**< Bit 0:  Enable eFuse 1 (MCU 1). */
+			uint16_t enable_efuse_2 : 1;  /**< Bit 1:  Enable eFuse 2 (MCU 1). */
+			uint16_t enable_efuse_3 : 1;  /**< Bit 2:  Enable eFuse 3 (MCU 1). */
+			uint16_t enable_efuse_4 : 1;  /**< Bit 3:  Enable eFuse 4 (MCU 1). */
+			uint16_t enable_efuse_5 : 1;  /**< Bit 4:  Enable eFuse 5 (MCU 2). */
+			uint16_t enable_efuse_6 : 1;  /**< Bit 5:  Enable eFuse 6 (MCU 2). */
+			uint16_t enable_efuse_7 : 1;  /**< Bit 6:  Enable eFuse 7 (MCU 2). */
+			uint16_t enable_efuse_8 : 1;  /**< Bit 7:  Enable eFuse 8 (MCU 2). */
+			uint16_t enable_efuse_9 : 1;  /**< Bit 8:  Enable eFuse 9 (MCU 3). */
 			uint16_t enable_efuse_10 : 1; /**< Bit 9:  Enable eFuse 10 (MCU 3). */
 			uint16_t enable_efuse_11 : 1; /**< Bit 10: Enable eFuse 11 (MCU 3). */
 			uint16_t enable_efuse_12 : 1; /**< Bit 11: Enable eFuse 12 (MCU 3). */
-			uint16_t efuse_reserved  : 4; /**< Bits 12-15: Reserved (0). */
+			uint16_t efuse_reserved : 4;  /**< Bits 12-15: Reserved (0). */
 		};
 	};
 } GRCAN_GLVPD_CMD_MSG;
@@ -819,7 +819,7 @@ typedef struct __attribute__((packed)) {
 		uint8_t control;
 		__extension__ struct __attribute__((packed)) {
 			uint8_t duration : 7; /**< Bits 8-14 (u7): Play duration (0=to end) | Scaled: 0..12.7 s | Eq: `0.1*x`. */
-			uint8_t debug    : 1; /**< Bit 15 (7): 0 = max volume, 1 = quieter debug volume. */
+			uint8_t debug : 1;    /**< Bit 15 (7): 0 = max volume, 1 = quieter debug volume. */
 		};
 	};
 } GRCAN_RTD_SPEAKER_CMD_MSG;
@@ -838,7 +838,7 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t status;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t duration  : 7; /**< Bits 8-14 (u7): Audio duration (0=longer) | Scaled: 0..12.7 s | Eq: `0.1*x`. */
+			uint8_t duration : 7;  /**< Bits 8-14 (u7): Audio duration (0=longer) | Scaled: 0..12.7 s | Eq: `0.1*x`. */
 			uint8_t not_found : 1; /**< Bit 15 (7): Last requested audio file not found. */
 		};
 	};
@@ -852,10 +852,10 @@ typedef union {
 	uint16_t raw;
 	__extension__ struct __attribute__((packed)) {
 		uint16_t current_draw : 12; /**< Bits 0-11 (u12): eFuse current | Scaled: 0..12.285 A | Eq: `0.003*x`. */
-		uint16_t supply_good  : 1;  /**< Bit 12: Supply good on eFuse. */
-		uint16_t fault        : 1;  /**< Bit 13: Fault active on eFuse. */
-		uint16_t enabled      : 1;  /**< Bit 14: eFuse currently enabled. */
-		uint16_t reserved     : 1;  /**< Bit 15: Reserved (0). */
+		uint16_t supply_good : 1;   /**< Bit 12: Supply good on eFuse. */
+		uint16_t fault : 1;	    /**< Bit 13: Fault active on eFuse. */
+		uint16_t enabled : 1;	    /**< Bit 14: eFuse currently enabled. */
+		uint16_t reserved : 1;	    /**< Bit 15: Reserved (0). */
 	};
 } GRCAN_GLVPD_RAIL_ENTRY;
 _Static_assert(sizeof(GRCAN_GLVPD_RAIL_ENTRY) == 2U, "GRCAN_GLVPD_RAIL_ENTRY must be 2 bytes");
@@ -889,7 +889,7 @@ _Static_assert(offsetof(GRCAN_GLVPD_RAIL_STATUS_3_MSG, rails) == 0U, "GRCAN_GLVP
 typedef union {
 	uint8_t raw;
 	__extension__ struct __attribute__((packed)) {
-		uint8_t transmit   : 1; /**< Bit 0: 0 = not transmitting, 1 = transmit / PTT active. */
+		uint8_t transmit : 1;	/**< Bit 0: 0 = not transmitting, 1 = transmit / PTT active. */
 		uint8_t timeout_cs : 7; /**< Bits 1-7 (u7): Active TX timeout in centiseconds (0 = default, 1..127 = 0.01..1.27 s, Eq: `0.01*x` s). */
 	};
 } GRCAN_RADIO_CMD_MSG;
@@ -904,7 +904,7 @@ typedef union {
 	uint8_t raw;
 	__extension__ struct __attribute__((packed)) {
 		uint8_t message_ptt : 1; /**< Bit 0: Radio on/transmitting (bool, 0 = off, 1 = on). */
-		uint8_t time_on     : 7; /**< Bits 1-7 (u7): How long radio has been on | Scaled: 0..381 s | Eq: `3*x` s. */
+		uint8_t time_on : 7;	 /**< Bits 1-7 (u7): How long radio has been on | Scaled: 0..381 s | Eq: `3*x` s. */
 	};
 } GRCAN_RADIO_STATUS_MSG;
 _Static_assert(sizeof(GRCAN_RADIO_STATUS_MSG) == 1U, "GRCAN_RADIO_STATUS_MSG must be 1 byte");
@@ -922,7 +922,7 @@ _Static_assert(offsetof(GRCAN_RADIO_STATUS_MSG, raw) == 0U, "GRCAN_RADIO_STATUS_
 
 /** DTI V2.4 Data 1 (`DTI_DATA_1_CAN_ID = 0x00002016`, 8B BE): Motion & DC voltage. */
 typedef struct __attribute__((packed)) {
-	uint8_t erpm_be[4];          /**< Bytes 0-3 (i32 BE): Electrical RPM (`Motor RPM * pole_pairs`). */
+	uint8_t erpm_be[4];	     /**< Bytes 0-3 (i32 BE): Electrical RPM (`Motor RPM * pole_pairs`). */
 	uint8_t duty_cycle_be[2];    /**< Bytes 4-5 (i16 BE): Duty cycle | Scale: `0.1*x` %. */
 	uint8_t input_voltage_be[2]; /**< Bytes 6-7 (i16 BE): DC link voltage | Scale: `1*x` V. */
 } DTI_DATA_1_MSG;
@@ -935,7 +935,7 @@ _Static_assert(offsetof(DTI_DATA_1_MSG, input_voltage_be) == 6U, "DTI_DATA_1_MSG
 typedef struct __attribute__((packed)) {
 	uint8_t ac_current_be[2]; /**< Bytes 0-1 (i16 BE): Motor AC current | Scale: `0.1*x` Apk. */
 	uint8_t dc_current_be[2]; /**< Bytes 2-3 (i16 BE): DC bus current | Scale: `0.1*x` Adc. */
-	uint8_t reserved[4];      /**< Bytes 4-7: Unused (`0xFF`). */
+	uint8_t reserved[4];	  /**< Bytes 4-7: Unused (`0xFF`). */
 } DTI_DATA_2_MSG;
 _Static_assert(sizeof(DTI_DATA_2_MSG) == 8U, "DTI_DATA_2_MSG must be 8 bytes");
 _Static_assert(offsetof(DTI_DATA_2_MSG, ac_current_be) == 0U, "DTI_DATA_2_MSG.ac_current_be offset");
@@ -946,8 +946,8 @@ _Static_assert(offsetof(DTI_DATA_2_MSG, reserved) == 4U, "DTI_DATA_2_MSG.reserve
 typedef struct __attribute__((packed)) {
 	uint8_t controller_temp_be[2]; /**< Bytes 0-1 (i16 BE): Inverter temp | Scale: `0.1*x` deg C. */
 	uint8_t motor_temp_be[2];      /**< Bytes 2-3 (i16 BE): Motor temp | Scale: `0.1*x` deg C. */
-	uint8_t fault_code;            /**< Byte 4 (u8): Active fault (`0x00` = none, `0x01..0x0A` per DTI V2.4). */
-	uint8_t reserved[3];           /**< Bytes 5-7: Unused (`0xFF`). */
+	uint8_t fault_code;	       /**< Byte 4 (u8): Active fault (`0x00` = none, `0x01..0x0A` per DTI V2.4). */
+	uint8_t reserved[3];	       /**< Bytes 5-7: Unused (`0xFF`). */
 } DTI_DATA_3_MSG;
 _Static_assert(sizeof(DTI_DATA_3_MSG) == 8U, "DTI_DATA_3_MSG must be 8 bytes");
 _Static_assert(offsetof(DTI_DATA_3_MSG, controller_temp_be) == 0U, "DTI_DATA_3_MSG.controller_temp_be offset");
@@ -972,10 +972,10 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t digital_io;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t digital_in_1  : 1;
-			uint8_t digital_in_2  : 1;
-			uint8_t digital_in_3  : 1;
-			uint8_t digital_in_4  : 1;
+			uint8_t digital_in_1 : 1;
+			uint8_t digital_in_2 : 1;
+			uint8_t digital_in_3 : 1;
+			uint8_t digital_in_4 : 1;
 			uint8_t digital_out_1 : 1;
 			uint8_t digital_out_2 : 1;
 			uint8_t digital_out_3 : 1;
@@ -987,27 +987,27 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t limit_flags_hi;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t capacitor_temp_limit   : 1; /**< Bit 32 (0): Capacitor temp limit active. */
-			uint8_t dc_current_limit       : 1; /**< Bit 33 (1): DC current limit active. */
-			uint8_t drive_enable_limit     : 1; /**< Bit 34 (2): Drive enable limit active. */
-			uint8_t igbt_accel_temp_limit  : 1; /**< Bit 35 (3): IGBT acceleration temp limit active. */
-			uint8_t igbt_temp_limit        : 1; /**< Bit 36 (4): IGBT temp limit active. */
-			uint8_t input_voltage_limit    : 1; /**< Bit 37 (5): Input voltage limit active. */
+			uint8_t capacitor_temp_limit : 1;   /**< Bit 32 (0): Capacitor temp limit active. */
+			uint8_t dc_current_limit : 1;	    /**< Bit 33 (1): DC current limit active. */
+			uint8_t drive_enable_limit : 1;	    /**< Bit 34 (2): Drive enable limit active. */
+			uint8_t igbt_accel_temp_limit : 1;  /**< Bit 35 (3): IGBT acceleration temp limit active. */
+			uint8_t igbt_temp_limit : 1;	    /**< Bit 36 (4): IGBT temp limit active. */
+			uint8_t input_voltage_limit : 1;    /**< Bit 37 (5): Input voltage limit active. */
 			uint8_t motor_accel_temp_limit : 1; /**< Bit 38 (6): Motor acceleration temp limit active. */
-			uint8_t motor_temp_limit       : 1; /**< Bit 39 (7): Motor temp limit active. */
+			uint8_t motor_temp_limit : 1;	    /**< Bit 39 (7): Motor temp limit active. */
 		};
 	};
 	/** Byte 5: Active limiter flags (bits 40-47 per DTI V2.4). */
 	union {
 		uint8_t limit_flags_lo;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t rpm_min_limit     : 1; /**< Bit 40 (0): RPM min limit active. */
-			uint8_t rpm_max_limit     : 1; /**< Bit 41 (1): RPM max limit active. */
-			uint8_t power_limit       : 1; /**< Bit 42 (2): Power limit active. */
+			uint8_t rpm_min_limit : 1;     /**< Bit 40 (0): RPM min limit active. */
+			uint8_t rpm_max_limit : 1;     /**< Bit 41 (1): RPM max limit active. */
+			uint8_t power_limit : 1;       /**< Bit 42 (2): Power limit active. */
 			uint8_t limit_lo_reserved : 5; /**< Bits 43-47 (3-7): Reserved (0). */
 		};
 	};
-	uint8_t reserved;        /**< Byte 6: Unused (`0xFF`). */
+	uint8_t reserved;	 /**< Byte 6: Unused (`0xFF`). */
 	uint8_t can_map_version; /**< Byte 7 (u8): Active CAN2 map version (`24` = V2.4). */
 } DTI_DATA_5_MSG;
 _Static_assert(sizeof(DTI_DATA_5_MSG) == 8U, "DTI_DATA_5_MSG must be 8 bytes");
@@ -1058,11 +1058,11 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t status_flags;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t violation         : 1; /**< Bit 0: Rule violation occurred. */
-			uint8_t logging           : 1; /**< Bit 1: EM actively logging. */
-			uint8_t fault_active      : 1; /**< Bit 2: Fault currently active. */
+			uint8_t violation : 1;	       /**< Bit 0: Rule violation occurred. */
+			uint8_t logging : 1;	       /**< Bit 1: EM actively logging. */
+			uint8_t fault_active : 1;      /**< Bit 2: Fault currently active. */
 			uint8_t fault_prev_active : 1; /**< Bit 3: Fault previously active. */
-			uint8_t status_reserved   : 4; /**< Bits 4-7: Reserved. */
+			uint8_t status_reserved : 4;   /**< Bits 4-7: Reserved. */
 		};
 	};
 	float energy_whr;    /**< Bytes 1-4 (float LE): Accumulated energy (Whr). */
@@ -1078,7 +1078,7 @@ typedef struct __attribute__((packed)) {
 	uint16_t max_cell_temp; /**< Bytes 0-1 (u16 LE): Max cell temp | Eq: `0.1*x` deg C. */
 	uint16_t min_cell_temp; /**< Bytes 2-3 (u16 LE): Min cell temp | Eq: `0.1*x` deg C. */
 	uint16_t avg_cell_temp; /**< Bytes 4-5 (u16 LE): Avg cell temp | Eq: `0.1*x` deg C. */
-	uint8_t reserved[2];    /**< Bytes 6-7: Unused (`0x00`). */
+	uint8_t reserved[2];	/**< Bytes 6-7: Unused (`0x00`). */
 } EM_TEMP_MSG;
 _Static_assert(sizeof(EM_TEMP_MSG) == 8U, "EM_TEMP_MSG must be 8 bytes");
 _Static_assert(offsetof(EM_TEMP_MSG, max_cell_temp) == 0U, "EM_TEMP_MSG.max_cell_temp offset");
@@ -1096,8 +1096,8 @@ typedef struct __attribute__((packed)) {
 	uint8_t max_voltage_lo; /**< Byte 1: Max voltage LSB (`0.1 V/bit`). */
 	uint8_t max_current_hi; /**< Byte 2: Max current MSB (`0.1 A/bit`). */
 	uint8_t max_current_lo; /**< Byte 3: Max current LSB (`0.1 A/bit`). */
-	uint8_t control;        /**< Byte 4: `0` = Start charging, `1` = Stop charging. */
-	uint8_t reserved[3];    /**< Bytes 5-7: Reserved (`0x00`). */
+	uint8_t control;	/**< Byte 4: `0` = Start charging, `1` = Stop charging. */
+	uint8_t reserved[3];	/**< Bytes 5-7: Reserved (`0x00`). */
 } CHARGER_CONTROL_MSG;
 _Static_assert(sizeof(CHARGER_CONTROL_MSG) == 8U, "CHARGER_CONTROL_MSG must be 8 bytes");
 _Static_assert(offsetof(CHARGER_CONTROL_MSG, max_voltage_hi) == 0U, "CHARGER_CONTROL_MSG.max_voltage_hi offset");
@@ -1116,12 +1116,12 @@ typedef struct __attribute__((packed)) {
 	union {
 		uint8_t status_flags;
 		__extension__ struct __attribute__((packed)) {
-			uint8_t hardware_failure     : 1; /**< Bit 0: Hardware failure. */
-			uint8_t over_temp            : 1; /**< Bit 1: Over-temperature protection. */
-			uint8_t input_voltage_error  : 1; /**< Bit 2: Input voltage error. */
+			uint8_t hardware_failure : 1;	  /**< Bit 0: Hardware failure. */
+			uint8_t over_temp : 1;		  /**< Bit 1: Over-temperature protection. */
+			uint8_t input_voltage_error : 1;  /**< Bit 2: Input voltage error. */
 			uint8_t starting_state_error : 1; /**< Bit 3: Off / reverse polarity / NC. */
-			uint8_t comm_timeout         : 1; /**< Bit 4: Communication timeout. */
-			uint8_t status_reserved      : 3; /**< Bits 5-7: Reserved. */
+			uint8_t comm_timeout : 1;	  /**< Bit 4: Communication timeout. */
+			uint8_t status_reserved : 3;	  /**< Bits 5-7: Reserved. */
 		};
 	};
 	uint8_t reserved[3]; /**< Bytes 5-7: Reserved. */
@@ -1141,27 +1141,27 @@ _Static_assert(offsetof(CHARGER_DATA_MSG, reserved) == 5U, "CHARGER_DATA_MSG.res
 /** Bender iso175 PGN_Info_General (`IMD_GENERAL_CAN_ID = 0x18FF01F4`, 8B LE). */
 typedef struct __attribute__((packed)) {
 	uint16_t r_iso_corrected; /**< Bytes 0-1 (u16 LE): Isolation resistance (kOhm; 65535=SNV). */
-	uint8_t r_iso_status;     /**< Byte 2: `0xFC`/`0xFD` startup, `0xFE` normal, `0xFF` SNV. */
-	uint8_t iso_meas_count;   /**< Byte 3: Measurement counter (0..255). */
+	uint8_t r_iso_status;	  /**< Byte 2: `0xFC`/`0xFD` startup, `0xFE` normal, `0xFF` SNV. */
+	uint8_t iso_meas_count;	  /**< Byte 3: Measurement counter (0..255). */
 	union {
 		uint16_t status_warnings_alarms;
 		__extension__ struct __attribute__((packed)) {
 			uint16_t device_error_active : 1; /**< Bit 0: Device error active. */
 			uint16_t hv_pos_conn_failure : 1; /**< Bit 1: HV_pos connection failure. */
 			uint16_t hv_neg_conn_failure : 1; /**< Bit 2: HV_neg connection failure. */
-			uint16_t earth_conn_failure  : 1; /**< Bit 3: Earth connection failure. */
-			uint16_t iso_alarm           : 1; /**< Bit 4: Isolation alarm. */
-			uint16_t iso_warning         : 1; /**< Bit 5: Isolation warning. */
-			uint16_t iso_outdated        : 1; /**< Bit 6: Measurement outdated. */
-			uint16_t unbalance_alarm     : 1; /**< Bit 7: Unbalance alarm. */
-			uint16_t undervoltage_alarm  : 1; /**< Bit 8: Undervoltage alarm. */
-			uint16_t unsafe_to_start     : 1; /**< Bit 9: Unsafe to start. */
-			uint16_t earthlift_open      : 1; /**< Bit 10: Earthlift open. */
-			uint16_t status_reserved     : 5; /**< Bits 11-15: Reserved. */
+			uint16_t earth_conn_failure : 1;  /**< Bit 3: Earth connection failure. */
+			uint16_t iso_alarm : 1;		  /**< Bit 4: Isolation alarm. */
+			uint16_t iso_warning : 1;	  /**< Bit 5: Isolation warning. */
+			uint16_t iso_outdated : 1;	  /**< Bit 6: Measurement outdated. */
+			uint16_t unbalance_alarm : 1;	  /**< Bit 7: Unbalance alarm. */
+			uint16_t undervoltage_alarm : 1;  /**< Bit 8: Undervoltage alarm. */
+			uint16_t unsafe_to_start : 1;	  /**< Bit 9: Unsafe to start. */
+			uint16_t earthlift_open : 1;	  /**< Bit 10: Earthlift open. */
+			uint16_t status_reserved : 5;	  /**< Bits 11-15: Reserved. */
 		};
 	};
 	uint8_t device_activity; /**< Byte 6: `0`=Init, `1`=Normal, `2`=Self-test. */
-	uint8_t reserved;        /**< Byte 7: Unused (`0xFF`). */
+	uint8_t reserved;	 /**< Byte 7: Unused (`0xFF`). */
 } IMD_GENERAL_MSG;
 _Static_assert(sizeof(IMD_GENERAL_MSG) == 8U, "IMD_GENERAL_MSG must be 8 bytes");
 _Static_assert(offsetof(IMD_GENERAL_MSG, r_iso_corrected) == 0U, "IMD_GENERAL_MSG.r_iso_corrected offset");
@@ -1173,10 +1173,10 @@ _Static_assert(offsetof(IMD_GENERAL_MSG, reserved) == 7U, "IMD_GENERAL_MSG.reser
 
 /** Bender iso175 PGN_Info_IsolationDetail (`IMD_ISOLATION_INFO_CAN_ID = 0x18FF02F4`, 8B LE). */
 typedef struct __attribute__((packed)) {
-	uint16_t r_iso_neg;        /**< Bytes 0-1 (u16 LE): HV_neg isolation (kOhm; 65535=SNV). */
-	uint16_t r_iso_pos;        /**< Bytes 2-3 (u16 LE): HV_pos isolation (kOhm; 65535=SNV). */
+	uint16_t r_iso_neg;	   /**< Bytes 0-1 (u16 LE): HV_neg isolation (kOhm; 65535=SNV). */
+	uint16_t r_iso_pos;	   /**< Bytes 2-3 (u16 LE): HV_pos isolation (kOhm; 65535=SNV). */
 	uint16_t r_iso_original;   /**< Bytes 4-5 (u16 LE): Original unshifted R_iso (kOhm). */
-	uint8_t iso_meas_count;    /**< Byte 6: Measurement counter. */
+	uint8_t iso_meas_count;	   /**< Byte 6: Measurement counter. */
 	uint8_t isolation_quality; /**< Byte 7: Quality (0..100 %, 255=SNV). */
 } IMD_ISOLATION_INFO_MSG;
 _Static_assert(sizeof(IMD_ISOLATION_INFO_MSG) == 8U, "IMD_ISOLATION_INFO_MSG must be 8 bytes");
@@ -1203,9 +1203,9 @@ _Static_assert(offsetof(IMD_VOLTAGE_MSG, reserved) == 7U, "IMD_VOLTAGE_MSG.reser
 
 /** Bender iso175 PGN_Info_IT-System (`IMD_IT_SYSTEM_CAN_ID = 0x18FF04F4`, 8B LE). */
 typedef struct __attribute__((packed)) {
-	uint16_t capacity;            /**< Bytes 0-1 (u16 LE): Capacitance (`0.1*x` uF; 65535=SNV). */
+	uint16_t capacity; /**< Bytes 0-1 (u16 LE): Capacitance (`0.1*x` uF; 65535=SNV). */
 	uint8_t capacity_meas_count;
-	uint8_t unbalance;            /**< Byte 3: HV unbalance (0..100 %; 255=SNV). */
+	uint8_t unbalance; /**< Byte 3: HV unbalance (0..100 %; 255=SNV). */
 	uint8_t unbalance_meas_count;
 	uint8_t reserved[3];
 } IMD_IT_SYSTEM_MSG;
@@ -1236,7 +1236,7 @@ _Static_assert(sizeof(double) == 8U, "IEEE-754 double must be 8 bytes for IMX-5 
 
 /** IMX-5 Time (`IMX_INS_TIME_CAN_ID = 0x10000000`, 8B LE). */
 typedef struct __attribute__((packed)) {
-	uint32_t week;         /**< GPS weeks since 1980-01-06. */
+	uint32_t week;	       /**< GPS weeks since 1980-01-06. */
 	float time_of_week_ms; /**< Time of week (ms, GMT). */
 } IMX_INS_TIME_MSG;
 _Static_assert(sizeof(IMX_INS_TIME_MSG) == 8U, "IMX_INS_TIME_MSG must be 8 bytes");
@@ -1290,7 +1290,7 @@ _Static_assert(offsetof(IMX_INS_LON_MSG, lon) == 0U, "IMX_INS_LON_MSG.lon offset
 
 /** IMX-5 WGS84 Altitude + GNSS Status (`IMX_INS_ALT_CAN_ID = 0x10000009`, 8B LE). */
 typedef struct __attribute__((packed)) {
-	float alt;       /**< Height above WGS84 ellipsoid (m). */
+	float alt;	 /**< Height above WGS84 ellipsoid (m). */
 	uint32_t status; /**< `eGnssStatus`: `[7:0]` num sats, `[15:8]` fix type, `[23:16]` flags. */
 } IMX_INS_ALT_MSG;
 _Static_assert(sizeof(IMX_INS_ALT_MSG) == 8U, "IMX_INS_ALT_MSG must be 8 bytes");
@@ -1317,8 +1317,8 @@ _Static_assert(offsetof(IMX_PREINT_IMU_MSG, dt) == 4U, "IMX_PREINT_IMU_MSG.dt of
 
 /** IMX-5 Dual IMU Axis (`IMX_DUAL_PX/QY/RZ_CAN_ID = 0x10000013..0x10000015`, 8B LE). */
 typedef struct __attribute__((packed)) {
-	int16_t theta;   /**< Angular rate (rad/s, `x / 1000`). */
-	int16_t vel;     /**< Acceleration (m/s^2, `x / 100`). */
+	int16_t theta;	 /**< Angular rate (rad/s, `x / 1000`). */
+	int16_t vel;	 /**< Acceleration (m/s^2, `x / 100`). */
 	uint32_t status; /**< IMU status (`eImuStatus`). */
 } IMX_DUAL_IMU_MSG;
 _Static_assert(sizeof(IMX_DUAL_IMU_MSG) == 8U, "IMX_DUAL_IMU_MSG must be 8 bytes");

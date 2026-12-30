@@ -30,7 +30,6 @@ typedef enum {
 	GRCAN_BUS_CHARGING = 3,
 } GRCAN_BUS_ID;
 
-_Static_assert(sizeof(GRCAN_BUS_ID) <= sizeof(void *),
-	       "GRCAN_BUS_ID must fit within a pointer for CubeCAN_Config_Context");
+_Static_assert(sizeof(GRCAN_BUS_ID) <= sizeof(void *), "GRCAN_BUS_ID must fit within a pointer for CubeCAN_Config_Context");
 
 #endif /* GRCAN_BUS_ID_H */
