@@ -17,50 +17,33 @@ uint32_t MillisecondsSinceBoot(void);
 
 #define REGEN_MIN_SPEED_MPH 3.106856f // 5 KPH
 
-#define MAX_FORWARD_CURRENT_AMPS 325.0f
-#define MAX_REVERSE_CURRENT_AMPS 300.0f
+#define MAX_FORWARD_CURRENT_AMPS 350.0f
+#define MAX_REVERSE_CURRENT_AMPS 150.0f
+
+#define MAX_DC_CURRENT_AMPS 327.67f
+#define INV_CONFIG_PERIOD_MS 1000U
+
+#define INV_CONFIG_MAX_AC_CURRENT_AMPS MAX_FORWARD_CURRENT_AMPS
+#define INV_CONFIG_MAX_DC_CURRENT_AMPS 327.67f
+#define INV_CONFIG_RPM_NO_LIMIT_RAW 0xFFFFu // check if raw or scaled no limit
+
+#define REGEN_TABLE_SIZE 9
+#define FORWARD_TABLE_SIZE 5
 
 #define ECU_STATUS_MSG_PERIOD_MILLIS (1000)
 #define TRACTIVE_SYSTEM_MAX_PERMITTED_DISCHARGE_TIME_MILLIS (5000)
 
-// Rate Limiting Macros
-/**
- * @brief Macro to rate limit an action to 100 Hz (every 10 ms)
- *
- * Usage:
- * static uint32_t last_action_time = 0;
- * if (RATE_LIMIT_100_HZ(MillisecondsSinceBoot(), last_action_time)) {
- *     last_action_time = MillisecondsSinceBoot();
- *     // Perform action
- * }
- *
- * @param x Current time in milliseconds (e.g., from MillisecondsSinceBoot())
- * @param y Last time the action was performed in milliseconds
- * @return true if at least 10 ms have passed since last action, false otherwise
- */
-#define RATE_LIMIT_100_HZ(x, y) ((x) - (y) >= 10u)
-
-/**
- * @brief Macro to rate limit an action to 10 Hz (every 100 ms)
- *
- * Usage:
- * static uint32_t last_action_time = 0;
- * if (RATE_LIMIT_10_HZ(MillisecondsSinceBoot(), last_action_time)) {
- *     last_action_time = MillisecondsSinceBoot();
- *     // Perform action
- * }
- *
- * @param x Current time in milliseconds (e.g., from MillisecondsSinceBoot())
- * @param y Last time the action was performed in milliseconds
- * @return true if at least 100 ms have passed since last action, false otherwise
- */
-#define RATE_LIMIT_10_HZ(x, y) ((x) - (y) >= 100u)
+// Rate Limiting Macro
+#define PERIOD_100_HZ_MS 10u
 
 typedef enum {
 	SDC_OK,
 	SDC_ONGOING_FAILURE,
 	SDC_LATCHED_FAILURE
 } SDC_Level;
+
+static const uint16_t Forward_Max_Current_A[] = {50, 100, 200, 300, 325};
+static const uint16_t Regen_Max_Current_A[] = {0, 15, 30, 45, 60, 75, 90, 105, 120};
 
 // Checks stateData for critical errors
 bool CriticalError(volatile const ECU_StateData *stateData);
@@ -76,7 +59,13 @@ float CalcBrakePressure(volatile const ECU_StateData *stateData);
 float CalcAccPedalTravel(volatile const ECU_StateData *stateData);
 bool APPS_Plausible(volatile const ECU_StateData *stateData);
 /* Disable inverter for both DTI and Custom */
-void disable_inverter(void);
+void disable_inverter(const ECU_StateData *stateData);
 void Send_VCP_APPS(const ECU_StateData *stateData, uint16_t apps1_raw, uint16_t apps2_raw);
+// Return Max Current from Regen & Forward codes
+uint16_t MaxCurrentFromCode(uint8_t i_code, const uint16_t *max_current_table, uint8_t table_length);
+// GR Inverter
+uint16_t Encode_GR_Inv_Current(float amps);
+HAL_StatusTypeDef SendInverterConfig(const ECU_StateData *stateData);
+float InverterDCCurrentLimit(const ECU_StateData *stateData);
 
 #endif

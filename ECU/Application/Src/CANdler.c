@@ -10,7 +10,6 @@
 #include "GRCAN_MSG_ID.h"
 #include "GRCAN_NODE_ID.h"
 #include "Logomatic.h"
-#include "Pinging.h"
 #include "StateData.h"
 #include "Unused.h"
 #include "bitManipulations.h"
@@ -21,9 +20,9 @@ extern ECU_StateData stateLump;
 #define WHEEL_CIRCUMFERENCE_INCHES (2.0f * (float)M_PI * WHEEL_RADIUS_INCHES)
 #define WHEEL_RPM_TO_MPH_RATIO (WHEEL_CIRCUMFERENCE_INCHES / 63360.0f * 60.0f)
 #define NUM_MOTOR_POLE_PAIRS 10
-#define DRIVEN_SPROCKET_TEETH 51.0f
-#define DRIVING_SPROCKET_TEETH 19.0f
-#define GEAR_RATIO (51.0f / 19.0f)
+#define DRIVEN_SPROCKET_TEETH 51.0f  //TODO: Investigate can be changed in ECU Config msg
+#define DRIVING_SPROCKET_TEETH 19.0f // same as above
+#define GEAR_RATIO (DRIVEN_SPROCKET_TEETH / DRIVING_SPROCKET_TEETH) //TODO: CHeck with drivetrain is correct
 
 void ReportBadMessageLength(GRCAN_BUS_ID bus_id, GRCAN_MSG_ID msg_id, GRCAN_NODE_ID sender_id)
 {
@@ -32,14 +31,6 @@ void ReportBadMessageLength(GRCAN_BUS_ID bus_id, GRCAN_MSG_ID msg_id, GRCAN_NODE
 	LOGOMATIC_ERROR("Bad ECU CAN Rx length! Bus: %d, Msg: %X, Sender: %X\n", bus_id, msg_id, sender_id);
 }
 
-void ReportUnhandledMessage(GRCAN_BUS_ID bus_id, GRCAN_MSG_ID msg_id, GRCAN_NODE_ID sender_id)
-{
-	// Filtering likely needs to be adjusted if this is happening often
-	UNUSED(bus_id);
-	UNUSED(msg_id);
-	UNUSED(sender_id);
-	LOGOMATIC_ERROR("Unhandled ECU CAN Rx msg! Bus: %d, Msg: %X, Sender: %X\n", bus_id, msg_id, sender_id);
-}
 
 void ECU_CAN_MessageHandler(ECU_StateData *state_data, GRCAN_BUS_ID bus_id, GRCAN_MSG_ID msg_id, GRCAN_NODE_ID sender_id, const uint8_t *data, uint32_t data_length)
 {
@@ -86,7 +77,7 @@ void ECU_CAN_MessageHandler(ECU_StateData *state_data, GRCAN_BUS_ID bus_id, GRCA
 				} else if (state_data->regen_ac_i_code == 4) {
 					buzzer_midpoint();
 				} else {
-					buzzer_downward();
+					buzzer_upward();
 				}
 			} else if (right_pressed && right_pressed != right_pressed_last) {
 				buzzer_error_max();
@@ -116,7 +107,6 @@ void ECU_CAN_MessageHandler(ECU_StateData *state_data, GRCAN_BUS_ID bus_id, GRCA
 				ReportBadMessageLength(bus_id, msg_id, sender_id);
 				break;
 			}
-			respondToPing(bus_id, sender_id, ((const GRCAN_PING_MSG *)data)->timestamp);
 			break;
 
 		case GRCAN_ACU_STATUS_1:
@@ -151,7 +141,9 @@ void ECU_CAN_MessageHandler(ECU_StateData *state_data, GRCAN_BUS_ID bus_id, GRCA
 				break;
 			}
 			const GRCAN_INV_STATUS_1_MSG *inv_status_1 = (const GRCAN_INV_STATUS_1_MSG *)data;
-			UNUSED(inv_status_1);
+
+			int16_t motor_rpm = inv_status_1->motor_rpm - 32768;								 // Output motor eRPM map equation: x - 32768
+			state_data->vehicle_speed_mph = (float)motor_rpm * WHEEL_RPM_TO_MPH_RATIO / (NUM_MOTOR_POLE_PAIRS * GEAR_RATIO); // Confirm this
 			break;
 		case GRCAN_INV_STATUS_3:
 			if (data_length != sizeof(GRCAN_INV_STATUS_3_MSG)) {
@@ -194,7 +186,7 @@ void ECU_CAN_MessageHandler(ECU_StateData *state_data, GRCAN_BUS_ID bus_id, GRCA
 				break;
 			}
 			const GRCAN_ECU_CONFIG_MSG *ecu_config = (const GRCAN_ECU_CONFIG_MSG *)data;
-			state_data->ping_timeout_delay_ms = ecu_config->ping_timeout_delay * 10;
+			// state_data->ping_timeout_delay_ms = ecu_config->ping_timeout_delay * 10;
 			state_data->brake_f_min = ecu_config->brake_f_min * 25;
 			state_data->brake_r_min = ecu_config->brake_r_min * 25;
 			state_data->brake_bse_min = ecu_config->brake_bse_min * 25;
@@ -202,7 +194,7 @@ void ECU_CAN_MessageHandler(ECU_StateData *state_data, GRCAN_BUS_ID bus_id, GRCA
 			state_data->apps_2_min = ecu_config->apps_2_min * 10;
 			state_data->apps_1_max = ecu_config->apps_1_max * 10;
 			state_data->apps_2_max = ecu_config->apps_2_max * 10;
-			state_data->apps_deadzone = ecu_config->apps_deadzone / 25.5f;
+			// state_data->apps_deadzone = ecu_config->apps_deadzone / 25.5f;
 			state_data->bms_min_thresh = ecu_config->bms_min_threshold / 20.0f;
 			state_data->bms_max_thresh = ecu_config->bms_max_threshold / 20.0f;
 			state_data->imd_min_thresh = ecu_config->imd_min_threshold / 20.0f;
@@ -210,8 +202,8 @@ void ECU_CAN_MessageHandler(ECU_StateData *state_data, GRCAN_BUS_ID bus_id, GRCA
 			state_data->bspd_min_thresh = ecu_config->bspd_min_threshold / 20.0f;
 			state_data->bspd_max_thresh = ecu_config->bspd_max_threshold / 20.0f;
 			state_data->max_precharge_time_ms = ecu_config->max_precharge_time * 10;
-			state_data->regen_strength = ecu_config->regen_strength / 10.0f;
-			state_data->enable_regen = ecu_config->enable_regen;
+			// state_data->regen_strength = ecu_config->regen_strength / 10.0f;
+			// state_data->enable_regen = ecu_config->enable_regen;
 
 			break;
 
@@ -243,7 +235,7 @@ void ECU_CAN_DTI_MessageHandler(ECU_StateData *state_data, uint32_t id, const ui
 void CANdler_Callback(const CubeCAN_Config_Context *const context, const CubeCAN_Identifier *const identifier, const uint8_t *const data, const uint8_t size)
 {
 
-	if (context == NULL || identifier == NULL || data == NULL || size == 0) {
+	if (context == NULL || identifier == NULL || data == NULL || size == 0) { // sixe of 0 actually works
 		LOGOMATIC_ERROR("CANdler_Callback: Invalid parameters received. context: %p, identifier: %p, data: %p, size: %u\n", (const void *)context, (const void *)identifier, (const void *)data,
 				size);
 		return;

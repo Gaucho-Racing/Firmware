@@ -36,8 +36,6 @@ ECU_StateData stateLump = {
     .forward_ac_i_code = 4,
     // Startup at 60A regen current
     .regen_ac_i_code = 4,
-    // APPS Deadzone
-    .apps_deadzone = 0.08f,
     // BMS thresholds
     .bms_min_thresh = 0.3f,
     .bms_max_thresh = 1.6f,
@@ -121,7 +119,7 @@ void ECU_State_Tick(void)
 
 void ECU_GLV_Off(ECU_StateData *stateData)
 {
-	disable_inverter();
+	disable_inverter(stateData);
 	UNUSED(stateData);
 	LOGOMATIC_CRITICAL("ECU_GLV_Off state reached... this should never happen!\n");
 	// TODO ERROR --> GLV_OFF should never be reached
@@ -129,12 +127,12 @@ void ECU_GLV_Off(ECU_StateData *stateData)
 
 void ECU_GLV_On(ECU_StateData *stateData)
 {
-	disable_inverter();
+	disable_inverter(stateData);
 
 	if (stateData->ts_voltage >= SAFE_VOLTAGE_LIMIT) {
 		LOGOMATIC_ERROR("Error: TS Voltage >= %d!\n", SAFE_VOLTAGE_LIMIT);
 		ECU_Transition_To_Tractive_System_Discharge(stateData);
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_Debugger, GRCAN_DEBUG_2_0, "TS-Runwy", 8);
+		CubeCAN_Send(stateData->primary_can, GRCAN_Debugger, GRCAN_DEBUG_2_0, "TS-Runwy", 8);
 		return;
 	}
 
@@ -144,28 +142,22 @@ void ECU_GLV_On(ECU_StateData *stateData)
 		return;
 	}
 
-	if (stateData->rtd_button_pressed) {
-		stateData->max_power_to_use_kw = (stateData->max_power_to_use_kw == 40) ? 80 : 40;
-		LOGOMATIC_INFO("Max Power to use now at %d kW\n", stateData->max_power_to_use_kw);
-	}
 }
-
-static uint32_t time_start_precharge; // for potential comms errors while precharging
 
 void ECU_Transition_To_Precharge_Engaged(ECU_StateData *stateData)
 {
 	/*send message to ACU to start precharging*/
 	GRCAN_ACU_PRECHARGE_MSG message = {.set_ts_active = 1}; // Go TS Active/Precharge
-	ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_ACU, GRCAN_ACU_PRECHARGE, &message, sizeof(message));
+	CubeCAN_Send(stateData->primary_can, GRCAN_ACU, GRCAN_ACU_PRECHARGE, &message, sizeof(message));
 	stateData->ecu_state = GR_PRECHARGE_ENGAGED;
 	LOGOMATIC_INFO("PRECHARGE START to PRECHARGE ENGAGED!\n");
-	time_start_precharge = millis_since_boot;
+	stateData->time_start_precharge = millis_since_boot;
 	return;
 }
 
 void ECU_Precharge_Engaged(ECU_StateData *stateData)
 {
-	disable_inverter();
+	disable_inverter(stateData);
 
 	if (stateData->ir_plus) {
 		stateData->ecu_state = GR_PRECHARGE_COMPLETE;
@@ -173,24 +165,23 @@ void ECU_Precharge_Engaged(ECU_StateData *stateData)
 		return;
 	}
 
-	if (CriticalError(stateData) || (millis_since_boot - time_start_precharge) >= stateData->max_precharge_time_ms) {
+	if (CriticalError(stateData) || (millis_since_boot - stateData->time_start_precharge) >= stateData->max_precharge_time_ms) {
 		LOGOMATIC_CRITICAL("CRITICAL ERROR! PRECHARGE ENGAGED to TS DISCHARGE START!\n");
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_Debugger, GRCAN_DEBUG_2_0, "TS-P-ITR", 8);
+		CubeCAN_Send(stateData->primary_can, GRCAN_Debugger, GRCAN_DEBUG_2_0, "TS-P-ITR", 8);
 		ECU_Transition_To_Tractive_System_Discharge(stateData);
 		return;
 	}
 	if (stateData->ts_active_button_pressed) {
 		LOGOMATIC_ERROR("ERROR: ts_active PRESSED! PRECHARGE ENGAGED to TS DISCHARGE START!\n");
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_Debugger, GRCAN_DEBUG_2_0, "TS-P-ITR", 8);
+		CubeCAN_Send(stateData->primary_can, GRCAN_Debugger, GRCAN_DEBUG_2_0, "TS-P-ITR", 8);
 		ECU_Transition_To_Tractive_System_Discharge(stateData);
 		return;
 	}
 }
 
-// TODO: change for CAN button messenging
 void ECU_Precharge_Complete(ECU_StateData *stateData)
 {
-	disable_inverter();
+	disable_inverter(stateData);
 
 	if (stateData->ts_active_button_pressed) {
 		LOGOMATIC_INFO("TS Active Toggled Off. Discharging Tractive System.\n");
@@ -200,13 +191,11 @@ void ECU_Precharge_Complete(ECU_StateData *stateData)
 	if (CriticalError(stateData)) {
 		LOGOMATIC_CRITICAL("Error: Critical Error Occurred. Discharging Tractive System.\n");
 		ECU_Transition_To_Tractive_System_Discharge(stateData);
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_Debugger, GRCAN_DEBUG_2_0, "HV-CritE", 8);
+		CubeCAN_Send(stateData->primary_can, GRCAN_Debugger, GRCAN_DEBUG_2_0, "HV-CritE", 8);
 		return;
 	}
 
-	if (PressingBrake(stateData) && stateData->rtd_button_pressed && (CalcAccPedalTravel(stateData) < stateData->apps_deadzone)) {
-		GRCAN_INV_CONFIG_MSG inverter_message = {.max_ac_current = 0xFFFF, .max_dc_current = 0xFFFF, .absolute_max_rpm_limit = 0xFFFF, .motor_direction = 0};
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_GR_Inv, GRCAN_INV_CONFIG, &inverter_message, sizeof(inverter_message));
+	if (PressingBrake(stateData) && stateData->rtd_button_pressed && (CalcAccPedalTravel(stateData) < A_REV_MAX_END_POINT)) {
 		LOGOMATIC_INFO("PRECHARGE COMPLETE to DRIVE START/ACTIVE!\n");
 		ECU_Transition_To_Drive_Active(stateData);
 	}
@@ -215,6 +204,10 @@ void ECU_Precharge_Complete(ECU_StateData *stateData)
 void ECU_Transition_To_Drive_Active(ECU_StateData *stateData)
 {
 	buzzer_rtd();
+	if (SendInverterConfig(stateData) == HAL_ERROR){
+		LOGOMATIC_ERROR("Inverter config didn;t send, staying in Precharge.\n");
+		return;
+	}
 	stateData->ecu_state = GR_DRIVE_ACTIVE;
 }
 
@@ -223,13 +216,13 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 	if (CriticalError(stateData)) {
 		LOGOMATIC_CRITICAL("Error: Critical Error Occured. Discharging Tractive System.\n");
 		ECU_Transition_To_Tractive_System_Discharge(stateData);
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_Debugger, GRCAN_DEBUG_2_0, "DA-CritE", 8);
+		CubeCAN_Send(stateData->primary_can, GRCAN_Debugger, GRCAN_DEBUG_2_0, "DA-CritE", 8);
 		return;
 	}
 	if (stateData->ts_active_button_pressed) {
 		LOGOMATIC_ERROR("Error: TS active button pressed in Drive Active state. Discharging Tractive System.\n");
 		ECU_Transition_To_Tractive_System_Discharge(stateData);
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_Debugger, GRCAN_DEBUG_2_0, "DA-CritE", 8);
+		CubeCAN_Send(stateData->primary_can, GRCAN_Debugger, GRCAN_DEBUG_2_0, "DA-CritE", 8);
 		return;
 	}
 
@@ -241,9 +234,11 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 		return;
 	}
 
+	float pedal = CalcAccPedalTravel(stateData);
+
 	if (APPS_BSE_Violation(stateData)) {
 		stateData->apps_bse_violation = true;
-	} else if (CalcAccPedalTravel(stateData) < (stateData->apps_deadzone + 0.05f)) {
+	} else if (pedal < APPS_BSE_RESET_TRAVEL) {
 		stateData->apps_bse_violation = false;
 	}
 
@@ -255,82 +250,22 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 	float torque_request;
 	bool apps_plausible = (millis_since_boot - last_apps_plausible_frame_millis) <= MAX_APPS_IMPLAUSIBLE_TIME_MS;
 
-	float pedal = CalcAccPedalTravel(stateData);
-
-	uint16_t max_rev_current = 0;
-	switch (stateData->regen_ac_i_code) {
-		case 0:
-			max_rev_current = 0;
-			break;
-		case 1:
-			max_rev_current = 15;
-			break;
-		case 2:
-			max_rev_current = 30;
-			break;
-		case 3:
-			max_rev_current = 45;
-			break;
-		case 4:
-			max_rev_current = 60;
-			break;
-		case 5:
-			max_rev_current = 75;
-			break;
-		case 6:
-			max_rev_current = 90;
-			break;
-		case 7:
-			max_rev_current = 105;
-			break;
-		case 8:
-			max_rev_current = 120;
-			break;
-		default:
-			LOGOMATIC_INFO("Invalid power level: %d. Defaulting to no regen.\n", stateData->regen_ac_i_code);
-			max_rev_current = 0;
-			break;
-	}
-
-	uint16_t max_fwd_current = 0;
-	switch (stateData->forward_ac_i_code) {
-		case 0:
-			max_fwd_current = 50;
-			break;
-		case 1:
-			max_fwd_current = 100;
-			break;
-		case 2:
-			max_fwd_current = 200;
-			break;
-		case 3:
-			max_fwd_current = 300;
-			break;
-		case 4:
-			max_fwd_current = 325;
-			break;
-		default:
-			LOGOMATIC_ERROR("Invalid power level: %d. Defaulting to no forward torque.\n", stateData->forward_ac_i_code);
-			max_fwd_current = 0;
-			break;
-	}
+	stateData->max_rev_current = MaxCurrentFromCode(stateData->regen_ac_i_code, Regen_Max_Current_A, REGEN_TABLE_SIZE);
+	stateData->max_fwd_current = MaxCurrentFromCode(stateData->forward_ac_i_code, Forward_Max_Current_A, FORWARD_TABLE_SIZE);
 
 	// See https://www.desmos.com/calculator/nxxz5zxgku
-	const float A_REV_MAX_END_POINT = 0.05f;
-	const float B_DEADZONE_START_POINT = 0.1f;
-	const float C_DEADZONE_END_POINT = 0.2f;
 
 	const float PEDAL_REV_TRANSITION_RANGE_INV = 1.0f / (B_DEADZONE_START_POINT - A_REV_MAX_END_POINT);
 	const float PEDAL_FWD_TRANSITION_RANGE_INV = 1.0f / (1.0f - C_DEADZONE_END_POINT);
 
 	if (pedal < A_REV_MAX_END_POINT) {
-		torque_request = -max_rev_current;
+		torque_request = -stateData->max_rev_current;
 	} else if (pedal < B_DEADZONE_START_POINT) {
-		torque_request = -max_rev_current * (1.0f - (pedal - A_REV_MAX_END_POINT) * PEDAL_REV_TRANSITION_RANGE_INV);
+		torque_request = -stateData->max_rev_current * (1.0f - (pedal - A_REV_MAX_END_POINT) * PEDAL_REV_TRANSITION_RANGE_INV);
 	} else if (pedal < C_DEADZONE_END_POINT) {
 		torque_request = 0.0f;
 	} else {
-		torque_request = max_fwd_current * (pedal - C_DEADZONE_END_POINT) * PEDAL_FWD_TRANSITION_RANGE_INV;
+		torque_request = stateData->max_fwd_current * (pedal - C_DEADZONE_END_POINT) * PEDAL_FWD_TRANSITION_RANGE_INV;
 	}
 
 	if (!stateData->enable_regen || stateData->vehicle_speed_mph <= REGEN_MIN_SPEED_MPH) {
@@ -345,39 +280,42 @@ void ECU_Drive_Active(ECU_StateData *stateData)
 	}
 
 	static uint32_t last_can_inverter_request_millis = 0;
-	if (RATE_LIMIT_100_HZ(millis_since_boot, last_can_inverter_request_millis)) {
-		GRCAN_INV_CMD_MSG message = {.set_ac_current = torque_request * 100 + 32768, .set_dc_current = torque_request * 100 + 32768, .drive_enable = 1, .rpm_limit = 0};
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_GR_Inv, GRCAN_INV_CMD, &message, sizeof(message));
+	if (millis_since_boot - last_can_inverter_request_millis >= PERIOD_100_HZ_MS) {
+		const float dc_limit = InverterDCCurrentLimit(stateData);
+
+		GRCAN_INV_CMD_MSG message = {.set_ac_current = Encode_GR_Inv_Current(torque_request),
+					     .set_dc_current = Encode_GR_Inv_Current(torque_request < 0 ? -dc_limit : dc_limit),
+					     .rpm_limit = 0,
+					     .field_weakening = 0,
+					     .drive_enable = 1};
+		CubeCAN_Send(stateData->primary_can, GRCAN_GR_Inv, GRCAN_INV_CMD, &message, sizeof(message));
+
 		ECU_CAN_Send_DTI(DTI_CONTROL_12_CAN_ID, &message.drive_enable, 1);
-		message.set_ac_current = torque_request * 10;
-
+		uint16_t dti_ac_current = (uint16_t)(fabsf(torque_request) * 10.0f);
 		if (torque_request < 0) {
-			message.set_ac_current = torque_request * -10;
-			ECU_CAN_Send_DTI(DTI_CONTROL_2_CAN_ID, &message.set_ac_current, 2);
+			ECU_CAN_Send_DTI(DTI_CONTROL_2_CAN_ID, &dti_ac_current, 2);
 		} else {
-			ECU_CAN_Send_DTI(DTI_CONTROL_1_CAN_ID, &message.set_ac_current, 2);
+			ECU_CAN_Send_DTI(DTI_CONTROL_1_CAN_ID, &dti_ac_current, 2);
 		}
-
-		uint16_t dti_control_10_max_dc_current = 10 * (stateData->max_power_to_use_kw * 1000 / stateData->ts_voltage);
+		uint16_t dti_control_10_max_dc_current = (uint16_t)(dc_limit * 10.0f);
 		ECU_CAN_Send_DTI(DTI_CONTROL_10_CAN_ID, &dti_control_10_max_dc_current, 2);
 
 		last_can_inverter_request_millis = millis_since_boot;
 	}
 }
 
-static uint32_t discharge_start_millis;
 void ECU_Transition_To_Tractive_System_Discharge(ECU_StateData *stateData)
 {
 	stateData->ecu_state = GR_TS_DISCHARGE;
 	LOGOMATIC_INFO("ECU: ACU discharge Tractive System\n");
 	GRCAN_ACU_PRECHARGE_MSG message = {.set_ts_active = 0};
-	ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_ACU, GRCAN_ACU_PRECHARGE, &message, sizeof(message));
-	discharge_start_millis = millis_since_boot;
+	CubeCAN_Send(stateData->primary_can, GRCAN_ACU, GRCAN_ACU_PRECHARGE, &message, sizeof(message));
+	stateData->discharge_start_millis = millis_since_boot;
 }
 
 void ECU_Tractive_System_Discharge(ECU_StateData *stateData)
 {
-	disable_inverter();
+	disable_inverter(stateData);
 
 	/*
 		Discharge the tractive system to below 60(SAFE_VOLTAGE_LIMIT) volts
@@ -393,15 +331,14 @@ void ECU_Tractive_System_Discharge(ECU_StateData *stateData)
 	*/
 
 	// Discharge the car @ 100 Hz
-	static uint32_t last_discharge_request_millis;
-	if (RATE_LIMIT_100_HZ(millis_since_boot, last_discharge_request_millis)) {
-		if (millis_since_boot - discharge_start_millis > TRACTIVE_SYSTEM_MAX_PERMITTED_DISCHARGE_TIME_MILLIS) {
+	if (millis_since_boot - stateData->last_discharge_request_millis >= PERIOD_100_HZ_MS) {
+		if (millis_since_boot - stateData->discharge_start_millis > TRACTIVE_SYSTEM_MAX_PERMITTED_DISCHARGE_TIME_MILLIS) {
 			LOGOMATIC_WARNING("Warning: Tractive System fails to discharge in %d ms.\n", TRACTIVE_SYSTEM_MAX_PERMITTED_DISCHARGE_TIME_MILLIS);
-			ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_Debugger, GRCAN_DEBUG_2_0, "TS-D-TLE", 8);
+			CubeCAN_Send(stateData->primary_can, GRCAN_Debugger, GRCAN_DEBUG_2_0, "TS-D-TLE", 8);
 		}
 
 		GRCAN_ACU_PRECHARGE_MSG message = {.set_ts_active = 0};
-		ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_ACU, GRCAN_ACU_PRECHARGE, &message, sizeof(message));
-		last_discharge_request_millis = millis_since_boot;
+		CubeCAN_Send(stateData->primary_can, GRCAN_ACU, GRCAN_ACU_PRECHARGE, &message, sizeof(message));
+		stateData->last_discharge_request_millis = millis_since_boot;
 	}
 }

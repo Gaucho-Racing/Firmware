@@ -24,6 +24,13 @@
 #define CRITICAL_MAX_CELL_TEMP_C 60
 #define CRITICAL_TS_VOLTAGE 600
 
+#define A_REV_MAX_END_POINT 0.05f
+#define B_DEADZONE_START_POINT 0.1f
+#define C_DEADZONE_END_POINT 0.2f
+
+#define APPS_BSE_CUT_TRAVEL 0.25f
+#define APPS_BSE_RESET_TRAVEL 0.05f
+
 typedef union {
 	struct {
 		uint8_t ECUState;
@@ -49,7 +56,6 @@ typedef union {
 
 typedef volatile struct ECU_StateData {
 
-	float apps_deadzone;
 	float bms_min_thresh;
 	float bms_max_thresh;
 	float imd_min_thresh;
@@ -76,7 +82,7 @@ typedef volatile struct ECU_StateData {
 	float imd_sense;
 	float bspd_sense;
 
-	float estop_sense;
+	// float estop_sense;
 	float driving_heat_capacity_1;
 	float driving_heat_capacity_2;
 	uint16_t bse_signal;
@@ -103,6 +109,14 @@ typedef volatile struct ECU_StateData {
 
 	uint8_t forward_ac_i_code; // 4 bits wide
 	uint8_t regen_ac_i_code;   // 4 bits wide
+
+	uint16_t max_fwd_current;
+	uint16_t max_rev_current;
+
+	uint32_t time_start_precharge; // for potential comms errors while precharging
+	uint32_t discharge_start_millis;
+	uint32_t last_discharge_request_millis;
+	uint32_t last_inv_config_millis;
 
 	uint8_t tractivebattery_soc;
 	uint8_t glv_soc;

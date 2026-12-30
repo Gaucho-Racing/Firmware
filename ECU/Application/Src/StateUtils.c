@@ -3,19 +3,14 @@
 #include <inttypes.h>
 #include <math.h>
 #include <stdbool.h>
-#include <string.h>
 
 #include "CANutils.h"
-#include "GRCAN_BUS_ID.h"
 #include "GRCAN_MSG_DATA.h"
 #include "GRCAN_MSG_ID.h"
 #include "GRCAN_NODE_ID.h"
 #include "Logomatic.h"
 #include "StateData.h"
-#include "Unused.h"
-#include "main.h"
 #include "stm32g4xx_hal.h"
-#include "stm32g4xx_ll_gpio.h"
 // #include "vcp.h"
 
 /**
@@ -50,12 +45,14 @@ bool CriticalError(volatile const ECU_StateData *stateData)
 	problem |= imdFailure(stateData);
 	problem |= bmsFailure(stateData);
 	problem |= bspdFailure(stateData);
+	problem |= stateData->inverter_fault_map != 0;
 	if (problem) {
 		LOGOMATIC_CRITICAL("Critical Error Detected in State %d | %f C | %f V | ACU SW %d | IR+ %d | IR- %d | IMD %d | BMS %d | BSPD %d\n", stateData->ecu_state,
 				   (double)stateData->max_cell_temp_c, (double)stateData->ts_voltage, stateData->acu_software_latch, stateData->ir_plus, stateData->ir_minus, imdFailure(stateData),
 				   bmsFailure(stateData), bspdFailure(stateData));
 		// LL_GPIO_ResetOutputPin(SOFTWARE_OK_CONTROL_GPIO_Port, SOFTWARE_OK_CONTROL_Pin);
 	}
+
 	return problem;
 }
 
@@ -114,20 +111,15 @@ bool imdFailure(volatile const ECU_StateData *stateData)
 
 bool bspdFailure(volatile const ECU_StateData *stateData)
 {
-#ifdef PLAN_C
-	return false;
-#endif
+
 	SDC_Level level = bspdLevel(stateData);
 	return level == SDC_ONGOING_FAILURE || level == SDC_LATCHED_FAILURE;
 }
 
 bool APPS_BSE_Violation(volatile const ECU_StateData *stateData)
 {
-#ifdef PLAN_C
-	return false;
-#endif
 
-	return PressingBrake(stateData) && CalcAccPedalTravel(stateData) > (0.25f + stateData->apps_deadzone);
+	return PressingBrake(stateData) && CalcAccPedalTravel(stateData) > APPS_BSE_CUT_TRAVEL;
 }
 
 bool PressingBrake(volatile const ECU_StateData *stateData)
@@ -152,14 +144,12 @@ float CalcBrakePressure(volatile const ECU_StateData *stateData)
 	return ((float)stateData->bse_signal - 654.09f) * 5000.0f / 2614.73f;
 }
 
-// TODO: reconsider deadzone
 float CalcAccPedalTravel(volatile const ECU_StateData *stateData)
 {
 	float appspos1 = (stateData->APPS1_Signal - stateData->apps_1_min) / (float)(stateData->apps_1_max - stateData->apps_1_min);
 	float appspos2 = (stateData->APPS2_Signal - stateData->apps_2_min) / (float)(stateData->apps_2_max - stateData->apps_2_min);
 
-	float travel = fminf(fmaxf((appspos1 + appspos2) / 2.0f, 0.0f), 1.0f);
-	return travel > stateData->apps_deadzone ? (travel - stateData->apps_deadzone) / (1.0f - stateData->apps_deadzone) : 0.0f;
+	return fminf(fmaxf((appspos1 + appspos2) / 2.0f, 0.0f), 1.0f);
 }
 
 // APPS implausibility check (within 10% travel)
@@ -179,10 +169,10 @@ bool APPS_Plausible(volatile const ECU_StateData *stateData)
 	return error < 0.1f;
 }
 
-void disable_inverter(void)
+void disable_inverter(const ECU_StateData *stateData)
 {
 	GRCAN_INV_CMD_MSG inverter_msg = {.drive_enable = 0, .field_weakening = 0, .rpm_limit = 0, .set_ac_current = 32768, .set_dc_current = 32768};
-	ECU_CAN_Send(GRCAN_BUS_PRIMARY, GRCAN_GR_Inv, GRCAN_INV_CMD, &inverter_msg, sizeof(inverter_msg));
+	CubeCAN_Send(stateData->primary_can, GRCAN_GR_Inv, GRCAN_INV_CMD, &inverter_msg, sizeof(inverter_msg));
 	ECU_CAN_Send_DTI(DTI_CONTROL_12_CAN_ID, &inverter_msg.drive_enable, 1);
 }
 
@@ -192,4 +182,42 @@ void Send_VCP_APPS(const ECU_StateData *stateData, uint16_t apps1_raw, uint16_t 
 	static char buf[SIZE];
 	snprintf(buf, SIZE, "%" PRIu32 " A1 %d A2 %d A1R %d A2R %d\n", MillisecondsSinceBoot(), stateData->APPS1_Signal, stateData->APPS2_Signal, apps1_raw, apps2_raw);
 	// VCP_Send(buf, strlen(buf));
+}
+
+uint16_t MaxCurrentFromCode(uint8_t i_code, const uint16_t *max_current_table, uint8_t table_length)
+{
+	if (i_code >= table_length) {
+		LOGOMATIC_ERROR("Invalid current code: %d, Defaulting to 0 A.\n", i_code);
+		return 0;
+	}
+
+	return max_current_table[i_code];
+}
+
+// GR_Inverter
+uint16_t Encode_GR_Inv_Current(float amps)
+{
+	amps = fminf(fmaxf(amps, -327.68f), 327.26f);
+	return (uint16_t)lroundf(amps * 100.0f + 32768.0f);
+}
+
+HAL_StatusTypeDef SendInverterConfig(const ECU_StateData *stateData)
+{
+	GRCAN_INV_CONFIG_MSG config = {.max_ac_current = Encode_GR_Inv_Current(INV_CONFIG_MAX_AC_CURRENT_AMPS),
+				       .max_dc_current = Encode_GR_Inv_Current(INV_CONFIG_MAX_DC_CURRENT_AMPS),
+				       .absolute_max_rpm_limit = INV_CONFIG_RPM_NO_LIMIT_RAW,
+				       .motor_direction = 0};
+
+	return CubeCAN_Send(stateData->primary_can, GRCAN_GR_Inv, GRCAN_INV_CONFIG, &config, sizeof(config));
+}
+
+float InverterDCCurrentLimit(const ECU_StateData *stateData)
+{
+	if (stateData->ts_voltage < SAFE_VOLTAGE_LIMIT) {
+		return 0.0f;
+	}
+
+	float limit = (float)stateData->max_power_to_use_kw * 1000.0f / stateData->ts_voltage;
+
+	return fminf(limit, INV_CONFIG_MAX_DC_CURRENT_AMPS);
 }
