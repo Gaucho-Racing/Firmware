@@ -54,7 +54,7 @@ void CubeCAN_Tick(void)
 	}
 
 	for (uint8_t i = 0U; i < CUBEMX_CAN_MAX_INSTANCES; ++i) {
-		CubeCAN_Handle *handle = &handles[i];
+		CubeCAN_Handle *handle = &cubecan_handles[i];
 
 		if (handle->hfdcan == NULL || !handle->started) {
 			continue;
@@ -74,7 +74,12 @@ void CubeCAN_Tick(void)
 
 HAL_StatusTypeDef CubeCAN_Private_Send(CubeCAN_Handle *const handle, const CubeCAN_Identifier id, const void *const data, const uint8_t size)
 {
-	if (handle == NULL || data == NULL || size > FDCAN_MAX_DATA_BYTES) {
+	if (handle == NULL || handle->hfdcan == NULL || size > FDCAN_MAX_DATA_BYTES) {
+		return HAL_ERROR;
+	}
+
+	if (data == NULL && size > 0) {
+		LOGOMATIC_WARNING("CubeCAN_Send: null data provided\n");
 		return HAL_ERROR;
 	}
 
@@ -115,7 +120,10 @@ HAL_StatusTypeDef CubeCAN_Private_Send(CubeCAN_Handle *const handle, const CubeC
 					      .TxFrameType = FDCAN_DATA_FRAME};
 
 	GRCAN_Private_TxMessage message = {.tx_header = header};
-	memcpy(message.data, data, size);
+
+	if (size > 0) {
+		memcpy(message.data, data, size);
+	}
 
 	return CubeCAN_Private_QueueTx(handle, &message);
 }
