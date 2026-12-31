@@ -87,10 +87,10 @@ CubeCAN_Handle *CubeCAN_Private_Init(FDCAN_HandleTypeDef *hfdcan, CubeCAN_Config
 	CRITICAL_SECTION
 	{
 		for (uint8_t i = 0U; i < CUBEMX_CAN_MAX_INSTANCES; ++i) {
-			if (handles[i].hfdcan == hfdcan) {
-				handle = &handles[i];
+			if (cubecan_handles[i].hfdcan == hfdcan) {
+				handle = &cubecan_handles[i];
 				break;
-			} else if (handles[i].hfdcan == NULL && free_handle_index == (uint8_t)-1) {
+			} else if (cubecan_handles[i].hfdcan == NULL && free_handle_index == (uint8_t)-1) {
 				free_handle_index = i;
 			}
 		}
@@ -99,7 +99,7 @@ CubeCAN_Handle *CubeCAN_Private_Init(FDCAN_HandleTypeDef *hfdcan, CubeCAN_Config
 			LOGOMATIC_WARNING("CubeCAN_Private_Init: handle already initialized for this FDCAN instance\n");
 			return NULL;
 		} else if (free_handle_index != (uint8_t)-1) {
-			handle = &handles[free_handle_index];
+			handle = &cubecan_handles[free_handle_index];
 			memset(handle, 0, sizeof(*handle));
 			handle->hfdcan = hfdcan;
 			handle->config = *config;

@@ -48,6 +48,7 @@ if(BUILD_TESTING)
 
 	add_cubecan_test(CubeCAN_Init_test cubecan_init_test.c)
 	add_cubecan_test(CubeCAN_Tx_test cubecan_tx_test.c)
+	add_cubecan_test(CubeCAN_TxPayload_test cubecan_tx_payload_test.c)
 	add_cubecan_test(CubeCAN_Rx_test cubecan_rx_test.c)
 	add_cubecan_test(CubeCAN_Error_test cubecan_error_test.c)
 	add_cubecan_test(CubeCAN_Utils_test cubecan_utils_test.c)
