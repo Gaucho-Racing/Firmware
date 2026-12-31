@@ -1,0 +1,45 @@
+********************************************************************************
+*
+* STMicroelectronics - VL53L4ED - Ultra Lite Driver
+*
+********************************************************************************
+
+# Driver version history 
+
+---------------------------------------------------------------------------------------------------------------
+
+Version : 1.0.0.0
+Date : 02/23/2023
+Comments : Initial driver release. 
+
+---------------------------------------------------------------------------------------------------------------
+
+Version : 1.1.0.0
+Date : 06/07/2024
+Comments :
+-Renamed function WaitMS() to VL53L4ED_WaitMS()
+-Added Readme.txt file with UM3177 link into Docs folder
+
+---------------------------------------------------------------------------------------------------------------
+
+Version : 1.1.1.0
+Date : 08/01/2024
+Comments : 
+-Update VL53L4ED_StopRanging() to fix issue of interrupt after stop ranging. 
+
+---------------------------------------------------------------------------------------------------------------
+
+Version : 1.1.2.0
+Date : 01/21/2025
+Comments : 
+-Update VL53L4ED_StartTemperatureUpdate() to support both Autonomous and Continuous mode. 
+
+---------------------------------------------------------------------------------------------------------------
+
+Version : 1.1.3.0
+Date : 08/05/2025
+Comments : 
+-Changed signal_rate_kcps from uint16_t to uint32_t to avoid signal saturation when facing mirror at short distance
+-Optimized signal_per_spad_kcps calculation method to improve the accuracy. 
+
+---------------------------------------------------------------------------------------------------------------
