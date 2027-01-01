@@ -12,8 +12,11 @@
 
 /** Flags */
 typedef struct GRCAN_PACKED {
-	/** Byte 0 (Byte 0) */
-	uint8_t flag_a_flag_b;
+	/** Flag_A (Bit 0) */
+	unsigned int flag_a : 1;
+	/** Flag_B (Bit 1) */
+	unsigned int flag_b : 1;
+	unsigned int : 6;
 	/** Byte 1 (Byte 1) */
 	uint8_t level;
 } GRCAN_FLAGS_MSG;
