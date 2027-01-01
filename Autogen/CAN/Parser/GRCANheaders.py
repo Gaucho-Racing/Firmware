@@ -125,11 +125,9 @@ def has_struct(message):  # Heartbeat has no data, and Debug only holds text
 def msg_struct(name, message):
     struct = f"GRCAN_{name.upper()}_MSG"
     body = ""
-    for field in layout(name, message):
-        if field["Decl"] is None:  # a cell, already declared by cells[]
-            continue
-        body += f"\t{doc(field['Comment'])}\n" if field["Comment"] else ""
-        body += f"\t{field['Decl']};\n"
+    for declaration, comment in layout(name, message):
+        body += f"\t{doc(comment)}\n" if comment else ""
+        body += f"\t{declaration};\n"
     length = message["Length"]
     return (
         f'{doc(name.replace("_", " "))}\ntypedef struct GRCAN_PACKED {{\n{body}}} {struct};\n'
@@ -137,33 +135,11 @@ def msg_struct(name, message):
     )
 
 
-def layout(name, message):
-    """The struct's fields, in order. Each is a dict:
-    Decl:    the C declaration
-    Comment: its doc comment, or ''
-    Access:  how to read it, like 'brake_f' or 'cells[3].voltage'. None for padding
-    Signals: (signal name, bit offset in the field) for each signal it holds
-    """
+def layout(name, message):  # the struct's fields in order, as (C declaration, comment)
     cells = cell_count(name, message["Signals"])
     if cells:
-        first = min(int(CELL.fullmatch(n)[1]) for n in message["Signals"])
-        return [
-            {
-                "Decl": f"struct {{\n\t\tuint8_t voltage;\n\t\tuint8_t temperature;\n\t}} cells[{cells}]",
-                "Comment": "",
-                "Access": None,
-                "Signals": [],
-            }
-        ] + [
-            {
-                "Decl": None,
-                "Comment": "",
-                "Access": f"cells[{i}].{member}",
-                "Signals": [(f"Cell_{first + i}_{field}", 0)],
-            }
-            for i in range(cells)
-            for member, field in (("voltage", "Voltage"), ("temperature", "Temp"))
-        ]
+        cell = "struct {\n\t\tuint8_t voltage;\n\t\tuint8_t temperature;\n\t}"
+        return [(f"{cell} cells[{cells}]", "")]
 
     fields, seen, end = [], set(), 0
     groups = units(message["Signals"])
@@ -177,43 +153,29 @@ def layout(name, message):
             if index + 1 < len(groups)
             else message["Length"]
         )
-        same_byte = all(s["StartBit"] // 8 == byte for _, s in unit)
-        if same_byte and size and byte + size <= limit:
-            # one raw field, like bit flags in a byte
-            field = unique(c_name("_".join(n for n, _ in unit)), seen)
-            comment = " ".join(s["Comment"] for _, s in unit if s["Comment"])
-            fields.append(
-                {
-                    "Decl": f"{c_type(bits)} {field}",
-                    "Comment": f"{comment or f'Byte {byte}'} (Byte {byte})",
-                    "Access": field,
-                    "Signals": [(n, s["StartBit"] - byte * 8) for n, s in unit],
-                }
-            )
+        if len(unit) == 1 and size and byte + size <= limit:
+            sig_name, s = unit[0]
+            field = unique(c_name(sig_name), seen)
+            comment = f"{s['Comment'] or f'Byte {byte}'} (Byte {byte})"
+            fields.append((f"{c_type(bits)} {field}", comment))
             end = byte + size
             continue
 
-        # signals that cross into each other's bytes: one bit-field each
+        # signals that share a byte, like flags: one bit-field each
         cursor = byte * 8
         for sig_name, s in unit:
             fields += gap_bits(s["StartBit"] - cursor)
             check(
                 s["Length"] <= 32,
                 name,
-                f"{sig_name} shares a byte with another signal, so it must be 32 bits or less",
+                f"{sig_name} can't be a whole-byte field, so it must be 32 bits or less",
             )
             field = unique(c_name(sig_name), seen)
             first, last = s["StartBit"], s["StartBit"] + s["Length"] - 1
             where = f"Bit {first}" if first == last else f"Bits {first}-{last}"
-            fields.append(
-                {
-                    "Decl": f"unsigned int {field} : {s['Length']}",
-                    "Comment": f"{s['Comment'] or sig_name} ({where})",
-                    "Access": field,
-                    "Signals": [(sig_name, 0)],
-                }
-            )
-            cursor = s["StartBit"] + s["Length"]
+            comment = f"{s['Comment'] or sig_name} ({where})"
+            fields.append((f"unsigned int {field} : {s['Length']}", comment))
+            cursor = last + 1
         fields += gap_bits(-cursor % 8)  # end on a byte
         end = (cursor + 7) // 8
     check(end <= message["Length"], name, "its fields run past the end of the frame")
@@ -238,13 +200,7 @@ def units(signals):  # signals sorted by start, grouped while they share a byte
 
 def gap_bits(bits):  # unnamed bit-fields skip unused bits
     return [
-        {
-            "Decl": f"unsigned int : {min(bits - done, 32)}",
-            "Comment": "",
-            "Access": None,
-            "Signals": [],
-        }
-        for done in range(0, bits, 32)
+        (f"unsigned int : {min(bits - done, 32)}", "") for done in range(0, bits, 32)
     ]
 
 
@@ -286,14 +242,7 @@ def padding(
         decl = f"{c_type(gap * 8)} {field}"
     else:
         decl = f"uint8_t {field}[{gap}]"
-    return [
-        {
-            "Decl": decl,
-            "Comment": f"Reserved (Byte {end})",
-            "Access": None,
-            "Signals": [],
-        }
-    ]
+    return [(decl, f"Reserved (Byte {end})")]
 
 
 def unique(field, seen):  # a repeated name gets _1, _2, ... like the Perl parser did

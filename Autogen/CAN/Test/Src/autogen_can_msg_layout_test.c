@@ -42,7 +42,8 @@ static void test_flags(void)
 	put(frame, 8U, 8U, level);
 	GRCAN_FLAGS_MSG msg;
 	memcpy(&msg, frame, sizeof(frame));
-	assert(msg.flag_a_flag_b == (flag_a | flag_b << 1U) && "Flags in one byte share a field");
+	assert(msg.flag_a == flag_a && "Flags in one byte each get a bit-field");
+	assert(msg.flag_b == flag_b);
 	assert(msg.level == level);
 }
 

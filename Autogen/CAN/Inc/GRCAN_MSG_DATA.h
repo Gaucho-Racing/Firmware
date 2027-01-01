@@ -12,10 +12,23 @@
 
 /** ECU Status 1 */
 typedef struct GRCAN_PACKED {
-	/** ECU State ECU State ECU State ECU State ECU State ECU State (Byte 0) */
-	uint8_t glv_off_glv_on_precharge_engaged_precharge_complete_drive_active_ts_discharge;
-	/** Max inverter forward current (0-12) Max inverter regen current (Byte 1) */
-	uint8_t power_level_regen_level;
+	/** ECU State (Bit 0) */
+	unsigned int glv_off : 1;
+	/** ECU State (Bit 1) */
+	unsigned int glv_on : 1;
+	/** ECU State (Bit 2) */
+	unsigned int precharge_engaged : 1;
+	/** ECU State (Bit 3) */
+	unsigned int precharge_complete : 1;
+	/** ECU State (Bit 4) */
+	unsigned int drive_active : 1;
+	/** ECU State (Bit 5) */
+	unsigned int ts_discharge : 1;
+	unsigned int : 2;
+	/** Max inverter forward current (0-12) (Bits 8-11) */
+	unsigned int power_level : 4;
+	/** Max inverter regen current (Bits 12-15) */
+	unsigned int regen_level : 4;
 	/** Percent charged of the accumulator (Byte 2) */
 	uint8_t accumulator_soc;
 	/** Percent charged of the low voltage battery (Byte 3) */
@@ -31,9 +44,22 @@ _Static_assert(sizeof(GRCAN_ECU_STATUS_1_MSG) == 8, "GRCAN_ECU_STATUS_1_MSG must
 typedef struct GRCAN_PACKED {
 	/** Temperature of the hottest cell of the accumulator (Byte 0) */
 	uint8_t max_cell_temp;
-	/** If the traction control is active or not If the launch control is active or not If the the throttle is blocked or not via BSE/APPS If the the BMS has tripped the SDC or not If the the IMD
-	 * has tripped the SDC or not If the the BSPD has tripped the SDC or not If the boot-only lamp check is in progress or not If the APPS has been detected as implausible (Byte 1) */
-	uint8_t traction_control_launch_control_bse_apps_violation_bms_tripped_imd_tripped_bspd_tripped_lamp_check_apps_implausibility;
+	/** If the traction control is active or not (Bit 8) */
+	unsigned int traction_control : 1;
+	/** If the launch control is active or not (Bit 9) */
+	unsigned int launch_control : 1;
+	/** If the the throttle is blocked or not via BSE/APPS (Bit 10) */
+	unsigned int bse_apps_violation : 1;
+	/** If the the BMS has tripped the SDC or not (Bit 11) */
+	unsigned int bms_tripped : 1;
+	/** If the the IMD has tripped the SDC or not (Bit 12) */
+	unsigned int imd_tripped : 1;
+	/** If the the BSPD has tripped the SDC or not (Bit 13) */
+	unsigned int bspd_tripped : 1;
+	/** If the boot-only lamp check is in progress or not (Bit 14) */
+	unsigned int lamp_check : 1;
+	/** If the APPS has been detected as implausible (Bit 15) */
+	unsigned int apps_implausibility : 1;
 	/** Rotations per minute of the FL wheel (Byte 2) */
 	uint16_t front_left_wheel_rpm;
 	/** Rotations per minute of the FR wheel (Byte 4) */
@@ -79,11 +105,31 @@ typedef struct GRCAN_PACKED {
 	uint8_t min_cell_voltage;
 	/** Hottest cell in accumulator (Byte 4) */
 	uint8_t max_cell_temp;
-	/** Over temp (>60c) Over voltage (>4.2v per cell) Under voltage (<2.5v per cell) Over current (discharge) Under current (charging) 20v GLV too low (<15?) 12v GLV too low (<10?) SDC too low
-	 * (<9?) (Byte 5) */
-	uint8_t over_temp_error_over_voltage_error_under_voltage_error_over_current_error_under_current_error_under_voltage_20v_warning_under_voltage_12v_warning_under_voltage_sdc_warning;
-	/** Precharge timed out 0: Open 1: Closed 0: Open 1: Closed 0: Open 1: Closed (Byte 6) */
-	uint8_t precharge_error_ir_minus_precharge_state_ir_plus_state_software_latch;
+	/** Over temp (>60c) (Bit 40) */
+	unsigned int over_temp_error : 1;
+	/** Over voltage (>4.2v per cell) (Bit 41) */
+	unsigned int over_voltage_error : 1;
+	/** Under voltage (<2.5v per cell) (Bit 42) */
+	unsigned int under_voltage_error : 1;
+	/** Over current (discharge) (Bit 43) */
+	unsigned int over_current_error : 1;
+	/** Under current (charging) (Bit 44) */
+	unsigned int under_current_error : 1;
+	/** 20v GLV too low (<15?) (Bit 45) */
+	unsigned int under_voltage_20v_warning : 1;
+	/** 12v GLV too low (<10?) (Bit 46) */
+	unsigned int under_voltage_12v_warning : 1;
+	/** SDC too low (<9?) (Bit 47) */
+	unsigned int under_voltage_sdc_warning : 1;
+	/** Precharge timed out (Bit 48) */
+	unsigned int precharge_error : 1;
+	/** 0: Open 1: Closed (Bit 49) */
+	unsigned int ir_minus_precharge_state : 1;
+	/** 0: Open 1: Closed (Bit 50) */
+	unsigned int ir_plus_state : 1;
+	/** 0: Open 1: Closed (Bit 51) */
+	unsigned int software_latch : 1;
+	unsigned int : 4;
 } GRCAN_ACU_STATUS_2_MSG;
 _Static_assert(sizeof(GRCAN_ACU_STATUS_2_MSG) == 7, "GRCAN_ACU_STATUS_2_MSG must match its 7-byte frame");
 
@@ -202,9 +248,21 @@ _Static_assert(sizeof(GRCAN_GR_INVERTER_STATUS_2_MSG) == 6, "GRCAN_GR_INVERTER_S
 typedef struct GRCAN_PACKED {
 	/** Temperature of the motor (Byte 0) */
 	uint8_t motor_temperature;
-	/** TS above set max voltage TS below set min voltage Inverter over set max temperature Motor over set max temperature Mosfet or mosfet drive error Encoder communication or calc error CAN
-	 * message error or timeout (Byte 1) */
-	uint8_t over_voltage_fault_under_voltage_fault_inverter_overtemp_fault_motor_overtemp_fault_transistor_fault_encoder_fault_can_fault;
+	/** TS above set max voltage (Bit 8) */
+	unsigned int over_voltage_fault : 1;
+	/** TS below set min voltage (Bit 9) */
+	unsigned int under_voltage_fault : 1;
+	/** Inverter over set max temperature (Bit 10) */
+	unsigned int inverter_overtemp_fault : 1;
+	/** Motor over set max temperature (Bit 11) */
+	unsigned int motor_overtemp_fault : 1;
+	/** Mosfet or mosfet drive error (Bit 12) */
+	unsigned int transistor_fault : 1;
+	/** Encoder communication or calc error (Bit 13) */
+	unsigned int encoder_fault : 1;
+	/** CAN message error or timeout (Bit 14) */
+	unsigned int can_fault : 1;
+	unsigned int : 1;
 } GRCAN_GR_INVERTER_STATUS_3_MSG;
 _Static_assert(sizeof(GRCAN_GR_INVERTER_STATUS_3_MSG) == 2, "GRCAN_GR_INVERTER_STATUS_3_MSG must match its 2-byte frame");
 
@@ -240,12 +298,27 @@ _Static_assert(sizeof(GRCAN_GR_INVERTER_COMMAND_MSG) == 8, "GRCAN_GR_INVERTER_CO
 
 /** Dashpanel Status */
 typedef struct GRCAN_PACKED {
-	/** If the TS Active button was pressed and released quickly If the TS Active button was pressed and released slowly If the RTD button was pressed and released quickly If the RTD button was
-	 * pressed and released slowly If the BMS light is currently illuminated If the IMD light is currently illuminated If the BSPD light is currently illuminated If the traction control switch is
-	 * currently engaged (Byte 0) */
-	uint8_t ts_active_button_pressed_ts_active_button_long_press_rtd_button_pressed_rtd_button_long_press_bms_light_on_imd_light_on_bspd_light_on_traction_control_engaged;
-	/** If the rumble effect for the light bar is active If the brake light is currently illuminated (Byte 1) */
-	uint8_t rumble_active_brake_light_on;
+	/** If the TS Active button was pressed and released quickly (Bit 0) */
+	unsigned int ts_active_button_pressed : 1;
+	/** If the TS Active button was pressed and released slowly (Bit 1) */
+	unsigned int ts_active_button_long_press : 1;
+	/** If the RTD button was pressed and released quickly (Bit 2) */
+	unsigned int rtd_button_pressed : 1;
+	/** If the RTD button was pressed and released slowly (Bit 3) */
+	unsigned int rtd_button_long_press : 1;
+	/** If the BMS light is currently illuminated (Bit 4) */
+	unsigned int bms_light_on : 1;
+	/** If the IMD light is currently illuminated (Bit 5) */
+	unsigned int imd_light_on : 1;
+	/** If the BSPD light is currently illuminated (Bit 6) */
+	unsigned int bspd_light_on : 1;
+	/** If the traction control switch is currently engaged (Bit 7) */
+	unsigned int traction_control_engaged : 1;
+	/** If the rumble effect for the light bar is active (Bit 8) */
+	unsigned int rumble_active : 1;
+	/** If the brake light is currently illuminated (Bit 9) */
+	unsigned int brake_light_on : 1;
+	unsigned int : 6;
 	/** Percentage of the light bar that is green (Byte 2) */
 	uint8_t percent_green;
 	/** Percentage of the light bar that is red (Byte 3) */
@@ -255,8 +328,17 @@ _Static_assert(sizeof(GRCAN_DASHPANEL_STATUS_MSG) == 4, "GRCAN_DASHPANEL_STATUS_
 
 /** Dashpanel Command */
 typedef struct GRCAN_PACKED {
-	/** State of the BMS light State of the IMD light State of the BSPD light State of the brake light indicator If the rumble effect for the light bar is active (Byte 0) */
-	uint8_t bms_light_on_imd_light_on_bspd_light_on_brake_light_on_rumble_active;
+	/** State of the BMS light (Bit 0) */
+	unsigned int bms_light_on : 1;
+	/** State of the IMD light (Bit 1) */
+	unsigned int imd_light_on : 1;
+	/** State of the BSPD light (Bit 2) */
+	unsigned int bspd_light_on : 1;
+	/** State of the brake light indicator (Bit 3) */
+	unsigned int brake_light_on : 1;
+	/** If the rumble effect for the light bar is active (Bit 4) */
+	unsigned int rumble_active : 1;
+	unsigned int : 3;
 	/** Percentage of the light bar that is green (Byte 1) */
 	uint8_t percent_green;
 	/** Percentage of the light bar that is red (Byte 2) */
@@ -384,10 +466,17 @@ _Static_assert(sizeof(GRCAN_INBOARD_DATA_MSG) == 5, "GRCAN_INBOARD_DATA_MSG must
 
 /** Steering Wheel Status */
 typedef struct GRCAN_PACKED {
-	/** If the left regen paddle is held, non-latching If the right regen paddle is held, non-latching If the launch control button is being held down (Byte 0) */
-	uint8_t left_regen_paddle_held_right_regen_paddle_held_launch_control_engaged;
-	/** Setting of the left dial Setting of the right dial (Byte 1) */
-	uint8_t left_dial_setting_right_dial_setting;
+	/** If the left regen paddle is held, non-latching (Bit 0) */
+	unsigned int left_regen_paddle_held : 1;
+	/** If the right regen paddle is held, non-latching (Bit 1) */
+	unsigned int right_regen_paddle_held : 1;
+	/** If the launch control button is being held down (Bit 2) */
+	unsigned int launch_control_engaged : 1;
+	unsigned int : 5;
+	/** Setting of the left dial (Bits 8-11) */
+	unsigned int left_dial_setting : 4;
+	/** Setting of the right dial (Bits 12-15) */
+	unsigned int right_dial_setting : 4;
 } GRCAN_STEERING_WHEEL_STATUS_MSG;
 _Static_assert(sizeof(GRCAN_STEERING_WHEEL_STATUS_MSG) == 2, "GRCAN_STEERING_WHEEL_STATUS_MSG must match its 2-byte frame");
 
@@ -397,18 +486,43 @@ typedef struct GRCAN_PACKED {
 	uint8_t apps_1_percentage;
 	/** Percentage that the pedal is pressed as read by APPS 2 (Byte 1) */
 	uint8_t apps_2_percentage;
-	/** APPS 1 has been sensed as disconnected, an implausibility APPS 2 has been sensed as disconnected, an implausibility Over 10% travel and APPS signals disagree by over 10% (Byte 2) */
-	uint8_t apps_1_disconnected_apps_2_disconnected_apps_signals_differ;
+	/** APPS 1 has been sensed as disconnected, an implausibility (Bit 16) */
+	unsigned int apps_1_disconnected : 1;
+	/** APPS 2 has been sensed as disconnected, an implausibility (Bit 17) */
+	unsigned int apps_2_disconnected : 1;
+	/** Over 10% travel and APPS signals disagree by over 10% (Bit 18) */
+	unsigned int apps_signals_differ : 1;
+	unsigned int : 5;
 } GRCAN_ACCELERATOR_PEDAL_POSITION_MSG;
 _Static_assert(sizeof(GRCAN_ACCELERATOR_PEDAL_POSITION_MSG) == 3, "GRCAN_ACCELERATOR_PEDAL_POSITION_MSG must match its 3-byte frame");
 
 /** GLVPD Command */
 typedef struct GRCAN_PACKED {
-	/** Enable efuse 1 on mcu 1 Enable efuse 2 on mcu 1 Enable efuse 3 on mcu 1 Enable efuse 4 on mcu 1 Enable efuse 5 on mcu 2 Enable efuse 6 on mcu 2 Enable efuse 7 on mcu 2 Enable efuse 8 on
-	 * mcu 2 (Byte 0) */
-	uint8_t enable_efuse_1_enable_efuse_2_enable_efuse_3_enable_efuse_4_enable_efuse_5_enable_efuse_6_enable_efuse_7_enable_efuse_8;
-	/** Enable efuse 9 on mcu 3 Enable efuse 10 on mcu 3 Enable efuse 11 on mcu 3 Enable efuse 12 on mcu 3 (Byte 1) */
-	uint8_t enable_efuse_9_enable_efuse_10_enable_efuse_11_enable_efuse_12;
+	/** Enable efuse 1 on mcu 1 (Bit 0) */
+	unsigned int enable_efuse_1 : 1;
+	/** Enable efuse 2 on mcu 1 (Bit 1) */
+	unsigned int enable_efuse_2 : 1;
+	/** Enable efuse 3 on mcu 1 (Bit 2) */
+	unsigned int enable_efuse_3 : 1;
+	/** Enable efuse 4 on mcu 1 (Bit 3) */
+	unsigned int enable_efuse_4 : 1;
+	/** Enable efuse 5 on mcu 2 (Bit 4) */
+	unsigned int enable_efuse_5 : 1;
+	/** Enable efuse 6 on mcu 2 (Bit 5) */
+	unsigned int enable_efuse_6 : 1;
+	/** Enable efuse 7 on mcu 2 (Bit 6) */
+	unsigned int enable_efuse_7 : 1;
+	/** Enable efuse 8 on mcu 2 (Bit 7) */
+	unsigned int enable_efuse_8 : 1;
+	/** Enable efuse 9 on mcu 3 (Bit 8) */
+	unsigned int enable_efuse_9 : 1;
+	/** Enable efuse 10 on mcu 3 (Bit 9) */
+	unsigned int enable_efuse_10 : 1;
+	/** Enable efuse 11 on mcu 3 (Bit 10) */
+	unsigned int enable_efuse_11 : 1;
+	/** Enable efuse 12 on mcu 3 (Bit 11) */
+	unsigned int enable_efuse_12 : 1;
+	unsigned int : 4;
 } GRCAN_GLVPD_COMMAND_MSG;
 _Static_assert(sizeof(GRCAN_GLVPD_COMMAND_MSG) == 2, "GRCAN_GLVPD_COMMAND_MSG must match its 2-byte frame");
 
@@ -416,8 +530,10 @@ _Static_assert(sizeof(GRCAN_GLVPD_COMMAND_MSG) == 2, "GRCAN_GLVPD_COMMAND_MSG mu
 typedef struct GRCAN_PACKED {
 	/** Index of the audio file on the SD card to begin playing (Byte 0) */
 	uint8_t file_index;
-	/** Length of time to play the audio file, 0 for until it ends Whether or not to play at maximum volume, true for quieter (Byte 1) */
-	uint8_t duration_debug;
+	/** Length of time to play the audio file, 0 for until it ends (Bits 8-14) */
+	unsigned int duration : 7;
+	/** Whether or not to play at maximum volume, true for quieter (Bit 15) */
+	unsigned int debug : 1;
 } GRCAN_RTD_SPEAKER_COMMAND_MSG;
 _Static_assert(sizeof(GRCAN_RTD_SPEAKER_COMMAND_MSG) == 2, "GRCAN_RTD_SPEAKER_COMMAND_MSG must match its 2-byte frame");
 
@@ -425,15 +541,19 @@ _Static_assert(sizeof(GRCAN_RTD_SPEAKER_COMMAND_MSG) == 2, "GRCAN_RTD_SPEAKER_CO
 typedef struct GRCAN_PACKED {
 	/** Index of the currenty playing audio file, 0 for not playing (Byte 0) */
 	uint8_t file_index;
-	/** Length of time to play the audio file, 0 for longer Last requested audio file not found, unable to play (Byte 1) */
-	uint8_t duration_not_found;
+	/** Length of time to play the audio file, 0 for longer (Bits 8-14) */
+	unsigned int duration : 7;
+	/** Last requested audio file not found, unable to play (Bit 15) */
+	unsigned int not_found : 1;
 } GRCAN_RTD_SPEAKER_STATUS_MSG;
 _Static_assert(sizeof(GRCAN_RTD_SPEAKER_STATUS_MSG) == 2, "GRCAN_RTD_SPEAKER_STATUS_MSG must match its 2-byte frame");
 
 /** Radio */
 typedef struct GRCAN_PACKED {
-	/** 1: transmit, 0: don't When to time out an active transmission. 0 is the default timeout (Byte 0) */
-	uint8_t transmit_transmit_timeout;
+	/** 1: transmit, 0: don't (Bit 0) */
+	unsigned int transmit : 1;
+	/** When to time out an active transmission. 0 is the default timeout (Bits 1-7) */
+	unsigned int transmit_timeout : 7;
 } GRCAN_RADIO_MSG;
 _Static_assert(sizeof(GRCAN_RADIO_MSG) == 1, "GRCAN_RADIO_MSG must match its 1-byte frame");
 
@@ -585,10 +705,22 @@ typedef struct GRCAN_PACKED {
 	uint16_t z_gyroscope;
 	/** Absolute value of the calculated wheel speed (Byte 12) */
 	uint16_t wheel_speed;
-	/** X acceleration measurement has been saturated Y acceleration measurement has been saturated Z acceleration measurement has been saturated X roll rate measurement has been saturated Y roll
-	 * rate measurement has been saturated Z roll rate measurement has been saturated The IMU rejected the configuration (other data sketchy) The IMU reported a fatal internal error (drop IMU
-	 * data) (Byte 14) */
-	uint8_t x_acceleration_saturated_y_acceleration_saturated_z_acceleration_saturated_x_gyroscope_saturated_y_gyroscope_saturated_z_gyroscope_saturated_bmi_configuration_error_bmi_fatal_error;
+	/** X acceleration measurement has been saturated (Bit 112) */
+	unsigned int x_acceleration_saturated : 1;
+	/** Y acceleration measurement has been saturated (Bit 113) */
+	unsigned int y_acceleration_saturated : 1;
+	/** Z acceleration measurement has been saturated (Bit 114) */
+	unsigned int z_acceleration_saturated : 1;
+	/** X roll rate measurement has been saturated (Bit 115) */
+	unsigned int x_gyroscope_saturated : 1;
+	/** Y roll rate measurement has been saturated (Bit 116) */
+	unsigned int y_gyroscope_saturated : 1;
+	/** Z roll rate measurement has been saturated (Bit 117) */
+	unsigned int z_gyroscope_saturated : 1;
+	/** The IMU rejected the configuration (other data sketchy) (Bit 118) */
+	unsigned int bmi_configuration_error : 1;
+	/** The IMU reported a fatal internal error (drop IMU data) (Bit 119) */
+	unsigned int bmi_fatal_error : 1;
 	/** Reserved (Byte 15) */
 	uint8_t reserved;
 } GRCAN_OUTBOARD_DATA_MSG;
