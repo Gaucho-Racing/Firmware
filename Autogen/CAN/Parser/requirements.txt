@@ -1,1 +1,1 @@
-cantools==45.1.2
+cantools==46.0.0
