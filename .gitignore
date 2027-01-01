@@ -98,3 +98,6 @@ EWARM
 */CMakePresets.json
 */*/CMakePresets.json
 Lib/Vendor/FetchContent
+
+# Python
+__pycache__/
