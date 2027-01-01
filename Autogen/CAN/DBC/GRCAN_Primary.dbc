@@ -32,9 +32,10 @@ NS_ :
 
 BS_:
 
-BU_: ACU DGPS DTI_Inv Dash_Panel Debugger ECU EM Fan_Ctrl_1 Fan_Ctrl_2 Fan_Ctrl_3 GR_Inv HV_DC_DC LV_DC_DC TCM ALL
+BU_: ACU ALL Central_Node DTI_Inv Dash_Panel Debugger ECU Fan_Ctrl_0 Fan_Ctrl_1 Fan_Ctrl_2 GLVPD_1 GLVPD_2 GLVPD_3 GR_Inv PSC RTD_Speaker Radio Steering_Wheel TCM
 
-BO_ 2150629377 ACU_Debug_2_0_to_Debugger: 8 ACU
+
+BO_ 2149580801 ECU_Debug_2_0B_to_Debugger: 8 ECU
  SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
  SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
  SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
@@ -44,35 +45,7 @@ BO_ 2150629377 ACU_Debug_2_0_to_Debugger: 8 ACU
  SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
  SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2150629889 ACU_Ping_to_Debugger: 4 ACU
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  Debugger
-
-BO_ 2150629890 ACU_Ping_to_ECU: 4 ACU
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ECU
-
-BO_ 2150631170 ACU_ACU_Status_1_to_ECU: 8 ACU
- SG_ Accumulator_Voltage : 0|16@1+ (0.01,0) [0|655.35] "Volts"  ECU
- SG_ TS_Voltage : 16|16@1+ (0.1,0) [0|655.35] "Volts"  ECU
- SG_ Accumulator_Current : 32|16@1- (0.01,0) [-327.68|327.67] "Amps"  ECU
- SG_ Accumulator_SOC : 48|8@1+ (0.39215686274509803,0) [0|100] "%"  ECU
- SG_ GLV_SOC : 56|8@1+ (0.39215686274509803,0) [0|100] "%"  ECU
-
-BO_ 2150631426 ACU_ACU_Status_2_to_ECU: 7 ACU
- SG_ _20v_Voltage : 0|8@1+ (0.1,0) [0|25.5] "Volts"  ECU
- SG_ _12v_Voltage : 8|8@1+ (0.1,0) [0|25.5] "Volts"  ECU
- SG_ SDC_Voltage : 16|8@1+ (0.1,0) [0|25.5] "Volts"  ECU
- SG_ Min_Cell_Voltage : 24|8@1+ (0.01,2) [2|4.55] "Volts"  ECU
- SG_ Max_Cell_Temp : 32|8@1+ (0.25,0) [0|63.75] "Celsius"  ECU
- SG_ status_flags : 40|8@1+ (1,0) [0|0] ""  ECU
- SG_ precharge_latch_flags : 48|8@1+ (1,0) [0|0] ""  ECU
-
-BO_ 2150631682 ACU_ACU_Status_3_to_ECU: 8 ACU
- SG_ HV_Input_Voltage : 0|16@1+ (0.01,0) [0|655.35] "Volts"  ECU
- SG_ HV_Output_Voltage : 16|16@1+ (0.01,0) [0|655.35] "Volts"  ECU
- SG_ HV_Input_Current : 32|16@1+ (0.001,0) [0|65.535] "Amps"  ECU
- SG_ HV_Output_Current : 48|16@1+ (0.001,0) [0|65.535] "Amps"  ECU
-
-BO_ 2152726529 Dash_Panel_Debug_2_0_to_Debugger: 8 Dash_Panel
+BO_ 2150629377 ACU_Debug_2_0B_to_Debugger: 8 ACU
  SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
  SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
  SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
@@ -82,119 +55,437 @@ BO_ 2152726529 Dash_Panel_Debug_2_0_to_Debugger: 8 Dash_Panel
  SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
  SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2152727041 Dash_Panel_Ping_to_Debugger: 4 Dash_Panel
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  Debugger
+BO_ 2151677953 PSC_Debug_2_0B_to_Debugger: 8 PSC
+ SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2152727042 Dash_Panel_Ping_to_ECU: 4 Dash_Panel
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ECU
+BO_ 2152726529 Dash_Panel_Debug_2_0B_to_Debugge: 8 Dash_Panel
+ SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2152733186 Dash_Panel_Status_to_ECU: 2 Dash_Panel
- SG_ button_flags : 0|8@1+ (1,0) [0|0] ""  ECU
- SG_ led_flags : 8|8@1+ (1,0) [0|0] ""  ECU
+BO_ 2153775105 Steering_Wheel_Debug_2_0B_to_Deb: 8 Steering_Wheel
+ SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2148532226 Debugger_2_0_to_ECU: 8 Debugger
- SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  ECU
- SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  ECU
- SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  ECU
- SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  ECU
- SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  ECU
- SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  ECU
- SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  ECU
- SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  ECU
+BO_ 2154823681 GR_Inv_Debug_2_0B_to_Debugger: 8 GR_Inv
+ SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2148532738 Debugger_Ping_to_ECU: 4 Debugger
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ECU
+BO_ 2164260865 GLVPD_1_Debug_2_0B_to_Debugger: 8 GLVPD_1
+ SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2148532227 Debugger_2_0_to_ACU: 8 Debugger
- SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  ACU
- SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  ACU
- SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  ACU
- SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  ACU
- SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  ACU
- SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  ACU
- SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  ACU
- SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  ACU
+BO_ 2165309441 GLVPD_2_Debug_2_0B_to_Debugger: 8 GLVPD_2
+ SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2148532739 Debugger_Ping_to_ACU: 4 Debugger
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ACU
+BO_ 2166358017 GLVPD_3_Debug_2_0B_to_Debugger: 8 GLVPD_3
+ SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2148532228 Debugger_2_0_to_TCM: 8 Debugger
- SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  TCM
- SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  TCM
- SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  TCM
- SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  TCM
- SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  TCM
- SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  TCM
- SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  TCM
- SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  TCM
+BO_ 2172649473 RTD_Speaker_Debug_2_0B_to_Debugg: 8 RTD_Speaker
+ SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2148532740 Debugger_Ping_to_TCM: 4 Debugger
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  TCM
+BO_ 2173698049 Radio_Debug_2_0B_to_Debugger: 8 Radio
+ SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2148532229 Debugger_2_0_to_Dash_Panel: 8 Debugger
- SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Dash_Panel
- SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Dash_Panel
- SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Dash_Panel
- SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Dash_Panel
- SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Dash_Panel
- SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Dash_Panel
- SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Dash_Panel
- SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Dash_Panel
+BO_ 2177892353 Fan_Ctrl_0_Debug_2_0B_to_Debugge: 8 Fan_Ctrl_0
+ SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2148532741 Debugger_Ping_to_Dash_Panel: 4 Debugger
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  Dash_Panel
+BO_ 2178940929 Fan_Ctrl_1_Debug_2_0B_to_Debugge: 8 Fan_Ctrl_1
+ SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2148532232 Debugger_2_0_to_GR_Inv: 8 Debugger
- SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  GR_Inv
- SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  GR_Inv
- SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  GR_Inv
- SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  GR_Inv
- SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  GR_Inv
- SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  GR_Inv
- SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  GR_Inv
- SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  GR_Inv
+BO_ 2179989505 Fan_Ctrl_2_Debug_2_0B_to_Debugge: 8 Fan_Ctrl_2
+ SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2148532744 Debugger_Ping_to_GR_Inv: 4 Debugger
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  GR_Inv
+BO_ 2197815297 TCM_Debug_2_0B_to_Debugger: 8 TCM
+ SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
+ SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2148532237 Debugger_2_0_to_Fan_Ctrl_1: 8 Debugger
- SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Fan_Ctrl_1
- SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Fan_Ctrl_1
- SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Fan_Ctrl_1
- SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Fan_Ctrl_1
- SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Fan_Ctrl_1
- SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Fan_Ctrl_1
- SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Fan_Ctrl_1
- SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Fan_Ctrl_1
+BO_ 2149581313 ECU_Heartbeat_to_Debugger: 0 ECU
 
-BO_ 2148532749 Debugger_Ping_to_Fan_Ctrl_1: 4 Debugger
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  Fan_Ctrl_1
+BO_ 2150629889 ACU_Heartbeat_to_Debugger: 0 ACU
 
-BO_ 2148532238 Debugger_2_0_to_Fan_Ctrl_2: 8 Debugger
- SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Fan_Ctrl_2
- SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Fan_Ctrl_2
- SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Fan_Ctrl_2
- SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Fan_Ctrl_2
- SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Fan_Ctrl_2
- SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Fan_Ctrl_2
- SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Fan_Ctrl_2
- SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Fan_Ctrl_2
+BO_ 2151678465 PSC_Heartbeat_to_Debugger: 0 PSC
 
-BO_ 2148532750 Debugger_Ping_to_Fan_Ctrl_2: 4 Debugger
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  Fan_Ctrl_2
+BO_ 2152727041 Dash_Panel_Heartbeat_to_Debugger: 0 Dash_Panel
 
-BO_ 2148532239 Debugger_2_0_to_Fan_Ctrl_3: 8 Debugger
- SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Fan_Ctrl_3
- SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Fan_Ctrl_3
- SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Fan_Ctrl_3
- SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Fan_Ctrl_3
- SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Fan_Ctrl_3
- SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Fan_Ctrl_3
- SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Fan_Ctrl_3
- SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Fan_Ctrl_3
+BO_ 2153775617 Steering_Wheel_Heartbeat_to_Debu: 0 Steering_Wheel
 
-BO_ 2148532751 Debugger_Ping_to_Fan_Ctrl_3: 4 Debugger
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  Fan_Ctrl_3
+BO_ 2154824193 GR_Inv_Heartbeat_to_Debugger: 0 GR_Inv
+
+BO_ 2164261377 GLVPD_1_Heartbeat_to_Debugger: 0 GLVPD_1
+
+BO_ 2165309953 GLVPD_2_Heartbeat_to_Debugger: 0 GLVPD_2
+
+BO_ 2166358529 GLVPD_3_Heartbeat_to_Debugger: 0 GLVPD_3
+
+BO_ 2172649985 RTD_Speaker_Heartbeat_to_Debugge: 0 RTD_Speaker
+
+BO_ 2173698561 Radio_Heartbeat_to_Debugger: 0 Radio
+
+BO_ 2177892865 Fan_Ctrl_0_Heartbeat_to_Debugger: 0 Fan_Ctrl_0
+
+BO_ 2178941441 Fan_Ctrl_1_Heartbeat_to_Debugger: 0 Fan_Ctrl_1
+
+BO_ 2179990017 Fan_Ctrl_2_Heartbeat_to_Debugger: 0 Fan_Ctrl_2
+
+BO_ 2197815809 TCM_Heartbeat_to_Debugger: 0 TCM
+
+BO_ 2149581823 ECU_Status_1_to_ALL: 8 ECU
+ SG_ GLV_Off : 0|1@1+ (1,0) [0|1] ""  ALL
+ SG_ GLV_On : 1|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Precharge_Engaged : 2|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Precharge_Complete : 3|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Drive_Active : 4|1@1+ (1,0) [0|1] ""  ALL
+ SG_ TS_Discharge : 5|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Power_Level : 8|4@1+ (25,50) [50|350] "Amps"  ALL
+ SG_ Regen_Level : 12|4@1+ (15,0) [0|120] "Amps"  ALL
+ SG_ Accumulator_SoC : 16|8@1+ (0.39215686274509803,0) [0|100] "%"  ALL
+ SG_ GLV_SoC : 24|8@1+ (0.39215686274509803,0) [0|100] "%"  ALL
+ SG_ Vehicle_Speed : 32|16@1+ (0.01,0) [0|655.35] "MPH"  ALL
+ SG_ TS_Voltage : 48|16@1+ (0.01,0) [0|655.35] "Volts"  ALL
+
+BO_ 2149582079 ECU_Status_2_to_ALL: 8 ECU
+ SG_ Max_Cell_Temp : 0|8@1+ (0.25,0) [0|63.75] "Celsius"  ALL
+ SG_ Traction_Control : 8|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Launch_Control : 9|1@1+ (1,0) [0|1] ""  ALL
+ SG_ BSE_APPS_Violation : 10|1@1+ (1,0) [0|1] ""  ALL
+ SG_ BMS_tripped : 11|1@1+ (1,0) [0|1] ""  ALL
+ SG_ IMD_tripped : 12|1@1+ (1,0) [0|1] ""  ALL
+ SG_ BSPD_tripped : 13|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Lamp_Check : 14|1@1+ (1,0) [0|1] ""  ALL
+ SG_ APPS_Implausibility : 15|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Front_left_wheel_RPM : 16|16@1+ (0.1,-3276.8) [-3276.8|3276.7] "RPM"  ALL
+ SG_ Front_right_wheel_RPM : 32|16@1+ (0.1,-3276.8) [-3276.8|3276.7] "RPM"  ALL
+ SG_ Rear_left_wheel_RPM : 48|16@1+ (0.1,-3276.8) [-3276.8|3276.7] "RPM"  ALL
+
+BO_ 2149582335 ECU_Status_3_to_ALL: 4 ECU
+ SG_ Rear_right_wheel_RPM : 0|16@1+ (0.1,-3276.8) [-3276.8|3276.7] "RPM"  ALL
+ SG_ Inverter_RPM : 16|16@1+ (0.1,-3276.8) [-3276.8|3276.7] "RPM"  ALL
+
+BO_ 2150631423 ACU_Status_1_to_ALL: 8 ACU
+ SG_ Accumulator_Voltage : 0|16@1+ (0.01,0) [0|655.35] "Volts"  ALL
+ SG_ TS_Voltage : 16|16@1+ (0.01,0) [0|655.35] "Volts"  ALL
+ SG_ Accumulator_Current : 32|16@1- (0.01,0) [-327.68|327.67] "Amps"  ALL
+ SG_ Accumulator_SOC : 48|8@1+ (0.39215686274509803,0) [0|100] "%"  ALL
+ SG_ GLV_SOC : 56|8@1+ (0.39215686274509803,0) [0|100] "%"  ALL
+
+BO_ 2150631679 ACU_Status_2_to_ALL: 7 ACU
+ SG_ _20v_Voltage : 0|8@1+ (0.1,0) [0|25.5] "Volts"  ALL
+ SG_ _12v_Voltage : 8|8@1+ (0.1,0) [0|25.5] "Volts"  ALL
+ SG_ SDC_Voltage : 16|8@1+ (0.1,0) [0|25.5] "Volts"  ALL
+ SG_ Min_Cell_Voltage : 24|8@1+ (0.01,2) [2|4.55] "Volts"  ALL
+ SG_ Max_Cell_Temp : 32|8@1+ (0.25,0) [0|63.75] "Celsius"  ALL
+ SG_ Over_Temp_Error : 40|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Over_Voltage_Error : 41|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Under_Voltage_Error : 42|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Over_Current_Error : 43|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Under_Current_Error : 44|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Under_Voltage_20v_Warning : 45|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Under_Voltage_12v_Warning : 46|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Under_Voltage_SDC_Warning : 47|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Precharge_Error : 48|1@1+ (1,0) [0|1] ""  ALL
+ SG_ IR_Minus_Precharge_State : 49|1@1+ (1,0) [0|1] ""  ALL
+ SG_ IR_Plus_State : 50|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Software_Latch : 51|1@1+ (1,0) [0|1] ""  ALL
+
+BO_ 2150631935 ACU_Status_3_to_ALL: 8 ACU
+ SG_ HV_Input_Voltage : 0|16@1+ (0.01,0) [0|655.35] "Volts"  ALL
+ SG_ HV_Output_Voltage : 16|16@1+ (0.01,0) [0|655.35] "Volts"  ALL
+ SG_ HV_Input_Current : 32|16@1+ (0.001,0) [0|65.535] "Amps"  ALL
+ SG_ HV_Output_Current : 48|16@1+ (0.001,0) [0|65.535] "Amps"  ALL
+
+BO_ 2149583363 ECU_ACU_Precharge_to_ACU: 1 ECU
+ SG_ Set_TS_Active : 0|1@1+ (1,0) [0|1] ""  ACU
+
+BO_ 2149583619 ECU_ACU_Config_Charge_Parameters: 4 ECU
+ SG_ Charge_Voltage : 0|16@1+ (0.01,0) [0|655.35] "Volts"  ACU
+ SG_ Charge_Current : 16|16@1+ (0.01,0) [0|655.35] "Amps"  ACU
+
+BO_ 2149583875 ECU_ACU_Config_Operation_Paramet: 2 ECU
+ SG_ Minimum_Cell_Voltage : 0|8@1+ (0.01,2) [2|4.55] "Volts"  ACU
+ SG_ Max_Cell_Temperature : 8|8@1+ (0.25,0) [0|63.75] "Celsius"  ACU
+
+BO_ 2154828799 GR_Inv_GR_Inverter_Status_1_to_A: 6 GR_Inv
+ SG_ AC_current : 0|16@1+ (0.01,-327.68) [-327.68|327.67] "Amps"  ALL
+ SG_ DC_current : 16|16@1+ (0.01,0) [0|655.35] "Amps"  ALL
+ SG_ Motor_RPM : 32|16@1+ (1,-32768) [-32768|32767] "RPM"  ALL
+
+BO_ 2154829055 GR_Inv_GR_Inverter_Status_2_to_A: 6 GR_Inv
+ SG_ U_temperature : 0|8@1+ (1,-40) [-40|215] "Celsius"  ALL
+ SG_ V_temperature : 16|8@1+ (1,-40) [-40|215] "Celsius"  ALL
+ SG_ W_temperature : 32|8@1+ (1,-40) [-40|215] "Celsius"  ALL
+
+BO_ 2154829311 GR_Inv_GR_Inverter_Status_3_to_A: 2 GR_Inv
+ SG_ Motor_temperature : 0|8@1+ (1,-40) [-40|215] "Celsius"  ALL
+ SG_ Over_voltage_fault : 8|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Under_voltage_fault : 9|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Inverter_overtemp_fault : 10|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Motor_overtemp_fault : 11|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Transistor_fault : 12|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Encoder_fault : 13|1@1+ (1,0) [0|1] ""  ALL
+ SG_ CAN_fault : 14|1@1+ (1,0) [0|1] ""  ALL
+
+BO_ 2149586439 ECU_GR_Inverter_Config_to_GR_Inv: 8 ECU
+ SG_ Max_AC_current : 0|16@1+ (0.01,-327.68) [-327.68|327.67] "Amps"  GR_Inv
+ SG_ Max_DC_current : 16|16@1+ (0.01,-327.68) [-327.68|327.67] "Amps"  GR_Inv
+ SG_ Absolute_max_RPM_limit : 32|16@1+ (1,-32768) [-32768|32767] "RPM"  GR_Inv
+ SG_ Motor_direction : 48|1@1+ (1,0) [0|1] ""  GR_Inv
+
+BO_ 2149586695 ECU_GR_Inverter_Command_to_GR_In: 8 ECU
+ SG_ Set_AC_current : 0|16@1+ (0.01,-327.68) [-327.68|327.67] "Amps"  GR_Inv
+ SG_ Set_DC_current : 16|16@1+ (0.01,-327.68) [-327.68|327.67] "Amps"  GR_Inv
+ SG_ RPM_limit : 32|16@1+ (1,-32768) [-32768|32767] "RPM"  GR_Inv
+ SG_ Field_weakening : 48|8@1+ (0.1,0) [0|25.5] "Amps"  GR_Inv
+ SG_ Enable : 56|1@1+ (1,0) [0|1] ""  GR_Inv
+
+BO_ 2152733186 Dash_Panel_Dashpanel_Status_to_E: 4 Dash_Panel
+ SG_ TS_Active_button_pressed : 0|1@1+ (1,0) [0|1] ""  ECU
+ SG_ TS_Active_button_long_press : 1|1@1+ (1,0) [0|1] ""  ECU
+ SG_ RTD_button_pressed : 2|1@1+ (1,0) [0|1] ""  ECU
+ SG_ RTD_button_long_press : 3|1@1+ (1,0) [0|1] ""  ECU
+ SG_ BMS_light_on : 4|1@1+ (1,0) [0|1] ""  ECU
+ SG_ IMD_light_on : 5|1@1+ (1,0) [0|1] ""  ECU
+ SG_ BSPD_light_on : 6|1@1+ (1,0) [0|1] ""  ECU
+ SG_ Traction_control_engaged : 7|1@1+ (1,0) [0|1] ""  ECU
+ SG_ Rumble_active : 8|1@1+ (1,0) [0|1] ""  ECU
+ SG_ Brake_light_on : 9|1@1+ (1,0) [0|1] ""  ECU
+ SG_ Percent_green : 16|8@1+ (0.39215686274509803,0) [0|100] "%"  ECU
+ SG_ Percent_red : 24|8@1+ (0.39215686274509803,0) [0|100] "%"  ECU
+
+BO_ 2149587717 ECU_Dashpanel_Command_to_Dash_Pa: 3 ECU
+ SG_ BMS_light_on : 0|1@1+ (1,0) [0|1] ""  Dash_Panel
+ SG_ IMD_light_on : 1|1@1+ (1,0) [0|1] ""  Dash_Panel
+ SG_ BSPD_light_on : 2|1@1+ (1,0) [0|1] ""  Dash_Panel
+ SG_ Brake_light_on : 3|1@1+ (1,0) [0|1] ""  Dash_Panel
+ SG_ Rumble_active : 4|1@1+ (1,0) [0|1] ""  Dash_Panel
+ SG_ Percent_green : 8|8@1+ (0.39215686274509803,0) [0|100] "%"  Dash_Panel
+ SG_ Percent_red : 16|8@1+ (0.39215686274509803,0) [0|100] "%"  Dash_Panel
+
+BO_ 2183147775 Central_Node_Velocity_to_ALL: 6 Central_Node
+ SG_ U_velocity : 0|16@1- (0.01,0) [-327.68|327.67] "m/s"  ALL
+ SG_ V_velocity : 16|16@1- (0.01,0) [-327.68|327.67] "m/s"  ALL
+ SG_ W_velocity : 32|16@1- (0.01,0) [-327.68|327.67] "m/s"  ALL
+
+BO_ 2183148031 Central_Node_Latitude_to_ALL: 8 Central_Node
+ SG_ Latitude : 0|64@1+ (1,0) [-90|90] "deg"  ALL
+
+BO_ 2183148287 Central_Node_Longitude_to_ALL: 8 Central_Node
+ SG_ Longitude : 0|64@1+ (1,0) [-180|180] "deg"  ALL
+
+BO_ 2183148543 Central_Node_Altitude_to_ALL: 8 Central_Node
+ SG_ Altitude : 0|32@1+ (1,0) [0|0] "m"  ALL
+ SG_ Satellites_used : 32|8@1+ (1,0) [0|255] ""  ALL
+ SG_ Fix_type : 40|5@1+ (1,0) [0|31] ""  ALL
+ SG_ GNSS_status_flags : 45|19@1+ (1,0) [0|524287] ""  ALL
+
+BO_ 2183148799 Central_Node_IMU_X_to_ALL: 8 Central_Node
+ SG_ X_angular_rate : 0|16@1- (0.001,0) [-32.768|32.767] "rad/s"  ALL
+ SG_ X_acceleration : 16|16@1- (0.01,0) [-327.68|327.67] "m/s^2"  ALL
+ SG_ IMU_status : 32|32@1+ (1,0) [0|4294967295] ""  ALL
+
+BO_ 2183149055 Central_Node_IMU_Y_to_ALL: 8 Central_Node
+ SG_ Y_angular_rate : 0|16@1- (0.001,0) [-32.768|32.767] "rad/s"  ALL
+ SG_ Y_acceleration : 16|16@1- (0.01,0) [-327.68|327.67] "m/s^2"  ALL
+ SG_ IMU_status : 32|32@1+ (1,0) [0|4294967295] ""  ALL
+
+BO_ 2183149311 Central_Node_IMU_Z_to_ALL: 8 Central_Node
+ SG_ Z_angular_rate : 0|16@1- (0.001,0) [-32.768|32.767] "rad/s"  ALL
+ SG_ Z_acceleration : 16|16@1- (0.01,0) [-327.68|327.67] "m/s^2"  ALL
+ SG_ IMU_status : 32|32@1+ (1,0) [0|4294967295] ""  ALL
+
+BO_ 2153799426 Steering_Wheel_Status_to_ECU: 2 Steering_Wheel
+ SG_ Left_regen_paddle_held : 0|1@1+ (1,0) [0|1] ""  ECU
+ SG_ Right_regen_paddle_held : 1|1@1+ (1,0) [0|1] ""  ECU
+ SG_ Launch_control_engaged : 2|1@1+ (1,0) [0|1] ""  ECU
+ SG_ Left_dial_setting : 8|4@1+ (1,0) [0|11] ""  ECU
+ SG_ Right_dial_setting : 12|4@1+ (1,0) [0|11] ""  ECU
+
+BO_ 2151702530 PSC_Accelerator_Pedal_Position_t: 3 PSC
+ SG_ APPS_1_Percentage : 0|8@1+ (0.39215686274509803,0) [0|100] "%"  ECU
+ SG_ APPS_2_Percentage : 8|8@1+ (0.39215686274509803,0) [0|100] "%"  ECU
+ SG_ APPS_1_Disconnected : 16|1@1+ (1,0) [0|1] ""  ECU
+ SG_ APPS_2_Disconnected : 17|1@1+ (1,0) [0|1] ""  ECU
+ SG_ APPS_Signals_Differ : 18|1@1+ (1,0) [0|1] ""  ECU
+
+BO_ 2149605887 ECU_GLVPD_Command_to_ALL: 2 ECU
+ SG_ Enable_efuse_1 : 0|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Enable_efuse_2 : 1|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Enable_efuse_3 : 2|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Enable_efuse_4 : 3|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Enable_efuse_5 : 4|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Enable_efuse_6 : 5|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Enable_efuse_7 : 6|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Enable_efuse_8 : 7|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Enable_efuse_9 : 8|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Enable_efuse_10 : 9|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Enable_efuse_11 : 10|1@1+ (1,0) [0|1] ""  ALL
+ SG_ Enable_efuse_12 : 11|1@1+ (1,0) [0|1] ""  ALL
+
+BO_ 2149605912 ECU_RTD_Speaker_Command_to_RTD_S: 2 ECU
+ SG_ File_index : 0|8@1+ (1,0) [0|255] ""  RTD_Speaker
+ SG_ Duration : 8|7@1+ (0.1,0) [0|12.7] "sec"  RTD_Speaker
+ SG_ Debug : 15|1@1+ (1,0) [0|1] ""  RTD_Speaker
+
+BO_ 2172674818 RTD_Speaker_Status_to_ECU: 2 RTD_Speaker
+ SG_ File_index : 0|8@1+ (1,0) [0|255] ""  ECU
+ SG_ Duration : 8|7@1+ (0.1,-0.1) [-0.1|12.6] "sec"  ECU
+ SG_ Not_found : 15|1@1+ (1,0) [0|1] ""  ECU
+
+BO_ 2153800729 Steering_Wheel_Radio_to_Radio: 1 Steering_Wheel
+ SG_ Transmit : 0|1@1+ (1,0) [0|1] ""  Radio
+ SG_ Transmit_Timeout : 1|7@1+ (0.01,0) [0|1.27] "sec"  Radio
+
+BO_ 2165335298 GLVPD_2_GLVPD_Input_Status_to_EC: 3 GLVPD_2
+ SG_ Input_current : 0|16@1- (0.001,0) [-32.768|32.767] "Amps"  ECU
+ SG_ Input_voltage : 16|8@1+ (0.064,12) [12|28.32] "Volts"  ECU
+
+BO_ 2164286977 GLVPD_1_GLVPD_Rail_Status_1_to_D: 8 GLVPD_1
+ SG_ Current_draw_1 : 0|12@1+ (0.003,0) [0|12.285] "Amps"  Debugger
+ SG_ Supply_good_1 : 12|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_1_faulted : 13|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_1_enabled : 14|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Current_draw_2 : 16|12@1+ (0.003,0) [0|12.285] "Amps"  Debugger
+ SG_ Supply_good_2 : 28|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_2_faulted : 29|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_2_enabled : 30|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Current_draw_3 : 32|12@1+ (0.003,0) [0|12.285] "Amps"  Debugger
+ SG_ Supply_good_3 : 44|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_3_faulted : 45|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_3_enabled : 46|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Current_draw_4 : 48|12@1+ (0.003,0) [0|12.285] "Amps"  Debugger
+ SG_ Supply_good_4 : 60|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_4_faulted : 61|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_4_enabled : 62|1@1+ (1,0) [0|1] ""  Debugger
+
+BO_ 2165335809 GLVPD_2_GLVPD_Rail_Status_2_to_D: 8 GLVPD_2
+ SG_ Current_draw_5 : 0|12@1+ (0.003,0) [0|12.285] "Amps"  Debugger
+ SG_ Supply_good_5 : 12|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_5_faulted : 13|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_5_enabled : 14|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Current_draw_6 : 16|12@1+ (0.003,0) [0|12.285] "Amps"  Debugger
+ SG_ Supply_good_6 : 28|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_6_faulted : 29|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_6_enabled : 30|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Current_draw_7 : 32|12@1+ (0.003,0) [0|12.285] "Amps"  Debugger
+ SG_ Supply_good_7 : 44|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_7_faulted : 45|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_7_enabled : 46|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Current_draw_8 : 48|12@1+ (0.003,0) [0|12.285] "Amps"  Debugger
+ SG_ Supply_good_8 : 60|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_8_faulted : 61|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_8_enabled : 62|1@1+ (1,0) [0|1] ""  Debugger
+
+BO_ 2166384641 GLVPD_3_GLVPD_Rail_Status_3_to_D: 8 GLVPD_3
+ SG_ Current_draw_9 : 0|12@1+ (0.003,0) [0|12.285] "Amps"  Debugger
+ SG_ Supply_good_9 : 12|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_9_faulted : 13|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_9_enabled : 14|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Current_draw_10 : 16|12@1+ (0.003,0) [0|12.285] "Amps"  Debugger
+ SG_ Supply_good_10 : 28|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_10_faulted : 29|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_10_enabled : 30|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Current_draw_11 : 32|12@1+ (0.003,0) [0|12.285] "Amps"  Debugger
+ SG_ Supply_good_11 : 44|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_11_faulted : 45|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_11_enabled : 46|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Current_draw_12 : 48|12@1+ (0.003,0) [0|12.285] "Amps"  Debugger
+ SG_ Supply_good_12 : 60|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_12_faulted : 61|1@1+ (1,0) [0|1] ""  Debugger
+ SG_ Efuse_12_enabled : 62|1@1+ (1,0) [0|1] ""  Debugger
+
+BO_ 2183162879 Central_Node_INS_Status_to_ALL: 8 Central_Node
+ SG_ INS_status : 0|32@1+ (1,0) [0|4294967295] ""  ALL
+ SG_ Hardware_status : 32|32@1+ (1,0) [0|4294967295] ""  ALL
+
+BO_ 2183163135 Central_Node_Orientation_to_ALL: 6 Central_Node
+ SG_ Roll : 0|16@1- (0.0001,0) [-3.2768|3.2767] "rad"  ALL
+ SG_ Pitch : 16|16@1- (0.0001,0) [-3.2768|3.2767] "rad"  ALL
+ SG_ Yaw : 32|16@1- (0.0001,0) [-3.2768|3.2767] "rad"  ALL
 
 BO_ 2147491862 DTI_Inv_DTI_Data_1_to_ECU: 8 DTI_Inv
  SG_ ERPM : 0|32@1+ (1,0) [0|0] ""  ECU
@@ -239,32 +530,6 @@ BO_ 2147492886 DTI_Inv_DTI_Data_5_to_ECU: 8 DTI_Inv
  SG_ Power_limit : 42|1@1+ (1,0) [0|0] ""  ECU
  SG_ CAN_Version : 56|8@1+ (1,0) [0|0] ""  ECU
 
-BO_ 2191528450 HV_DC_DC_Status_to_ECU: 7 HV_DC_DC
- SG_ Input_Voltage : 0|16@1+ (0.001,0) [0|65.535] "V"  ECU
- SG_ Output_Voltage : 16|16@1+ (0.001,0) [0|65.535] "V"  ECU
- SG_ Input_Current : 32|8@1+ (0.1,0) [0|25.5] "A"  ECU
- SG_ Output_Current : 40|8@1+ (0.1,0) [0|25.5] "A"  ECU
- SG_ DC_DC_Temp : 48|8@1+ (1,0) [0|255] "C"  ECU
-
-BO_ 2191524354 HV_DC_DC_Ping_to_ECU: 4 HV_DC_DC
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ECU
-
-BO_ 2191524353 HV_DC_DC_Ping_to_Debugger: 4 HV_DC_DC
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  Debugger
-
-BO_ 2190479874 LV_DC_DC_Status_to_ECU: 7 LV_DC_DC
- SG_ Input_Voltage : 0|16@1+ (0.001,0) [0|65.535] "V"  ECU
- SG_ Output_Voltage : 16|16@1+ (0.001,0) [0|65.535] "V"  ECU
- SG_ Input_Current : 32|8@1+ (0.1,0) [0|25.5] "A"  ECU
- SG_ Output_Current : 40|8@1+ (0.1,0) [0|25.5] "A"  ECU
- SG_ DC_DC_Temp : 48|8@1+ (1,0) [0|255] "C"  ECU
-
-BO_ 2190475778 LV_DC_DC_Ping_to_ECU: 4 LV_DC_DC
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ECU
-
-BO_ 2190475777 LV_DC_DC_Ping_to_Debugger: 4 LV_DC_DC
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  Debugger
-
 BO_ 278 ECU_DTI_Control_1_to_DTI_Inv: 2 ECU
  SG_ Target_AC_Current : 0|16@1+ (1,0) [0|0] ""  DTI_Inv
 
@@ -304,243 +569,240 @@ BO_ 2147486486 ECU_DTI_Control_11_to_DTI_Inv: 2 ECU
 BO_ 2147486742 ECU_DTI_Control_12_to_DTI_Inv: 1 ECU
  SG_ Drive_Enable : 0|8@1+ (1,0) [0|0] ""  DTI_Inv
 
-BO_ 2149580801 ECU_Debug_2_0_to_Debugger: 8 ECU
- SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
 
-BO_ 2149581313 ECU_Ping_to_Debugger: 4 ECU
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  Debugger
 
-BO_ 2149583363 ECU_ACU_Precharge_to_ACU: 1 ECU
- SG_ Set_TS_Active : 0|1@1+ (1,0) [0|0] "Bool"  ACU
-
-BO_ 2149583619 ECU_ACU_Config_Chg_Params_to_ACU: 4 ECU
- SG_ Chg_Voltage : 0|16@1+ (0.1,0) [0|6553.5] "Volts"  ACU
- SG_ Chg_Current : 16|16@1+ (0.1,0) [0|6553.5] "Amps"  ACU
-
-BO_ 2149583875 ECU_ACU_Config_Op_Params_to_ACU: 2 ECU
- SG_ Minimium_Cell_Voltage : 0|8@1+ (0.01,2) [2|4.55] "Volts"  ACU
- SG_ Max_Cell_Temp : 8|8@1+ (0.25,0) [0|63.75] "Celsius"  ACU
-
-BO_ 2149586440 ECU_Inv_Config_to_GR_Inv: 7 ECU
- SG_ Max_AC_Current : 0|16@1+ (0.01,-327.68) [-327.68|327.67] "Amps"  GR_Inv
- SG_ Max_DC_Current : 16|16@1+ (0.01,-327.68) [-327.68|327.67] "Amps"  GR_Inv
- SG_ Absolute_Max_RPM_Limit : 32|16@1+ (1,-32768) [-32768|32767] "RPM"  GR_Inv
- SG_ Motor_direction : 48|1@1+ (1,0) [0|0] "Enable"  GR_Inv
-
-BO_ 2149586696 ECU_Inv_Cmd_to_GR_Inv: 8 ECU
- SG_ Set_AC_Current : 0|16@1+ (0.01,-327.68) [-327.68|327.67] "Amps"  GR_Inv
- SG_ Set_DC_Current : 16|16@1+ (0.01,-327.68) [-327.68|327.67] "Amps"  GR_Inv
- SG_ RPM_Limit : 32|16@1+ (1,-32768) [-32768|32767] "RPM"  GR_Inv
- SG_ Field_weakening : 48|8@1+ (0.1,0) [0|25.5] "Amps"  GR_Inv
- SG_ Drive_enable : 56|1@1+ (1,0) [0|0] "Enable"  GR_Inv
-
-BO_ 2149587213 ECU_Fan_Cmd_to_Fan_Ctrl_1: 1 ECU
- SG_ Fan_Cmd : 0|8@1+ (1,0) [0|255] "%"  Fan_Ctrl_1
-
-BO_ 2149587214 ECU_Fan_Cmd_to_Fan_Ctrl_2: 1 ECU
- SG_ Fan_Cmd : 0|8@1+ (1,0) [0|255] "%"  Fan_Ctrl_2
-
-BO_ 2149587215 ECU_Fan_Cmd_to_Fan_Ctrl_3: 1 ECU
- SG_ Fan_Cmd : 0|8@1+ (1,0) [0|255] "%"  Fan_Ctrl_3
-
-BO_ 2149587717 ECU_Dash_Config_to_Dash_Panel: 1 ECU
- SG_ led_latch_flags : 0|8@1+ (1,0) [0|0] ""  Dash_Panel
-
-BO_ 2149602053 ECU_RTD_Light_Ctrl_to_Dash_Panel: 3 ECU
- SG_ Red : 0|8@1+ (1,0) [0|0] "Intensity"  Dash_Panel
- SG_ Green : 8|8@1+ (1,0) [0|0] "Intensity"  Dash_Panel
- SG_ Blue : 16|8@1+ (1,0) [0|0] "Intensity"  Dash_Panel
-
-BO_ 2149581568 ECU_ECU_Status_1_to_ALL: 8 ECU
- SG_ ECU_State : 0|8@1+ (1,0) [0|0] ""  ALL
- SG_ Ping_Group_1 : 8|8@1+ (1,0) [0|0] ""  ALL
- SG_ Ping_Group_2 : 16|8@1+ (1,0) [0|0] ""  ALL
- SG_ Ping_Group_3 : 24|8@1+ (1,0) [0|0] ""  ALL
- SG_ Forward_AC_I_Code : 32|4@1+ (1,0) [0|0] ""  ALL
- SG_ Regen_AC_I_Code : 36|4@1+ (1,0) [0|0] ""  ALL
- SG_ Max_Cell_Temp : 40|8@1+ (0.25,0) [0|63.75] "Celsius"  ALL
- SG_ Accumulator_State_of_Chg : 48|8@1+ (0.39215686274509803,0) [0|100] "%"  ALL
- SG_ GLV_State_of_Chg : 56|8@1+ (0.39215686274509803,0) [0|100] "%"  ALL
-
-BO_ 2149581824 ECU_ECU_Status_2_to_ALL: 8 ECU
- SG_ Tractive_System_Voltage : 0|16@1+ (0.01,0) [0|655.35] "Volts"  ALL
- SG_ Vehicle_Speed : 16|16@1+ (0.01,0) [0|655.35] "MPH"  ALL
- SG_ FL_Wheel_RPM : 32|16@1+ (0.1,-3276.8) [-3276.8|3276.7] "RPM"  ALL
- SG_ FR_Wheel_RPM : 48|16@1+ (0.1,-3276.8) [-3276.8|3276.7] "RPM"  ALL
-
-BO_ 2149582080 ECU_ECU_Status_3_to_ALL: 5 ECU
- SG_ RL_Wheel_RPM : 0|16@1+ (0.1,-3276.8) [-3276.8|3276.7] "RPM"  ALL
- SG_ RR_Wheel_RPM : 16|16@1+ (0.1,-3276.8) [-3276.8|3276.7] "RPM"  ALL
- SG_ Relay_States : 32|8@1+ (1,0) [0|0] ""  ALL
-
-BO_ 2149581312 ECU_Ping_to_ALL: 4 ECU
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ALL
-
-BO_ 2149585449 ECU_DC_DC_Status_to_LV_DC_DC: 7 ECU
- SG_ Input_Voltage : 0|16@1+ (0.001,0) [0|65.535] "V"  LV_DC_DC
- SG_ Output_Voltage : 16|16@1+ (0.001,0) [0|65.535] "V"  LV_DC_DC
- SG_ Input_Current : 32|8@1+ (0.1,0) [0|25.5] "A"  LV_DC_DC
- SG_ Output_Current : 40|8@1+ (0.1,0) [0|25.5] "A"  LV_DC_DC
- SG_ DC_DC_Temp : 48|8@1+ (1,0) [0|255] "C"  LV_DC_DC
-
-BO_ 2149585450 ECU_DC_DC_Status_to_HV_DC_DC: 7 ECU
- SG_ Input_Voltage : 0|16@1+ (0.001,0) [0|65.535] "V"  HV_DC_DC
- SG_ Output_Voltage : 16|16@1+ (0.001,0) [0|65.535] "V"  HV_DC_DC
- SG_ Input_Current : 32|8@1+ (0.1,0) [0|25.5] "A"  HV_DC_DC
- SG_ Output_Current : 40|8@1+ (0.1,0) [0|25.5] "A"  HV_DC_DC
- SG_ DC_DC_Temp : 48|8@1+ (1,0) [0|255] "C"  HV_DC_DC
-
-BO_ 2161115137 Fan_Ctrl_1_Debug_2_0_to_Debugger: 8 Fan_Ctrl_1
- SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
-
-BO_ 2161115649 Fan_Ctrl_1_Ping_to_Debugger: 4 Fan_Ctrl_1
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  Debugger
-
-BO_ 2161115650 Fan_Ctrl_1_Ping_to_ECU: 4 Fan_Ctrl_1
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ECU
-
-BO_ 2161121282 Fan_Ctrl_1_Fan_Status_to_ECU: 4 Fan_Ctrl_1
- SG_ Fan_Speed : 0|16@1+ (1,0) [0|65535] "RPM"  ECU
- SG_ Input_Voltage : 16|8@1+ (0.1,0) [0|25.5] "Volts"  ECU
- SG_ Input_Current : 24|8@1+ (0.1,0) [0|25.5] "Amps"  ECU
-
-BO_ 2162163713 Fan_Ctrl_2_Debug_2_0_to_Debugger: 8 Fan_Ctrl_2
- SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
-
-BO_ 2162164225 Fan_Ctrl_2_Ping_to_Debugger: 4 Fan_Ctrl_2
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  Debugger
-
-BO_ 2162164226 Fan_Ctrl_2_Ping_to_ECU: 4 Fan_Ctrl_2
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ECU
-
-BO_ 2162169858 Fan_Ctrl_2_Fan_Status_to_ECU: 4 Fan_Ctrl_2
- SG_ Fan_Speed : 0|16@1+ (1,0) [0|65535] "RPM"  ECU
- SG_ Input_Voltage : 16|8@1+ (0.1,0) [0|25.5] "Volts"  ECU
- SG_ Input_Current : 24|8@1+ (0.1,0) [0|25.5] "Amps"  ECU
-
-BO_ 2163212289 Fan_Ctrl_3_Debug_2_0_to_Debugger: 8 Fan_Ctrl_3
- SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
-
-BO_ 2163212801 Fan_Ctrl_3_Ping_to_Debugger: 4 Fan_Ctrl_3
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  Debugger
-
-BO_ 2163212802 Fan_Ctrl_3_Ping_to_ECU: 4 Fan_Ctrl_3
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ECU
-
-BO_ 2163218434 Fan_Ctrl_3_Fan_Status_to_ECU: 4 Fan_Ctrl_3
- SG_ Fan_Speed : 0|16@1+ (1,0) [0|65535] "RPM"  ECU
- SG_ Input_Voltage : 16|8@1+ (0.1,0) [0|25.5] "Volts"  ECU
- SG_ Input_Current : 24|8@1+ (0.1,0) [0|25.5] "Amps"  ECU
-
-BO_ 2155872257 GR_Inv_Debug_2_0_to_Debugger: 8 GR_Inv
- SG_ Debug_0 : 0|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_1 : 8|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_2 : 16|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_3 : 24|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_4 : 32|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_5 : 40|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_6 : 48|8@1+ (1,0) [0|0] ""  Debugger
- SG_ Debug_7 : 56|8@1+ (1,0) [0|0] ""  Debugger
-
-BO_ 2155872769 GR_Inv_Ping_to_Debugger: 4 GR_Inv
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  Debugger
-
-BO_ 2155872770 GR_Inv_Ping_to_ECU: 4 GR_Inv
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ECU
-
-BO_ 2155877122 GR_Inv_Inv_Status_1_to_ECU: 6 GR_Inv
- SG_ AC_current : 0|16@1+ (0.01,-327.68) [-327.68|327.67] "Amps"  ECU
- SG_ DC_current : 16|16@1+ (0.01,0) [0|655.35] "Amps"  ECU
- SG_ Motor_RPM : 32|16@1+ (1,-32768) [-32768|32767] "RPM"  ECU
-
-BO_ 2155877378 GR_Inv_Inv_Status_2_to_ECU: 6 GR_Inv
- SG_ U_MOSFET_Temp : 0|16@1+ (1,-40) [-40|215] "Celsius"  ECU
- SG_ V_MOSFET_Temp : 16|16@1+ (1,-40) [-40|215] "Celsius"  ECU
- SG_ W_MOSFET_Temp : 32|16@1+ (1,-40) [-40|215] "Celsius"  ECU
-
-BO_ 2155877634 GR_Inv_Inv_Status_3_to_ECU: 3 GR_Inv
- SG_ Motor_Temp : 0|8@1+ (1,-40) [-40|215] "Celsius"  ECU
- SG_ fault_bits : 8|8@1+ (1,0) [0|0] ""  ECU
-
-BO_ 2151678465 TCM_Ping_to_Debugger: 4 TCM
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  Debugger
-
-BO_ 2151678466 TCM_Ping_to_ECU: 4 TCM
- SG_ Timestamp : 0|32@1+ (1,0) [0|4294967295] "ms"  ECU
-
-CM_ BO_ 2150629377 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ BO_ 2152726529 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ BO_ 2148532226 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ BO_ 2148532227 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ BO_ 2148532228 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ BO_ 2148532229 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ BO_ 2148532232 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ BO_ 2148532237 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ BO_ 2148532238 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ BO_ 2148532239 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ BO_ 2149580801 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ BO_ 2161115137 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ BO_ 2162163713 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ BO_ 2163212289 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ BO_ 2155872257 "Essentially a print statement up to 8 bytes long that whichever targeted can parse";
-CM_ SG_ 2150629889 Timestamp "Time in millis";
-CM_ SG_ 2150629890 Timestamp "Time in millis";
-CM_ SG_ 2150631170 Accumulator_Voltage "All cell voltages added up";
-CM_ SG_ 2150631170 TS_Voltage "Output terminal voltage of accumulator";
-CM_ SG_ 2150631170 Accumulator_Current "Current output of accumulator";
-CM_ SG_ 2150631170 Accumulator_SOC "Accumulator state of Chg (Based on lowest cell)";
-CM_ SG_ 2150631170 GLV_SOC "GLV state of Chg";
-CM_ SG_ 2150631426 _20v_Voltage "20v GLV voltage";
-CM_ SG_ 2150631426 _12v_Voltage "12v supply voltage";
-CM_ SG_ 2150631426 SDC_Voltage "Voltage before ACU Latch";
-CM_ SG_ 2150631426 Min_Cell_Voltage "Lowest cell voltage in accumulator";
-CM_ SG_ 2150631426 Max_Cell_Temp "Hottest cell in accumulator";
-CM_ SG_ 2150631426 status_flags "[Byte 5 / Bits 40-47] 40: Over Temp (>60C) 41: Over Voltage (>4.2V/cell) 42: Under Volt (<2.5V/cell) 43: Over Current (Discharge) 44: Under Current (Chg) 45: 20V GLV Warning 46: 12V Supply Warning 47: SDC Warning";
-CM_ SG_ 2150631426 precharge_latch_flags "[Byte 6 / Bits 48-55] 55: Precharge Timeout 54: IR- / Precharge State (0:Open, 1:Closed) 53: IR+ State (0:Open, 1:Closed) 52: Software Latch (0:Open, 1:Closed) 48-51: Reserved";
-CM_ SG_ 2150631682 HV_Input_Voltage "600v input voltage";
-CM_ SG_ 2150631682 HV_Output_Voltage "20v output voltage";
-CM_ SG_ 2150631682 HV_Input_Current "600v input current";
-CM_ SG_ 2150631682 HV_Output_Current "20v output current";
-CM_ SG_ 2152727041 Timestamp "Time in millis";
-CM_ SG_ 2152727042 Timestamp "Time in millis";
-CM_ SG_ 2152733186 button_flags "[Byte 0 / Bits 0-7] 0-3: Reserved 4: RTD Off 5: TS Off 6: RTD On 7: TS On";
-CM_ SG_ 2152733186 led_flags "[Byte 1 / Bits 8-15] 0-5: Reserved 6: IMD 7: BMS";
-CM_ SG_ 2148532738 Timestamp "Time in millis";
-CM_ SG_ 2148532739 Timestamp "Time in millis";
-CM_ SG_ 2148532740 Timestamp "Time in millis";
-CM_ SG_ 2148532741 Timestamp "Time in millis";
-CM_ SG_ 2148532744 Timestamp "Time in millis";
-CM_ SG_ 2148532749 Timestamp "Time in millis";
-CM_ SG_ 2148532750 Timestamp "Time in millis";
-CM_ SG_ 2148532751 Timestamp "Time in millis";
+CM_ BO_ 2149580801 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2150629377 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2151677953 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2152726529 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2153775105 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2154823681 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2164260865 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2165309441 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2166358017 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2172649473 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2173698049 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2177892353 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2178940929 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2179989505 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2197815297 "Arbitrary non-null terminated string of length 0-7";
+CM_ BO_ 2149581313 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ BO_ 2150629889 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ BO_ 2151678465 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ BO_ 2152727041 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ BO_ 2153775617 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ BO_ 2154824193 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ BO_ 2164261377 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ BO_ 2165309953 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ BO_ 2166358529 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ BO_ 2172649985 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ BO_ 2173698561 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ BO_ 2177892865 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ BO_ 2178941441 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ BO_ 2179990017 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ BO_ 2197815809 "Empty msg sent by nodes that do not regularly send msgs";
+CM_ SG_ 2149581823 GLV_Off "ECU State";
+CM_ SG_ 2149581823 GLV_On "ECU State";
+CM_ SG_ 2149581823 Precharge_Engaged "ECU State";
+CM_ SG_ 2149581823 Precharge_Complete "ECU State";
+CM_ SG_ 2149581823 Drive_Active "ECU State";
+CM_ SG_ 2149581823 TS_Discharge "ECU State";
+CM_ SG_ 2149581823 Power_Level "Max inverter forward current (0-12)";
+CM_ SG_ 2149581823 Regen_Level "Max inverter regen current";
+CM_ SG_ 2149581823 Accumulator_SoC "Percent charged of the accumulator";
+CM_ SG_ 2149581823 GLV_SoC "Percent charged of the low voltage battery";
+CM_ SG_ 2149581823 Vehicle_Speed "Absolute value of speed";
+CM_ SG_ 2149581823 TS_Voltage "Output terminal voltage of accumulator";
+CM_ SG_ 2149582079 Max_Cell_Temp "Temperature of the hottest cell of the accumulator";
+CM_ SG_ 2149582079 Traction_Control "If the traction control is active or not";
+CM_ SG_ 2149582079 Launch_Control "If the launch control is active or not";
+CM_ SG_ 2149582079 BSE_APPS_Violation "If the the throttle is blocked or not via BSE/APPS";
+CM_ SG_ 2149582079 BMS_tripped "If the the BMS has tripped the SDC or not";
+CM_ SG_ 2149582079 IMD_tripped "If the the IMD has tripped the SDC or not";
+CM_ SG_ 2149582079 BSPD_tripped "If the the BSPD has tripped the SDC or not";
+CM_ SG_ 2149582079 Lamp_Check "If the boot-only lamp check is in progress or not";
+CM_ SG_ 2149582079 APPS_Implausibility "If the APPS has been detected as implausible";
+CM_ SG_ 2149582079 Front_left_wheel_RPM "Rotations per minute of the FL wheel";
+CM_ SG_ 2149582079 Front_right_wheel_RPM "Rotations per minute of the FR wheel";
+CM_ SG_ 2149582079 Rear_left_wheel_RPM "Rotations per minute of the RL wheel";
+CM_ SG_ 2149582335 Rear_right_wheel_RPM "Rotations per minute of the RR wheel";
+CM_ SG_ 2149582335 Inverter_RPM "Rotations per minute of the wheel as reported by eRPM";
+CM_ SG_ 2150631423 Accumulator_Voltage "All cell voltages added up";
+CM_ SG_ 2150631423 TS_Voltage "Output terminal voltage of accumulator";
+CM_ SG_ 2150631423 Accumulator_Current "Current output of accumulator";
+CM_ SG_ 2150631423 Accumulator_SOC "Accumulator state of charge (Based on lowest cell)";
+CM_ SG_ 2150631423 GLV_SOC "GLV state of charge";
+CM_ SG_ 2150631679 _20v_Voltage "20v GLV voltage";
+CM_ SG_ 2150631679 _12v_Voltage "12v supply voltage";
+CM_ SG_ 2150631679 SDC_Voltage "Voltage before ACU latch";
+CM_ SG_ 2150631679 Min_Cell_Voltage "Lowest cell voltage in accumulator";
+CM_ SG_ 2150631679 Max_Cell_Temp "Hottest cell in accumulator";
+CM_ SG_ 2150631679 Over_Temp_Error "Over temp (>60c)";
+CM_ SG_ 2150631679 Over_Voltage_Error "Over voltage (>4.2v per cell)";
+CM_ SG_ 2150631679 Under_Voltage_Error "Under voltage (<2.5v per cell)";
+CM_ SG_ 2150631679 Over_Current_Error "Over current (discharge)";
+CM_ SG_ 2150631679 Under_Current_Error "Under current (charging)";
+CM_ SG_ 2150631679 Under_Voltage_20v_Warning "20v GLV too low (<15?)";
+CM_ SG_ 2150631679 Under_Voltage_12v_Warning "12v GLV too low (<10?)";
+CM_ SG_ 2150631679 Under_Voltage_SDC_Warning "SDC too low (<9?)";
+CM_ SG_ 2150631679 Precharge_Error "Precharge timed out";
+CM_ SG_ 2150631679 IR_Minus_Precharge_State "0: Open 1: Closed";
+CM_ SG_ 2150631679 IR_Plus_State "0: Open 1: Closed";
+CM_ SG_ 2150631679 Software_Latch "0: Open 1: Closed";
+CM_ SG_ 2150631935 HV_Input_Voltage "600v Input Voltage";
+CM_ SG_ 2150631935 HV_Output_Voltage "20v Output Voltage";
+CM_ SG_ 2150631935 HV_Input_Current "600v Input Current";
+CM_ SG_ 2150631935 HV_Output_Current "20v Output Current";
+CM_ SG_ 2149583363 Set_TS_Active "0: shutdown, 1: go TS active/precharge";
+CM_ SG_ 2149583619 Charge_Voltage "Sets the target charging voltage";
+CM_ SG_ 2149583619 Charge_Current "Sets the target charging current";
+CM_ SG_ 2149583875 Minimum_Cell_Voltage "Sets the threshold for minimum cell voltage before shutdown";
+CM_ SG_ 2149583875 Max_Cell_Temperature "Sets the threshold for Max Cell Temperature before Shutdown";
+CM_ SG_ 2154828799 AC_current "AC current of the inverter output";
+CM_ SG_ 2154828799 DC_current "DC current of the inverter input";
+CM_ SG_ 2154828799 Motor_RPM "Output motor eRPM";
+CM_ SG_ 2154829055 U_temperature "Temperature of the U mosfet";
+CM_ SG_ 2154829055 V_temperature "Temperature of the V mosfet";
+CM_ SG_ 2154829055 W_temperature "Temperature of the W mosfet";
+CM_ SG_ 2154829311 Motor_temperature "Temperature of the motor";
+CM_ SG_ 2154829311 Over_voltage_fault "TS above set max voltage";
+CM_ SG_ 2154829311 Under_voltage_fault "TS below set min voltage";
+CM_ SG_ 2154829311 Inverter_overtemp_fault "Inverter over set max temperature";
+CM_ SG_ 2154829311 Motor_overtemp_fault "Motor over set max temperature";
+CM_ SG_ 2154829311 Transistor_fault "Mosfet or mosfet drive error";
+CM_ SG_ 2154829311 Encoder_fault "Encoder communication or calc error";
+CM_ SG_ 2154829311 CAN_fault "CAN message error or timeout";
+CM_ SG_ 2149586439 Max_AC_current "Max AC current of the inverter output";
+CM_ SG_ 2149586439 Max_DC_current "Max DC current of the inverter output";
+CM_ SG_ 2149586439 Absolute_max_RPM_limit "0 is no limit, otherwise limited at the limit";
+CM_ SG_ 2149586439 Motor_direction "If the motor is inverted";
+CM_ SG_ 2149586695 Set_AC_current "Commanded AC current";
+CM_ SG_ 2149586695 Set_DC_current "Commanded DC current";
+CM_ SG_ 2149586695 RPM_limit "0 is no limit, otherwise limited at the limit";
+CM_ SG_ 2149586695 Field_weakening "Field weakening strength";
+CM_ SG_ 2149586695 Enable "Write this to 1 every 100ms to enable inverter";
+CM_ SG_ 2152733186 TS_Active_button_pressed "If the TS Active button was pressed and released quickly";
+CM_ SG_ 2152733186 TS_Active_button_long_press "If the TS Active button was pressed and released slowly";
+CM_ SG_ 2152733186 RTD_button_pressed "If the RTD button was pressed and released quickly";
+CM_ SG_ 2152733186 RTD_button_long_press "If the RTD button was pressed and released slowly";
+CM_ SG_ 2152733186 BMS_light_on "If the BMS light is currently illuminated";
+CM_ SG_ 2152733186 IMD_light_on "If the IMD light is currently illuminated";
+CM_ SG_ 2152733186 BSPD_light_on "If the BSPD light is currently illuminated";
+CM_ SG_ 2152733186 Traction_control_engaged "If the traction control switch is currently engaged";
+CM_ SG_ 2152733186 Rumble_active "If the rumble effect for the light bar is active";
+CM_ SG_ 2152733186 Brake_light_on "If the brake light is currently illuminated";
+CM_ SG_ 2152733186 Percent_green "Percentage of the light bar that is green";
+CM_ SG_ 2152733186 Percent_red "Percentage of the light bar that is red";
+CM_ SG_ 2149587717 BMS_light_on "State of the BMS light";
+CM_ SG_ 2149587717 IMD_light_on "State of the IMD light";
+CM_ SG_ 2149587717 BSPD_light_on "State of the BSPD light";
+CM_ SG_ 2149587717 Brake_light_on "State of the brake light indicator";
+CM_ SG_ 2149587717 Rumble_active "If the rumble effect for the light bar is active";
+CM_ SG_ 2149587717 Percent_green "Percentage of the light bar that is green";
+CM_ SG_ 2149587717 Percent_red "Percentage of the light bar that is red";
+CM_ SG_ 2183147775 U_velocity "Body frame forward velocity";
+CM_ SG_ 2183147775 V_velocity "Body frame right velocity";
+CM_ SG_ 2183147775 W_velocity "Body frame down velocity";
+CM_ SG_ 2183148031 Latitude "WGS84 latitude";
+CM_ SG_ 2183148287 Longitude "WGS84 longitude";
+CM_ SG_ 2183148543 Altitude "WGS84 height above ellipsoid";
+CM_ SG_ 2183148543 Satellites_used "Number of satellites used in the GNSS 1 solution";
+CM_ SG_ 2183148543 Fix_type "GNSS 1 fix type, see eGnssStatus (3: 3D, 12: RTK fix)";
+CM_ SG_ 2183148543 GNSS_status_flags "GNSS 1 status flags, see eGnssStatus";
+CM_ SG_ 2183148799 X_angular_rate "X axis angular rate, IMU frame";
+CM_ SG_ 2183148799 X_acceleration "X axis acceleration, IMU frame";
+CM_ SG_ 2183148799 IMU_status "IMU status flags, see eImuStatus";
+CM_ SG_ 2183149055 Y_angular_rate "Y axis angular rate, IMU frame";
+CM_ SG_ 2183149055 Y_acceleration "Y axis acceleration, IMU frame";
+CM_ SG_ 2183149055 IMU_status "IMU status flags, see eImuStatus";
+CM_ SG_ 2183149311 Z_angular_rate "Z axis angular rate, IMU frame";
+CM_ SG_ 2183149311 Z_acceleration "Z axis acceleration, IMU frame";
+CM_ SG_ 2183149311 IMU_status "IMU status flags, see eImuStatus";
+CM_ SG_ 2153799426 Left_regen_paddle_held "If the left regen paddle is held, non-latching";
+CM_ SG_ 2153799426 Right_regen_paddle_held "If the right regen paddle is held, non-latching";
+CM_ SG_ 2153799426 Launch_control_engaged "If the launch control button is being held down";
+CM_ SG_ 2153799426 Left_dial_setting "Setting of the left dial";
+CM_ SG_ 2153799426 Right_dial_setting "Setting of the right dial";
+CM_ SG_ 2151702530 APPS_1_Percentage "Percentage that the pedal is pressed as read by APPS 1";
+CM_ SG_ 2151702530 APPS_2_Percentage "Percentage that the pedal is pressed as read by APPS 2";
+CM_ SG_ 2151702530 APPS_1_Disconnected "APPS 1 has been sensed as disconnected, an implausibility";
+CM_ SG_ 2151702530 APPS_2_Disconnected "APPS 2 has been sensed as disconnected, an implausibility";
+CM_ SG_ 2151702530 APPS_Signals_Differ "Over 10% travel and APPS signals disagree by over 10%";
+CM_ SG_ 2149605887 Enable_efuse_1 "Enable efuse 1 on mcu 1";
+CM_ SG_ 2149605887 Enable_efuse_2 "Enable efuse 2 on mcu 1";
+CM_ SG_ 2149605887 Enable_efuse_3 "Enable efuse 3 on mcu 1";
+CM_ SG_ 2149605887 Enable_efuse_4 "Enable efuse 4 on mcu 1";
+CM_ SG_ 2149605887 Enable_efuse_5 "Enable efuse 5 on mcu 2";
+CM_ SG_ 2149605887 Enable_efuse_6 "Enable efuse 6 on mcu 2";
+CM_ SG_ 2149605887 Enable_efuse_7 "Enable efuse 7 on mcu 2";
+CM_ SG_ 2149605887 Enable_efuse_8 "Enable efuse 8 on mcu 2";
+CM_ SG_ 2149605887 Enable_efuse_9 "Enable efuse 9 on mcu 3";
+CM_ SG_ 2149605887 Enable_efuse_10 "Enable efuse 10 on mcu 3";
+CM_ SG_ 2149605887 Enable_efuse_11 "Enable efuse 11 on mcu 3";
+CM_ SG_ 2149605887 Enable_efuse_12 "Enable efuse 12 on mcu 3";
+CM_ SG_ 2149605912 File_index "Index of the audio file on the SD card to begin playing";
+CM_ SG_ 2149605912 Duration "Length of time to play the audio file, 0 for until it ends";
+CM_ SG_ 2149605912 Debug "Whether or not to play at maximum volume, true for quieter";
+CM_ SG_ 2172674818 File_index "Index of the currenty playing audio file, 0 for not playing";
+CM_ SG_ 2172674818 Duration "Length of time to play the audio file, 0 for longer";
+CM_ SG_ 2172674818 Not_found "Last requested audio file not found, unable to play";
+CM_ SG_ 2153800729 Transmit "1: transmit, 0: don't";
+CM_ SG_ 2153800729 Transmit_Timeout "When to time out an active transmission. 0 is the default timeout";
+CM_ SG_ 2165335298 Input_current "Input current from the GLV battery on mcu 2";
+CM_ SG_ 2165335298 Input_voltage "Input voltage from the GLV battery on mcu 2";
+CM_ SG_ 2164286977 Current_draw_1 "Current draw through efuse 1 on mcu 1";
+CM_ SG_ 2164286977 Supply_good_1 "If the supply is good on efuse 1 on mcu 1";
+CM_ SG_ 2164286977 Efuse_1_faulted "If their is a fault on the efuse 1 on mcu 1";
+CM_ SG_ 2164286977 Efuse_1_enabled "If efuse 1 on mcu 1 is enabled";
+CM_ SG_ 2164286977 Current_draw_2 "Current draw through efuse 2 on mcu 1";
+CM_ SG_ 2164286977 Supply_good_2 "If the supply is good on efuse 2 on mcu 1";
+CM_ SG_ 2164286977 Efuse_2_faulted "If their is a fault on efuse 2 on mcu 1";
+CM_ SG_ 2164286977 Efuse_2_enabled "If efuse 2 on mcu 1 is enabled";
+CM_ SG_ 2164286977 Current_draw_3 "Current draw through efuse 3 on mcu 1";
+CM_ SG_ 2164286977 Supply_good_3 "If the supply is good on efuse 3 on mcu 1";
+CM_ SG_ 2164286977 Efuse_3_faulted "If their is a fault on efuse 3 on mcu 1";
+CM_ SG_ 2164286977 Efuse_3_enabled "If efuse 3 on mcu 1 is enabled";
+CM_ SG_ 2164286977 Current_draw_4 "Current draw through efuse 4 on mcu 1";
+CM_ SG_ 2164286977 Supply_good_4 "If the supply is good on efuse 4 on mcu 1";
+CM_ SG_ 2164286977 Efuse_4_faulted "If their is a fault on efuse 4 on mcu 1";
+CM_ SG_ 2164286977 Efuse_4_enabled "If efuse 4 on mcu 1 is enabled";
+CM_ SG_ 2165335809 Current_draw_5 "Current draw through efuse 5 on mcu 2";
+CM_ SG_ 2165335809 Supply_good_5 "If the supply is good on efuse 5 on mcu 2";
+CM_ SG_ 2165335809 Efuse_5_faulted "If their is a fault on the efuse 5 on mcu 2";
+CM_ SG_ 2165335809 Efuse_5_enabled "If efuse 5 on mcu 2 is enabled";
+CM_ SG_ 2165335809 Current_draw_6 "Current draw through efuse 6 on mcu 2";
+CM_ SG_ 2165335809 Supply_good_6 "If the supply is good on efuse 6 on mcu 2";
+CM_ SG_ 2165335809 Efuse_6_faulted "If their is a fault on efuse 6 on mcu 2";
+CM_ SG_ 2165335809 Efuse_6_enabled "If efuse 6 on mcu 2 is enabled";
+CM_ SG_ 2165335809 Current_draw_7 "Current draw through efuse 7 on mcu 2";
+CM_ SG_ 2165335809 Supply_good_7 "If the supply is good on efuse 7 on mcu 2";
+CM_ SG_ 2165335809 Efuse_7_faulted "If their is a fault on efuse 7 on mcu 2";
+CM_ SG_ 2165335809 Efuse_7_enabled "If efuse 7 on mcu 2 is enabled";
+CM_ SG_ 2165335809 Current_draw_8 "Current draw through efuse 8 on mcu 2";
+CM_ SG_ 2165335809 Supply_good_8 "If the supply is good on efuse 8 on mcu 2";
+CM_ SG_ 2165335809 Efuse_8_faulted "If their is a fault on efuse 8 on mcu 2";
+CM_ SG_ 2165335809 Efuse_8_enabled "If efuse 8 on mcu 2 is enabled";
+CM_ SG_ 2166384641 Current_draw_9 "Current draw through efuse 9 on mcu 3";
+CM_ SG_ 2166384641 Supply_good_9 "If the supply is good on efuse 9 on mcu 3";
+CM_ SG_ 2166384641 Efuse_9_faulted "If their is a fault on the efuse 9 on mcu 3";
+CM_ SG_ 2166384641 Efuse_9_enabled "If efuse 9 on mcu 3 is enabled";
+CM_ SG_ 2166384641 Current_draw_10 "Current draw through efuse 10 on mcu 3";
+CM_ SG_ 2166384641 Supply_good_10 "If the supply is good on efuse 10 on mcu 3";
+CM_ SG_ 2166384641 Efuse_10_faulted "If their is a fault on efuse 10 on mcu 3";
+CM_ SG_ 2166384641 Efuse_10_enabled "If efuse 10 on mcu 3 is enabled";
+CM_ SG_ 2166384641 Current_draw_11 "Current draw through efuse 11 on mcu 3";
+CM_ SG_ 2166384641 Supply_good_11 "If the supply is good on efuse 11 on mcu 3";
+CM_ SG_ 2166384641 Efuse_11_faulted "If their is a fault on efuse 11 on mcu 3";
+CM_ SG_ 2166384641 Efuse_11_enabled "If efuse 11 on mcu 3 is enabled";
+CM_ SG_ 2166384641 Current_draw_12 "Current draw through efuse 12 on mcu 3";
+CM_ SG_ 2166384641 Supply_good_12 "If the supply is good on efuse 12 on mcu 3";
+CM_ SG_ 2166384641 Efuse_12_faulted "If their is a fault on efuse 12 on mcu 3";
+CM_ SG_ 2166384641 Efuse_12_enabled "If efuse 12 on mcu 3 is enabled";
+CM_ SG_ 2183162879 INS_status "INS status flags, see eInsStatusFlags";
+CM_ SG_ 2183162879 Hardware_status "Hardware status flags, see eHdwStatusFlags";
+CM_ SG_ 2183163135 Roll "Roll with respect to NED";
+CM_ SG_ 2183163135 Pitch "Pitch with respect to NED";
+CM_ SG_ 2183163135 Yaw "Yaw (heading) with respect to NED";
 CM_ SG_ 2147491862 ERPM "Electrical RPM Equation: ERPM = Motor RPM * number of the motor pole pairs.";
 CM_ SG_ 2147491862 Duty_Cycle "The Ctrl duty cycle. The sign of this value will represent whether the motor is running(positive) current or regenerating (negative) current.";
 CM_ SG_ 2147491862 Input_Voltage "Input voltage is the DC voltage.";
@@ -568,20 +830,6 @@ CM_ SG_ 2147492886 RPM_min_limit "1: RPM min limit active 0: RPM min limit inact
 CM_ SG_ 2147492886 RPM_max_limit "1: RPM max limit active 0: RPM max limit inactive";
 CM_ SG_ 2147492886 Power_limit "1: Power limit by Config active 0: Power limit by Config inactive";
 CM_ SG_ 2147492886 CAN_Version "Indicates the CAN map version. For ex: 23 -> 2,3 (V2,3)";
-CM_ SG_ 2191528450 Input_Voltage "~20v for LV (LV only. Send 0 for HV)";
-CM_ SG_ 2191528450 Output_Voltage "~12v for LV and ~20v for HV";
-CM_ SG_ 2191528450 Input_Current "Input current (LV only. Send 0 for HV)";
-CM_ SG_ 2191528450 Output_Current "Output current";
-CM_ SG_ 2191528450 DC_DC_Temp "Temp of DC-DC converter";
-CM_ SG_ 2191524354 Timestamp "Time in millis";
-CM_ SG_ 2191524353 Timestamp "Time in millis";
-CM_ SG_ 2190479874 Input_Voltage "~20v for LV (LV only. Send 0 for HV)";
-CM_ SG_ 2190479874 Output_Voltage "~12v for LV and ~20v for HV";
-CM_ SG_ 2190479874 Input_Current "Input current (LV only. Send 0 for HV)";
-CM_ SG_ 2190479874 Output_Current "Output current";
-CM_ SG_ 2190479874 DC_DC_Temp "Temp of DC-DC converter";
-CM_ SG_ 2190475778 Timestamp "Time in millis";
-CM_ SG_ 2190475777 Timestamp "Time in millis";
 CM_ SG_ 278 Target_AC_Current "This Cmd sets the target motor AC current (peak, not RMS). When the Ctrl receives this message, it automatically switches to current control mode. This value must not be above the limits of the Inv and must be multiplied by 10 before sending. This is a signed parameter, and the sign represents the direction of the torque which correlates with the motor AC current. (For the correlation, please refer to the motor Params)";
 CM_ SG_ 534 Target_Brake_Current "Targets the brake current of the motor. It will result negative torque relatively to the forward direction of the motor. This value must be multiplied by 10 before sending, only positive currents are accepted.";
 CM_ SG_ 790 Target_ERPM "This Cmd enables the speed control of the motor with a target ERPM. This is a signed parameter, and the sign represents the direction of the spinning. For better operation you need to tune the PID of speed control. Equation: ERPM = Motor RPM * number of the motor pole pairs";
@@ -597,82 +845,6 @@ CM_ SG_ 2147485974 Max_Brake_AC_Current "This value sets the maximum allowable b
 CM_ SG_ 2147486230 Max_DC_Current "This value determines the maximum allowable drive current on the DC side. With this Cmd the BMS can limit the maximum allowable battery discharge current. The value has to be multiplied by 10 before sending.";
 CM_ SG_ 2147486486 Max_Brake_DC_Current "This value determines the maximum allowable brake current on the DC side. With this Cmd the BMS can limit the maximum allowable battery Chg current. The value has to be multiplied by 10 before sending. Only negative currents are accepted.";
 CM_ SG_ 2147486742 Drive_Enable "0: Drive not allowed 1: Drive allowed Only 0 and 1 values are accepted. Must be sent periodically to be enabled.";
-CM_ SG_ 2149581313 Timestamp "Time in millis";
-CM_ SG_ 2149583363 Set_TS_Active "0: shutdown, 1: go TS Active/Precharge";
-CM_ SG_ 2149583619 Chg_Voltage "Sets the Target Charging voltage";
-CM_ SG_ 2149583619 Chg_Current "Sets the Target Charging Current";
-CM_ SG_ 2149583875 Minimium_Cell_Voltage "Sets the threshold for Minimum Cell Voltage before Shutdown";
-CM_ SG_ 2149583875 Max_Cell_Temp "Sets the threshold for Max Cell Temp before Shutdown";
-CM_ SG_ 2149586440 Max_AC_Current "Max AC Current";
-CM_ SG_ 2149586440 Max_DC_Current "Max DC Current";
-CM_ SG_ 2149586440 Absolute_Max_RPM_Limit "0: No limit      n :limited at n RPM";
-CM_ SG_ 2149586440 Motor_direction "Write 1 inverts direction";
-CM_ SG_ 2149586696 Set_AC_Current "Commanded AC Current";
-CM_ SG_ 2149586696 Set_DC_Current "Commanded DC Current";
-CM_ SG_ 2149586696 RPM_Limit "0: No limit      n :limited at n RPM";
-CM_ SG_ 2149586696 Field_weakening "Field weakening strength";
-CM_ SG_ 2149586696 Drive_enable "Write this to 1 every 100ms to enable Inv";
-CM_ SG_ 2149587213 Fan_Cmd "0-100 Percent";
-CM_ SG_ 2149587214 Fan_Cmd "0-100 Percent";
-CM_ SG_ 2149587215 Fan_Cmd "0-100 Percent";
-CM_ SG_ 2149587717 led_latch_flags "[Byte 0 / Bits 0-7] 0: BSPD led 1: IMD led 2: BMS led 3: BSPD latch 4: IMD latch 5: BMS latch 6-7: Reserved";
-CM_ SG_ 2149602053 Red "Intensity of the red channel on the RTD button dash light ONLY when in GLV On, ignored otherwise";
-CM_ SG_ 2149602053 Green "Intensity of the green channel on the RTD button dash light ONLY when in GLV On, ignored otherwise";
-CM_ SG_ 2149602053 Blue "Intensity of the blue channel on the RTD button dash light ONLY when in GLV On, ignored otherwise";
-CM_ SG_ 2149581568 ECU_State "[Byte 0 / Bits 0-7] ECU state machine data 0: GLV Off State 1: GLV On State 2: Precharge Engaged State 3: Precharge Complete State 4: Drive Active State 5: TS Discharge State 6-7: Reserved See diagram in StateMachine.h";
-CM_ SG_ 2149581568 Ping_Group_1 "[Byte 1 / Bits 8-15] ECU ping targets 8: ACU (1: OK, 0: Timeout) 9: GR Inv (1: OK, 0: Timeout) 10: Fan Ctrl 1 (1: OK, 0: Timeout) 11: Fan Ctrl 2 (1: OK, 0: Timeout) 12: Fan Ctrl 3 (1: OK, 0: Timeout) 13: Dash Panel (1: OK, 0: Timeout) 14: TCM (1: OK, 0: Timeout) 15: DGPS (1: OK, 0: Timeout)";
-CM_ SG_ 2149581568 Ping_Group_2 "[Byte 2 / Bits 16-23] ECU ping targets 16: Suspension FL (1: OK, 0: Timeout) 17: Suspension FR (1: OK, 0: Timeout) 18: Suspension RL (1: OK, 0: Timeout) 19: Suspension RR (1: OK, 0: Timeout) 20: InboardFloor FL (1: OK, 0: Timeout) 21: InboardFloor FR (1: OK, 0: Timeout) 22: InboardFloor RL (1: OK, 0: Timeout) 23: InboardFloor RR (1: OK, 0: Timeout)";
-CM_ SG_ 2149581568 Ping_Group_3 "[Byte 3 / Bits 24-31] ECU ping targets 24: TireTemp FL (1: OK, 0: Timeout) 25: TireTemp FR (1: OK, 0: Timeout) 26: TireTemp RL (1: OK, 0: Timeout) 27: TireTemp RR (1: OK, 0: Timeout) 28: BrakeTemp FL (1: OK, 0: Timeout) 29: BrakeTemp FR (1: OK, 0: Timeout) 30: BrakeTemp RL (1: OK, 0: Timeout) 31: BrakeTemp RR (1: OK, 0: Timeout)";
-CM_ SG_ 2149581568 Forward_AC_I_Code "Determines the forward current based on a mapping (0 = 50A, 1 = 100A, 2 = 200A, 3 = 300A, 4 = 325A, >4 invalid)";
-CM_ SG_ 2149581568 Regen_AC_I_Code "Determines the regen current based on a mapping (0 = 0A, 1 = 15A, 2 = 30A, 3 = 45A, 4 = 60A, 5 = 75A, 6 = 90A, 7 = 105A, 8 = 120A, >8 invalid)";
-CM_ SG_ 2149581568 Max_Cell_Temp "the Temp of the hottest cell of the accumulator";
-CM_ SG_ 2149581568 Accumulator_State_of_Chg "% charged of the Accumulator";
-CM_ SG_ 2149581568 GLV_State_of_Chg "% charged of the Low Voltage Bat";
-CM_ SG_ 2149581824 Tractive_System_Voltage "Output terminal voltage of accumulator";
-CM_ SG_ 2149581824 Vehicle_Speed "Absolute value of speed";
-CM_ SG_ 2149581824 FL_Wheel_RPM "FL Wheel RPM";
-CM_ SG_ 2149581824 FR_Wheel_RPM "FR Wheel RPM";
-CM_ SG_ 2149582080 RL_Wheel_RPM "RL Wheel RPM";
-CM_ SG_ 2149582080 RR_Wheel_RPM "RR Wheel RPM";
-CM_ SG_ 2149582080 Relay_States "[Byte 4 / Bits 32-39] 0: BMS OK 1: IMD OK 2: BSPD OK 3: Software OK 4-7: Reserved";
-CM_ SG_ 2149581312 Timestamp "Time in millis";
-CM_ SG_ 2149585449 Input_Voltage "~20v for LV (LV only. Send 0 for HV)";
-CM_ SG_ 2149585449 Output_Voltage "~12v for LV and ~20v for HV";
-CM_ SG_ 2149585449 Input_Current "Input current (LV only. Send 0 for HV)";
-CM_ SG_ 2149585449 Output_Current "Output current";
-CM_ SG_ 2149585449 DC_DC_Temp "Temp of DC-DC converter";
-CM_ SG_ 2149585450 Input_Voltage "~20v for LV (LV only. Send 0 for HV)";
-CM_ SG_ 2149585450 Output_Voltage "~12v for LV and ~20v for HV";
-CM_ SG_ 2149585450 Input_Current "Input current (LV only. Send 0 for HV)";
-CM_ SG_ 2149585450 Output_Current "Output current";
-CM_ SG_ 2149585450 DC_DC_Temp "Temp of DC-DC converter";
-CM_ SG_ 2161115649 Timestamp "Time in millis";
-CM_ SG_ 2161115650 Timestamp "Time in millis";
-CM_ SG_ 2161121282 Fan_Speed "Fan RPM";
-CM_ SG_ 2161121282 Input_Voltage "0-22";
-CM_ SG_ 2161121282 Input_Current "0-10";
-CM_ SG_ 2162164225 Timestamp "Time in millis";
-CM_ SG_ 2162164226 Timestamp "Time in millis";
-CM_ SG_ 2162169858 Fan_Speed "Fan RPM";
-CM_ SG_ 2162169858 Input_Voltage "0-22";
-CM_ SG_ 2162169858 Input_Current "0-10";
-CM_ SG_ 2163212801 Timestamp "Time in millis";
-CM_ SG_ 2163212802 Timestamp "Time in millis";
-CM_ SG_ 2163218434 Fan_Speed "Fan RPM";
-CM_ SG_ 2163218434 Input_Voltage "0-22";
-CM_ SG_ 2163218434 Input_Current "0-10";
-CM_ SG_ 2155872769 Timestamp "Time in millis";
-CM_ SG_ 2155872770 Timestamp "Time in millis";
-CM_ SG_ 2155877122 AC_current "0.01 * current, int16_t";
-CM_ SG_ 2155877122 DC_current "0.01 * current, int16_t";
-CM_ SG_ 2155877122 Motor_RPM "RPM, int16_t";
-CM_ SG_ 2155877378 U_MOSFET_Temp "Celsius + 40, uint8_t";
-CM_ SG_ 2155877378 V_MOSFET_Temp "Celsius + 40, uint8_t";
-CM_ SG_ 2155877378 W_MOSFET_Temp "Celsius + 40, uint8_t";
-CM_ SG_ 2155877634 Motor_Temp "Celsius + 40, uint8_t";
-CM_ SG_ 2155877634 fault_bits "TS above set max voltage, TS below set min voltage, Inv over set max temp, Motor over set max temp, Mosfet or mosfet drive error, Encoder communication or calc error, CAN message error or timeout";
-CM_ SG_ 2151678465 Timestamp "Time in millis";
-CM_ SG_ 2151678466 Timestamp "Time in millis";
 BA_DEF_  "BusType" STRING ;
 BA_DEF_  "DBName" STRING ;
 BA_DEF_  "GRBusID" INT 0 255;
@@ -692,137 +864,228 @@ BA_DEF_DEF_  "GRValueType" "Number";
 BA_ "DBName" "Primary";
 BA_ "GRBusID" 1;
 BA_ "GRID" BU_ ACU 3;
-BA_ "GRID" BU_ DGPS 32;
-BA_ "GRID" BU_ DTI_Inv 0;
+BA_ "GRID" BU_ ALL 255;
+BA_ "GRID" BU_ Central_Node 34;
 BA_ "GRID" BU_ Dash_Panel 5;
 BA_ "GRID" BU_ Debugger 1;
 BA_ "GRID" BU_ ECU 2;
-BA_ "GRID" BU_ EM 0;
-BA_ "GRID" BU_ Fan_Ctrl_1 13;
-BA_ "GRID" BU_ Fan_Ctrl_2 14;
-BA_ "GRID" BU_ Fan_Ctrl_3 15;
-BA_ "GRID" BU_ GR_Inv 8;
-BA_ "GRID" BU_ HV_DC_DC 42;
-BA_ "GRID" BU_ LV_DC_DC 41;
-BA_ "GRID" BU_ TCM 4;
-BA_ "GRID" BU_ ALL 0;
-BA_ "VFrameFormat" BO_ 2150629377 1;
-BA_ "VFrameFormat" BO_ 2150629889 1;
-BA_ "VFrameFormat" BO_ 2150629890 1;
-BA_ "VFrameFormat" BO_ 2150631170 1;
-BA_ "VFrameFormat" BO_ 2150631426 1;
-BA_ "VFrameFormat" BO_ 2150631682 1;
-BA_ "VFrameFormat" BO_ 2152726529 1;
-BA_ "VFrameFormat" BO_ 2152727041 1;
-BA_ "VFrameFormat" BO_ 2152727042 1;
-BA_ "VFrameFormat" BO_ 2152733186 1;
-BA_ "VFrameFormat" BO_ 2148532226 1;
-BA_ "VFrameFormat" BO_ 2148532738 1;
-BA_ "VFrameFormat" BO_ 2148532227 1;
-BA_ "VFrameFormat" BO_ 2148532739 1;
-BA_ "VFrameFormat" BO_ 2148532228 1;
-BA_ "VFrameFormat" BO_ 2148532740 1;
-BA_ "VFrameFormat" BO_ 2148532229 1;
-BA_ "VFrameFormat" BO_ 2148532741 1;
-BA_ "VFrameFormat" BO_ 2148532232 1;
-BA_ "VFrameFormat" BO_ 2148532744 1;
-BA_ "VFrameFormat" BO_ 2148532237 1;
-BA_ "VFrameFormat" BO_ 2148532749 1;
-BA_ "VFrameFormat" BO_ 2148532238 1;
-BA_ "VFrameFormat" BO_ 2148532750 1;
-BA_ "VFrameFormat" BO_ 2148532239 1;
-BA_ "VFrameFormat" BO_ 2148532751 1;
-BA_ "VFrameFormat" BO_ 2147491862 1;
-BA_ "VFrameFormat" BO_ 2147492118 1;
-BA_ "VFrameFormat" BO_ 2147492374 1;
-BA_ "VFrameFormat" BO_ 2147492630 1;
-BA_ "VFrameFormat" BO_ 2147492886 1;
-BA_ "VFrameFormat" BO_ 2191528450 1;
-BA_ "VFrameFormat" BO_ 2191524354 1;
-BA_ "VFrameFormat" BO_ 2191524353 1;
-BA_ "VFrameFormat" BO_ 2190479874 1;
-BA_ "VFrameFormat" BO_ 2190475778 1;
-BA_ "VFrameFormat" BO_ 2190475777 1;
-BA_ "VFrameFormat" BO_ 2147485718 1;
-BA_ "VFrameFormat" BO_ 2147485974 1;
-BA_ "VFrameFormat" BO_ 2147486230 1;
-BA_ "VFrameFormat" BO_ 2147486486 1;
-BA_ "VFrameFormat" BO_ 2147486742 1;
+BA_ "GRID" BU_ Fan_Ctrl_0 29;
+BA_ "GRID" BU_ Fan_Ctrl_1 30;
+BA_ "GRID" BU_ Fan_Ctrl_2 31;
+BA_ "GRID" BU_ GLVPD_1 16;
+BA_ "GRID" BU_ GLVPD_2 17;
+BA_ "GRID" BU_ GLVPD_3 18;
+BA_ "GRID" BU_ GR_Inv 7;
+BA_ "GRID" BU_ PSC 4;
+BA_ "GRID" BU_ RTD_Speaker 24;
+BA_ "GRID" BU_ Radio 25;
+BA_ "GRID" BU_ Steering_Wheel 6;
+BA_ "GRID" BU_ TCM 48;
 BA_ "VFrameFormat" BO_ 2149580801 1;
+BA_ "GRMsgName" BO_ 2149580801 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2149580801 0;
+BA_ "VFrameFormat" BO_ 2150629377 1;
+BA_ "GRMsgName" BO_ 2150629377 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2150629377 0;
+BA_ "VFrameFormat" BO_ 2151677953 1;
+BA_ "GRMsgName" BO_ 2151677953 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2151677953 0;
+BA_ "VFrameFormat" BO_ 2152726529 1;
+BA_ "GRMsgName" BO_ 2152726529 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2152726529 0;
+BA_ "VFrameFormat" BO_ 2153775105 1;
+BA_ "GRMsgName" BO_ 2153775105 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2153775105 0;
+BA_ "VFrameFormat" BO_ 2154823681 1;
+BA_ "GRMsgName" BO_ 2154823681 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2154823681 0;
+BA_ "VFrameFormat" BO_ 2164260865 1;
+BA_ "GRMsgName" BO_ 2164260865 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2164260865 0;
+BA_ "VFrameFormat" BO_ 2165309441 1;
+BA_ "GRMsgName" BO_ 2165309441 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2165309441 0;
+BA_ "VFrameFormat" BO_ 2166358017 1;
+BA_ "GRMsgName" BO_ 2166358017 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2166358017 0;
+BA_ "VFrameFormat" BO_ 2172649473 1;
+BA_ "GRMsgName" BO_ 2172649473 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2172649473 0;
+BA_ "VFrameFormat" BO_ 2173698049 1;
+BA_ "GRMsgName" BO_ 2173698049 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2173698049 0;
+BA_ "VFrameFormat" BO_ 2177892353 1;
+BA_ "GRMsgName" BO_ 2177892353 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2177892353 0;
+BA_ "VFrameFormat" BO_ 2178940929 1;
+BA_ "GRMsgName" BO_ 2178940929 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2178940929 0;
+BA_ "VFrameFormat" BO_ 2179989505 1;
+BA_ "GRMsgName" BO_ 2179989505 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2179989505 0;
+BA_ "VFrameFormat" BO_ 2197815297 1;
+BA_ "GRMsgName" BO_ 2197815297 "Debug_2_0B";
+BA_ "GRMsgID" BO_ 2197815297 0;
 BA_ "VFrameFormat" BO_ 2149581313 1;
-BA_ "VFrameFormat" BO_ 2149583363 1;
-BA_ "VFrameFormat" BO_ 2149583619 1;
-BA_ "VFrameFormat" BO_ 2149583875 1;
-BA_ "VFrameFormat" BO_ 2149586440 1;
-BA_ "VFrameFormat" BO_ 2149586696 1;
-BA_ "VFrameFormat" BO_ 2149587213 1;
-BA_ "VFrameFormat" BO_ 2149587214 1;
-BA_ "VFrameFormat" BO_ 2149587215 1;
-BA_ "VFrameFormat" BO_ 2149587717 1;
-BA_ "VFrameFormat" BO_ 2149602053 1;
-BA_ "VFrameFormat" BO_ 2149581568 1;
-BA_ "VFrameFormat" BO_ 2149581824 1;
-BA_ "VFrameFormat" BO_ 2149582080 1;
-BA_ "VFrameFormat" BO_ 2149581312 1;
-BA_ "VFrameFormat" BO_ 2149585449 1;
-BA_ "VFrameFormat" BO_ 2149585450 1;
-BA_ "VFrameFormat" BO_ 2161115137 1;
-BA_ "VFrameFormat" BO_ 2161115649 1;
-BA_ "VFrameFormat" BO_ 2161115650 1;
-BA_ "VFrameFormat" BO_ 2161121282 1;
-BA_ "VFrameFormat" BO_ 2162163713 1;
-BA_ "VFrameFormat" BO_ 2162164225 1;
-BA_ "VFrameFormat" BO_ 2162164226 1;
-BA_ "VFrameFormat" BO_ 2162169858 1;
-BA_ "VFrameFormat" BO_ 2163212289 1;
-BA_ "VFrameFormat" BO_ 2163212801 1;
-BA_ "VFrameFormat" BO_ 2163212802 1;
-BA_ "VFrameFormat" BO_ 2163218434 1;
-BA_ "VFrameFormat" BO_ 2155872257 1;
-BA_ "VFrameFormat" BO_ 2155872769 1;
-BA_ "VFrameFormat" BO_ 2155872770 1;
-BA_ "VFrameFormat" BO_ 2155877122 1;
-BA_ "VFrameFormat" BO_ 2155877378 1;
-BA_ "VFrameFormat" BO_ 2155877634 1;
+BA_ "GRMsgName" BO_ 2149581313 "Heartbeat";
+BA_ "GRMsgID" BO_ 2149581313 2;
+BA_ "VFrameFormat" BO_ 2150629889 1;
+BA_ "GRMsgName" BO_ 2150629889 "Heartbeat";
+BA_ "GRMsgID" BO_ 2150629889 2;
 BA_ "VFrameFormat" BO_ 2151678465 1;
-BA_ "VFrameFormat" BO_ 2151678466 1;
-BA_ "GRMsgName" BO_ 2150629377 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2150629889 "Ping";
-BA_ "GRMsgName" BO_ 2150629890 "Ping";
-BA_ "GRMsgName" BO_ 2150631170 "ACU_Status_1";
-BA_ "GRMsgName" BO_ 2150631426 "ACU_Status_2";
-BA_ "GRMsgName" BO_ 2150631682 "ACU_Status_3";
-BA_ "GRMsgName" BO_ 2152726529 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2152727041 "Ping";
-BA_ "GRMsgName" BO_ 2152727042 "Ping";
-BA_ "GRMsgName" BO_ 2152733186 "Dash_Status";
-BA_ "GRMsgName" BO_ 2148532226 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2148532738 "Ping";
-BA_ "GRMsgName" BO_ 2148532227 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2148532739 "Ping";
-BA_ "GRMsgName" BO_ 2148532228 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2148532740 "Ping";
-BA_ "GRMsgName" BO_ 2148532229 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2148532741 "Ping";
-BA_ "GRMsgName" BO_ 2148532232 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2148532744 "Ping";
-BA_ "GRMsgName" BO_ 2148532237 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2148532749 "Ping";
-BA_ "GRMsgName" BO_ 2148532238 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2148532750 "Ping";
-BA_ "GRMsgName" BO_ 2148532239 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2148532751 "Ping";
+BA_ "GRMsgName" BO_ 2151678465 "Heartbeat";
+BA_ "GRMsgID" BO_ 2151678465 2;
+BA_ "VFrameFormat" BO_ 2152727041 1;
+BA_ "GRMsgName" BO_ 2152727041 "Heartbeat";
+BA_ "GRMsgID" BO_ 2152727041 2;
+BA_ "VFrameFormat" BO_ 2153775617 1;
+BA_ "GRMsgName" BO_ 2153775617 "Heartbeat";
+BA_ "GRMsgID" BO_ 2153775617 2;
+BA_ "VFrameFormat" BO_ 2154824193 1;
+BA_ "GRMsgName" BO_ 2154824193 "Heartbeat";
+BA_ "GRMsgID" BO_ 2154824193 2;
+BA_ "VFrameFormat" BO_ 2164261377 1;
+BA_ "GRMsgName" BO_ 2164261377 "Heartbeat";
+BA_ "GRMsgID" BO_ 2164261377 2;
+BA_ "VFrameFormat" BO_ 2165309953 1;
+BA_ "GRMsgName" BO_ 2165309953 "Heartbeat";
+BA_ "GRMsgID" BO_ 2165309953 2;
+BA_ "VFrameFormat" BO_ 2166358529 1;
+BA_ "GRMsgName" BO_ 2166358529 "Heartbeat";
+BA_ "GRMsgID" BO_ 2166358529 2;
+BA_ "VFrameFormat" BO_ 2172649985 1;
+BA_ "GRMsgName" BO_ 2172649985 "Heartbeat";
+BA_ "GRMsgID" BO_ 2172649985 2;
+BA_ "VFrameFormat" BO_ 2173698561 1;
+BA_ "GRMsgName" BO_ 2173698561 "Heartbeat";
+BA_ "GRMsgID" BO_ 2173698561 2;
+BA_ "VFrameFormat" BO_ 2177892865 1;
+BA_ "GRMsgName" BO_ 2177892865 "Heartbeat";
+BA_ "GRMsgID" BO_ 2177892865 2;
+BA_ "VFrameFormat" BO_ 2178941441 1;
+BA_ "GRMsgName" BO_ 2178941441 "Heartbeat";
+BA_ "GRMsgID" BO_ 2178941441 2;
+BA_ "VFrameFormat" BO_ 2179990017 1;
+BA_ "GRMsgName" BO_ 2179990017 "Heartbeat";
+BA_ "GRMsgID" BO_ 2179990017 2;
+BA_ "VFrameFormat" BO_ 2197815809 1;
+BA_ "GRMsgName" BO_ 2197815809 "Heartbeat";
+BA_ "GRMsgID" BO_ 2197815809 2;
+BA_ "VFrameFormat" BO_ 2149581823 1;
+BA_ "GRMsgName" BO_ 2149581823 "ECU_Status_1";
+BA_ "GRMsgID" BO_ 2149581823 3;
+BA_ "VFrameFormat" BO_ 2149582079 1;
+BA_ "GRMsgName" BO_ 2149582079 "ECU_Status_2";
+BA_ "GRMsgID" BO_ 2149582079 4;
+BA_ "VFrameFormat" BO_ 2149582335 1;
+BA_ "GRMsgName" BO_ 2149582335 "ECU_Status_3";
+BA_ "GRMsgID" BO_ 2149582335 5;
+BA_ "VFrameFormat" BO_ 2150631423 1;
+BA_ "GRMsgName" BO_ 2150631423 "ACU_Status_1";
+BA_ "GRMsgID" BO_ 2150631423 7;
+BA_ "VFrameFormat" BO_ 2150631679 1;
+BA_ "GRMsgName" BO_ 2150631679 "ACU_Status_2";
+BA_ "GRMsgID" BO_ 2150631679 8;
+BA_ "VFrameFormat" BO_ 2150631935 1;
+BA_ "GRMsgName" BO_ 2150631935 "ACU_Status_3";
+BA_ "GRMsgID" BO_ 2150631935 9;
+BA_ "VFrameFormat" BO_ 2149583363 1;
+BA_ "GRMsgName" BO_ 2149583363 "ACU_Precharge";
+BA_ "GRMsgID" BO_ 2149583363 10;
+BA_ "VFrameFormat" BO_ 2149583619 1;
+BA_ "GRMsgName" BO_ 2149583619 "ACU_Config_Charge_Parameters";
+BA_ "GRMsgID" BO_ 2149583619 11;
+BA_ "VFrameFormat" BO_ 2149583875 1;
+BA_ "GRMsgName" BO_ 2149583875 "ACU_Config_Operation_Parameters";
+BA_ "GRMsgID" BO_ 2149583875 12;
+BA_ "VFrameFormat" BO_ 2154828799 1;
+BA_ "GRMsgName" BO_ 2154828799 "GR_Inverter_Status_1";
+BA_ "GRMsgID" BO_ 2154828799 19;
+BA_ "VFrameFormat" BO_ 2154829055 1;
+BA_ "GRMsgName" BO_ 2154829055 "GR_Inverter_Status_2";
+BA_ "GRMsgID" BO_ 2154829055 20;
+BA_ "VFrameFormat" BO_ 2154829311 1;
+BA_ "GRMsgName" BO_ 2154829311 "GR_Inverter_Status_3";
+BA_ "GRMsgID" BO_ 2154829311 21;
+BA_ "VFrameFormat" BO_ 2149586439 1;
+BA_ "GRMsgName" BO_ 2149586439 "GR_Inverter_Config";
+BA_ "GRMsgID" BO_ 2149586439 22;
+BA_ "VFrameFormat" BO_ 2149586695 1;
+BA_ "GRMsgName" BO_ 2149586695 "GR_Inverter_Command";
+BA_ "GRMsgID" BO_ 2149586695 23;
+BA_ "VFrameFormat" BO_ 2152733186 1;
+BA_ "GRMsgName" BO_ 2152733186 "Dashpanel_Status";
+BA_ "GRMsgID" BO_ 2152733186 26;
+BA_ "VFrameFormat" BO_ 2149587717 1;
+BA_ "GRMsgName" BO_ 2149587717 "Dashpanel_Command";
+BA_ "GRMsgID" BO_ 2149587717 27;
+BA_ "VFrameFormat" BO_ 2183147775 1;
+BA_ "GRMsgName" BO_ 2183147775 "Central_Node_Velocity";
+BA_ "GRMsgID" BO_ 2183147775 48;
+BA_ "VFrameFormat" BO_ 2183148031 1;
+BA_ "GRMsgName" BO_ 2183148031 "Central_Node_Latitude";
+BA_ "GRMsgID" BO_ 2183148031 49;
+BA_ "VFrameFormat" BO_ 2183148287 1;
+BA_ "GRMsgName" BO_ 2183148287 "Central_Node_Longitude";
+BA_ "GRMsgID" BO_ 2183148287 50;
+BA_ "VFrameFormat" BO_ 2183148543 1;
+BA_ "GRMsgName" BO_ 2183148543 "Central_Node_Altitude";
+BA_ "GRMsgID" BO_ 2183148543 51;
+BA_ "VFrameFormat" BO_ 2183148799 1;
+BA_ "GRMsgName" BO_ 2183148799 "Central_Node_IMU_X";
+BA_ "GRMsgID" BO_ 2183148799 52;
+BA_ "VFrameFormat" BO_ 2183149055 1;
+BA_ "GRMsgName" BO_ 2183149055 "Central_Node_IMU_Y";
+BA_ "GRMsgID" BO_ 2183149055 53;
+BA_ "VFrameFormat" BO_ 2183149311 1;
+BA_ "GRMsgName" BO_ 2183149311 "Central_Node_IMU_Z";
+BA_ "GRMsgID" BO_ 2183149311 54;
+BA_ "VFrameFormat" BO_ 2153799426 1;
+BA_ "GRMsgName" BO_ 2153799426 "Steering_Wheel_Status";
+BA_ "GRMsgID" BO_ 2153799426 95;
+BA_ "VFrameFormat" BO_ 2151702530 1;
+BA_ "GRMsgName" BO_ 2151702530 "Accelerator_Pedal_Position";
+BA_ "GRMsgID" BO_ 2151702530 96;
+BA_ "VFrameFormat" BO_ 2149605887 1;
+BA_ "GRMsgName" BO_ 2149605887 "GLVPD_Command";
+BA_ "GRMsgID" BO_ 2149605887 97;
+BA_ "VFrameFormat" BO_ 2149605912 1;
+BA_ "GRMsgName" BO_ 2149605912 "RTD_Speaker_Command";
+BA_ "GRMsgID" BO_ 2149605912 98;
+BA_ "VFrameFormat" BO_ 2172674818 1;
+BA_ "GRMsgName" BO_ 2172674818 "RTD_Speaker_Status";
+BA_ "GRMsgID" BO_ 2172674818 99;
+BA_ "VFrameFormat" BO_ 2153800729 1;
+BA_ "GRMsgName" BO_ 2153800729 "Radio";
+BA_ "GRMsgID" BO_ 2153800729 100;
+BA_ "VFrameFormat" BO_ 2165335298 1;
+BA_ "GRMsgName" BO_ 2165335298 "GLVPD_Input_Status";
+BA_ "GRMsgID" BO_ 2165335298 101;
+BA_ "VFrameFormat" BO_ 2164286977 1;
+BA_ "GRMsgName" BO_ 2164286977 "GLVPD_Rail_Status_1";
+BA_ "GRMsgID" BO_ 2164286977 102;
+BA_ "VFrameFormat" BO_ 2165335809 1;
+BA_ "GRMsgName" BO_ 2165335809 "GLVPD_Rail_Status_2";
+BA_ "GRMsgID" BO_ 2165335809 103;
+BA_ "VFrameFormat" BO_ 2166384641 1;
+BA_ "GRMsgName" BO_ 2166384641 "GLVPD_Rail_Status_3";
+BA_ "GRMsgID" BO_ 2166384641 104;
+BA_ "VFrameFormat" BO_ 2183162879 1;
+BA_ "GRMsgName" BO_ 2183162879 "Central_Node_INS_Status";
+BA_ "GRMsgID" BO_ 2183162879 107;
+BA_ "VFrameFormat" BO_ 2183163135 1;
+BA_ "GRMsgName" BO_ 2183163135 "Central_Node_Orientation";
+BA_ "GRMsgID" BO_ 2183163135 108;
+BA_ "VFrameFormat" BO_ 2147491862 1;
 BA_ "GRMsgName" BO_ 2147491862 "DTI_Data_1";
+BA_ "VFrameFormat" BO_ 2147492118 1;
 BA_ "GRMsgName" BO_ 2147492118 "DTI_Data_2";
+BA_ "VFrameFormat" BO_ 2147492374 1;
 BA_ "GRMsgName" BO_ 2147492374 "DTI_Data_3";
+BA_ "VFrameFormat" BO_ 2147492630 1;
 BA_ "GRMsgName" BO_ 2147492630 "DTI_Data_4";
+BA_ "VFrameFormat" BO_ 2147492886 1;
 BA_ "GRMsgName" BO_ 2147492886 "DTI_Data_5";
-BA_ "GRMsgName" BO_ 2191528450 "DC_DC_Status";
-BA_ "GRMsgName" BO_ 2191524354 "Ping";
-BA_ "GRMsgName" BO_ 2191524353 "Ping";
-BA_ "GRMsgName" BO_ 2190479874 "DC_DC_Status";
-BA_ "GRMsgName" BO_ 2190475778 "Ping";
-BA_ "GRMsgName" BO_ 2190475777 "Ping";
 BA_ "GRMsgName" BO_ 278 "DTI_Control_1";
 BA_ "GRMsgName" BO_ 534 "DTI_Control_2";
 BA_ "GRMsgName" BO_ 790 "DTI_Control_3";
@@ -830,199 +1093,16 @@ BA_ "GRMsgName" BO_ 1046 "DTI_Control_4";
 BA_ "GRMsgName" BO_ 1302 "DTI_Control_5";
 BA_ "GRMsgName" BO_ 1558 "DTI_Control_6";
 BA_ "GRMsgName" BO_ 1814 "DTI_Control_7";
+BA_ "VFrameFormat" BO_ 2147485718 1;
 BA_ "GRMsgName" BO_ 2147485718 "DTI_Control_8";
+BA_ "VFrameFormat" BO_ 2147485974 1;
 BA_ "GRMsgName" BO_ 2147485974 "DTI_Control_9";
+BA_ "VFrameFormat" BO_ 2147486230 1;
 BA_ "GRMsgName" BO_ 2147486230 "DTI_Control_10";
+BA_ "VFrameFormat" BO_ 2147486486 1;
 BA_ "GRMsgName" BO_ 2147486486 "DTI_Control_11";
+BA_ "VFrameFormat" BO_ 2147486742 1;
 BA_ "GRMsgName" BO_ 2147486742 "DTI_Control_12";
-BA_ "GRMsgName" BO_ 2149580801 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2149581313 "Ping";
-BA_ "GRMsgName" BO_ 2149583363 "ACU_Precharge";
-BA_ "GRMsgName" BO_ 2149583619 "ACU_Config_Chg_Params";
-BA_ "GRMsgName" BO_ 2149583875 "ACU_Config_Op_Params";
-BA_ "GRMsgName" BO_ 2149586440 "Inv_Config";
-BA_ "GRMsgName" BO_ 2149586696 "Inv_Cmd";
-BA_ "GRMsgName" BO_ 2149587213 "Fan_Cmd";
-BA_ "GRMsgName" BO_ 2149587214 "Fan_Cmd";
-BA_ "GRMsgName" BO_ 2149587215 "Fan_Cmd";
-BA_ "GRMsgName" BO_ 2149587717 "Dash_Config";
-BA_ "GRMsgName" BO_ 2149602053 "RTD_Light_Ctrl";
-BA_ "GRMsgName" BO_ 2149581568 "ECU_Status_1";
-BA_ "GRMsgName" BO_ 2149581824 "ECU_Status_2";
-BA_ "GRMsgName" BO_ 2149582080 "ECU_Status_3";
-BA_ "GRMsgName" BO_ 2149581312 "Ping";
-BA_ "GRMsgName" BO_ 2149585449 "DC_DC_Status";
-BA_ "GRMsgName" BO_ 2149585450 "DC_DC_Status";
-BA_ "GRMsgName" BO_ 2161115137 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2161115649 "Ping";
-BA_ "GRMsgName" BO_ 2161115650 "Ping";
-BA_ "GRMsgName" BO_ 2161121282 "Fan_Status";
-BA_ "GRMsgName" BO_ 2162163713 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2162164225 "Ping";
-BA_ "GRMsgName" BO_ 2162164226 "Ping";
-BA_ "GRMsgName" BO_ 2162169858 "Fan_Status";
-BA_ "GRMsgName" BO_ 2163212289 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2163212801 "Ping";
-BA_ "GRMsgName" BO_ 2163212802 "Ping";
-BA_ "GRMsgName" BO_ 2163218434 "Fan_Status";
-BA_ "GRMsgName" BO_ 2155872257 "Debug_2_0";
-BA_ "GRMsgName" BO_ 2155872769 "Ping";
-BA_ "GRMsgName" BO_ 2155872770 "Ping";
-BA_ "GRMsgName" BO_ 2155877122 "Inv_Status_1";
-BA_ "GRMsgName" BO_ 2155877378 "Inv_Status_2";
-BA_ "GRMsgName" BO_ 2155877634 "Inv_Status_3";
-BA_ "GRMsgName" BO_ 2151678465 "Ping";
-BA_ "GRMsgName" BO_ 2151678466 "Ping";
-BA_ "GRMsgID" BO_ 2150629377 0;
-BA_ "GRMsgID" BO_ 2150629889 2;
-BA_ "GRMsgID" BO_ 2150629890 2;
-BA_ "GRMsgID" BO_ 2150631170 7;
-BA_ "GRMsgID" BO_ 2150631426 8;
-BA_ "GRMsgID" BO_ 2150631682 9;
-BA_ "GRMsgID" BO_ 2152726529 0;
-BA_ "GRMsgID" BO_ 2152727041 2;
-BA_ "GRMsgID" BO_ 2152727042 2;
-BA_ "GRMsgID" BO_ 2152733186 26;
-BA_ "GRMsgID" BO_ 2148532226 0;
-BA_ "GRMsgID" BO_ 2148532738 2;
-BA_ "GRMsgID" BO_ 2148532227 0;
-BA_ "GRMsgID" BO_ 2148532739 2;
-BA_ "GRMsgID" BO_ 2148532228 0;
-BA_ "GRMsgID" BO_ 2148532740 2;
-BA_ "GRMsgID" BO_ 2148532229 0;
-BA_ "GRMsgID" BO_ 2148532741 2;
-BA_ "GRMsgID" BO_ 2148532232 0;
-BA_ "GRMsgID" BO_ 2148532744 2;
-BA_ "GRMsgID" BO_ 2148532237 0;
-BA_ "GRMsgID" BO_ 2148532749 2;
-BA_ "GRMsgID" BO_ 2148532238 0;
-BA_ "GRMsgID" BO_ 2148532750 2;
-BA_ "GRMsgID" BO_ 2148532239 0;
-BA_ "GRMsgID" BO_ 2148532751 2;
-BA_ "GRMsgID" BO_ 2191528450 18;
-BA_ "GRMsgID" BO_ 2191524354 2;
-BA_ "GRMsgID" BO_ 2191524353 2;
-BA_ "GRMsgID" BO_ 2190479874 18;
-BA_ "GRMsgID" BO_ 2190475778 2;
-BA_ "GRMsgID" BO_ 2190475777 2;
-BA_ "GRMsgID" BO_ 2149580801 0;
-BA_ "GRMsgID" BO_ 2149581313 2;
-BA_ "GRMsgID" BO_ 2149583363 10;
-BA_ "GRMsgID" BO_ 2149583619 11;
-BA_ "GRMsgID" BO_ 2149583875 12;
-BA_ "GRMsgID" BO_ 2149586440 22;
-BA_ "GRMsgID" BO_ 2149586696 23;
-BA_ "GRMsgID" BO_ 2149587213 25;
-BA_ "GRMsgID" BO_ 2149587214 25;
-BA_ "GRMsgID" BO_ 2149587215 25;
-BA_ "GRMsgID" BO_ 2149587717 27;
-BA_ "GRMsgID" BO_ 2149602053 83;
-BA_ "GRMsgID" BO_ 2149581568 3;
-BA_ "GRMsgID" BO_ 2149581824 4;
-BA_ "GRMsgID" BO_ 2149582080 5;
-BA_ "GRMsgID" BO_ 2149581312 2;
-BA_ "GRMsgID" BO_ 2149585449 18;
-BA_ "GRMsgID" BO_ 2149585450 18;
-BA_ "GRMsgID" BO_ 2161115137 0;
-BA_ "GRMsgID" BO_ 2161115649 2;
-BA_ "GRMsgID" BO_ 2161115650 2;
-BA_ "GRMsgID" BO_ 2161121282 24;
-BA_ "GRMsgID" BO_ 2162163713 0;
-BA_ "GRMsgID" BO_ 2162164225 2;
-BA_ "GRMsgID" BO_ 2162164226 2;
-BA_ "GRMsgID" BO_ 2162169858 24;
-BA_ "GRMsgID" BO_ 2163212289 0;
-BA_ "GRMsgID" BO_ 2163212801 2;
-BA_ "GRMsgID" BO_ 2163212802 2;
-BA_ "GRMsgID" BO_ 2163218434 24;
-BA_ "GRMsgID" BO_ 2155872257 0;
-BA_ "GRMsgID" BO_ 2155872769 2;
-BA_ "GRMsgID" BO_ 2155872770 2;
-BA_ "GRMsgID" BO_ 2155877122 19;
-BA_ "GRMsgID" BO_ 2155877378 20;
-BA_ "GRMsgID" BO_ 2155877634 21;
-BA_ "GRMsgID" BO_ 2151678465 2;
-BA_ "GRMsgID" BO_ 2151678466 2;
-BA_ "GRValueType" SG_ 2150629377 Debug_0 1;
-BA_ "GRValueType" SG_ 2150629377 Debug_1 1;
-BA_ "GRValueType" SG_ 2150629377 Debug_2 1;
-BA_ "GRValueType" SG_ 2150629377 Debug_3 1;
-BA_ "GRValueType" SG_ 2150629377 Debug_4 1;
-BA_ "GRValueType" SG_ 2150629377 Debug_5 1;
-BA_ "GRValueType" SG_ 2150629377 Debug_6 1;
-BA_ "GRValueType" SG_ 2150629377 Debug_7 1;
-BA_ "GRValueType" SG_ 2152726529 Debug_0 1;
-BA_ "GRValueType" SG_ 2152726529 Debug_1 1;
-BA_ "GRValueType" SG_ 2152726529 Debug_2 1;
-BA_ "GRValueType" SG_ 2152726529 Debug_3 1;
-BA_ "GRValueType" SG_ 2152726529 Debug_4 1;
-BA_ "GRValueType" SG_ 2152726529 Debug_5 1;
-BA_ "GRValueType" SG_ 2152726529 Debug_6 1;
-BA_ "GRValueType" SG_ 2152726529 Debug_7 1;
-BA_ "GRValueType" SG_ 2148532226 Debug_0 1;
-BA_ "GRValueType" SG_ 2148532226 Debug_1 1;
-BA_ "GRValueType" SG_ 2148532226 Debug_2 1;
-BA_ "GRValueType" SG_ 2148532226 Debug_3 1;
-BA_ "GRValueType" SG_ 2148532226 Debug_4 1;
-BA_ "GRValueType" SG_ 2148532226 Debug_5 1;
-BA_ "GRValueType" SG_ 2148532226 Debug_6 1;
-BA_ "GRValueType" SG_ 2148532226 Debug_7 1;
-BA_ "GRValueType" SG_ 2148532227 Debug_0 1;
-BA_ "GRValueType" SG_ 2148532227 Debug_1 1;
-BA_ "GRValueType" SG_ 2148532227 Debug_2 1;
-BA_ "GRValueType" SG_ 2148532227 Debug_3 1;
-BA_ "GRValueType" SG_ 2148532227 Debug_4 1;
-BA_ "GRValueType" SG_ 2148532227 Debug_5 1;
-BA_ "GRValueType" SG_ 2148532227 Debug_6 1;
-BA_ "GRValueType" SG_ 2148532227 Debug_7 1;
-BA_ "GRValueType" SG_ 2148532228 Debug_0 1;
-BA_ "GRValueType" SG_ 2148532228 Debug_1 1;
-BA_ "GRValueType" SG_ 2148532228 Debug_2 1;
-BA_ "GRValueType" SG_ 2148532228 Debug_3 1;
-BA_ "GRValueType" SG_ 2148532228 Debug_4 1;
-BA_ "GRValueType" SG_ 2148532228 Debug_5 1;
-BA_ "GRValueType" SG_ 2148532228 Debug_6 1;
-BA_ "GRValueType" SG_ 2148532228 Debug_7 1;
-BA_ "GRValueType" SG_ 2148532229 Debug_0 1;
-BA_ "GRValueType" SG_ 2148532229 Debug_1 1;
-BA_ "GRValueType" SG_ 2148532229 Debug_2 1;
-BA_ "GRValueType" SG_ 2148532229 Debug_3 1;
-BA_ "GRValueType" SG_ 2148532229 Debug_4 1;
-BA_ "GRValueType" SG_ 2148532229 Debug_5 1;
-BA_ "GRValueType" SG_ 2148532229 Debug_6 1;
-BA_ "GRValueType" SG_ 2148532229 Debug_7 1;
-BA_ "GRValueType" SG_ 2148532232 Debug_0 1;
-BA_ "GRValueType" SG_ 2148532232 Debug_1 1;
-BA_ "GRValueType" SG_ 2148532232 Debug_2 1;
-BA_ "GRValueType" SG_ 2148532232 Debug_3 1;
-BA_ "GRValueType" SG_ 2148532232 Debug_4 1;
-BA_ "GRValueType" SG_ 2148532232 Debug_5 1;
-BA_ "GRValueType" SG_ 2148532232 Debug_6 1;
-BA_ "GRValueType" SG_ 2148532232 Debug_7 1;
-BA_ "GRValueType" SG_ 2148532237 Debug_0 1;
-BA_ "GRValueType" SG_ 2148532237 Debug_1 1;
-BA_ "GRValueType" SG_ 2148532237 Debug_2 1;
-BA_ "GRValueType" SG_ 2148532237 Debug_3 1;
-BA_ "GRValueType" SG_ 2148532237 Debug_4 1;
-BA_ "GRValueType" SG_ 2148532237 Debug_5 1;
-BA_ "GRValueType" SG_ 2148532237 Debug_6 1;
-BA_ "GRValueType" SG_ 2148532237 Debug_7 1;
-BA_ "GRValueType" SG_ 2148532238 Debug_0 1;
-BA_ "GRValueType" SG_ 2148532238 Debug_1 1;
-BA_ "GRValueType" SG_ 2148532238 Debug_2 1;
-BA_ "GRValueType" SG_ 2148532238 Debug_3 1;
-BA_ "GRValueType" SG_ 2148532238 Debug_4 1;
-BA_ "GRValueType" SG_ 2148532238 Debug_5 1;
-BA_ "GRValueType" SG_ 2148532238 Debug_6 1;
-BA_ "GRValueType" SG_ 2148532238 Debug_7 1;
-BA_ "GRValueType" SG_ 2148532239 Debug_0 1;
-BA_ "GRValueType" SG_ 2148532239 Debug_1 1;
-BA_ "GRValueType" SG_ 2148532239 Debug_2 1;
-BA_ "GRValueType" SG_ 2148532239 Debug_3 1;
-BA_ "GRValueType" SG_ 2148532239 Debug_4 1;
-BA_ "GRValueType" SG_ 2148532239 Debug_5 1;
-BA_ "GRValueType" SG_ 2148532239 Debug_6 1;
-BA_ "GRValueType" SG_ 2148532239 Debug_7 1;
 BA_ "GRValueType" SG_ 2149580801 Debug_0 1;
 BA_ "GRValueType" SG_ 2149580801 Debug_1 1;
 BA_ "GRValueType" SG_ 2149580801 Debug_2 1;
@@ -1031,36 +1111,119 @@ BA_ "GRValueType" SG_ 2149580801 Debug_4 1;
 BA_ "GRValueType" SG_ 2149580801 Debug_5 1;
 BA_ "GRValueType" SG_ 2149580801 Debug_6 1;
 BA_ "GRValueType" SG_ 2149580801 Debug_7 1;
-BA_ "GRValueType" SG_ 2161115137 Debug_0 1;
-BA_ "GRValueType" SG_ 2161115137 Debug_1 1;
-BA_ "GRValueType" SG_ 2161115137 Debug_2 1;
-BA_ "GRValueType" SG_ 2161115137 Debug_3 1;
-BA_ "GRValueType" SG_ 2161115137 Debug_4 1;
-BA_ "GRValueType" SG_ 2161115137 Debug_5 1;
-BA_ "GRValueType" SG_ 2161115137 Debug_6 1;
-BA_ "GRValueType" SG_ 2161115137 Debug_7 1;
-BA_ "GRValueType" SG_ 2162163713 Debug_0 1;
-BA_ "GRValueType" SG_ 2162163713 Debug_1 1;
-BA_ "GRValueType" SG_ 2162163713 Debug_2 1;
-BA_ "GRValueType" SG_ 2162163713 Debug_3 1;
-BA_ "GRValueType" SG_ 2162163713 Debug_4 1;
-BA_ "GRValueType" SG_ 2162163713 Debug_5 1;
-BA_ "GRValueType" SG_ 2162163713 Debug_6 1;
-BA_ "GRValueType" SG_ 2162163713 Debug_7 1;
-BA_ "GRValueType" SG_ 2163212289 Debug_0 1;
-BA_ "GRValueType" SG_ 2163212289 Debug_1 1;
-BA_ "GRValueType" SG_ 2163212289 Debug_2 1;
-BA_ "GRValueType" SG_ 2163212289 Debug_3 1;
-BA_ "GRValueType" SG_ 2163212289 Debug_4 1;
-BA_ "GRValueType" SG_ 2163212289 Debug_5 1;
-BA_ "GRValueType" SG_ 2163212289 Debug_6 1;
-BA_ "GRValueType" SG_ 2163212289 Debug_7 1;
-BA_ "GRValueType" SG_ 2155872257 Debug_0 1;
-BA_ "GRValueType" SG_ 2155872257 Debug_1 1;
-BA_ "GRValueType" SG_ 2155872257 Debug_2 1;
-BA_ "GRValueType" SG_ 2155872257 Debug_3 1;
-BA_ "GRValueType" SG_ 2155872257 Debug_4 1;
-BA_ "GRValueType" SG_ 2155872257 Debug_5 1;
-BA_ "GRValueType" SG_ 2155872257 Debug_6 1;
-BA_ "GRValueType" SG_ 2155872257 Debug_7 1;
+BA_ "GRValueType" SG_ 2150629377 Debug_0 1;
+BA_ "GRValueType" SG_ 2150629377 Debug_1 1;
+BA_ "GRValueType" SG_ 2150629377 Debug_2 1;
+BA_ "GRValueType" SG_ 2150629377 Debug_3 1;
+BA_ "GRValueType" SG_ 2150629377 Debug_4 1;
+BA_ "GRValueType" SG_ 2150629377 Debug_5 1;
+BA_ "GRValueType" SG_ 2150629377 Debug_6 1;
+BA_ "GRValueType" SG_ 2150629377 Debug_7 1;
+BA_ "GRValueType" SG_ 2151677953 Debug_0 1;
+BA_ "GRValueType" SG_ 2151677953 Debug_1 1;
+BA_ "GRValueType" SG_ 2151677953 Debug_2 1;
+BA_ "GRValueType" SG_ 2151677953 Debug_3 1;
+BA_ "GRValueType" SG_ 2151677953 Debug_4 1;
+BA_ "GRValueType" SG_ 2151677953 Debug_5 1;
+BA_ "GRValueType" SG_ 2151677953 Debug_6 1;
+BA_ "GRValueType" SG_ 2151677953 Debug_7 1;
+BA_ "GRValueType" SG_ 2152726529 Debug_0 1;
+BA_ "GRValueType" SG_ 2152726529 Debug_1 1;
+BA_ "GRValueType" SG_ 2152726529 Debug_2 1;
+BA_ "GRValueType" SG_ 2152726529 Debug_3 1;
+BA_ "GRValueType" SG_ 2152726529 Debug_4 1;
+BA_ "GRValueType" SG_ 2152726529 Debug_5 1;
+BA_ "GRValueType" SG_ 2152726529 Debug_6 1;
+BA_ "GRValueType" SG_ 2152726529 Debug_7 1;
+BA_ "GRValueType" SG_ 2153775105 Debug_0 1;
+BA_ "GRValueType" SG_ 2153775105 Debug_1 1;
+BA_ "GRValueType" SG_ 2153775105 Debug_2 1;
+BA_ "GRValueType" SG_ 2153775105 Debug_3 1;
+BA_ "GRValueType" SG_ 2153775105 Debug_4 1;
+BA_ "GRValueType" SG_ 2153775105 Debug_5 1;
+BA_ "GRValueType" SG_ 2153775105 Debug_6 1;
+BA_ "GRValueType" SG_ 2153775105 Debug_7 1;
+BA_ "GRValueType" SG_ 2154823681 Debug_0 1;
+BA_ "GRValueType" SG_ 2154823681 Debug_1 1;
+BA_ "GRValueType" SG_ 2154823681 Debug_2 1;
+BA_ "GRValueType" SG_ 2154823681 Debug_3 1;
+BA_ "GRValueType" SG_ 2154823681 Debug_4 1;
+BA_ "GRValueType" SG_ 2154823681 Debug_5 1;
+BA_ "GRValueType" SG_ 2154823681 Debug_6 1;
+BA_ "GRValueType" SG_ 2154823681 Debug_7 1;
+BA_ "GRValueType" SG_ 2164260865 Debug_0 1;
+BA_ "GRValueType" SG_ 2164260865 Debug_1 1;
+BA_ "GRValueType" SG_ 2164260865 Debug_2 1;
+BA_ "GRValueType" SG_ 2164260865 Debug_3 1;
+BA_ "GRValueType" SG_ 2164260865 Debug_4 1;
+BA_ "GRValueType" SG_ 2164260865 Debug_5 1;
+BA_ "GRValueType" SG_ 2164260865 Debug_6 1;
+BA_ "GRValueType" SG_ 2164260865 Debug_7 1;
+BA_ "GRValueType" SG_ 2165309441 Debug_0 1;
+BA_ "GRValueType" SG_ 2165309441 Debug_1 1;
+BA_ "GRValueType" SG_ 2165309441 Debug_2 1;
+BA_ "GRValueType" SG_ 2165309441 Debug_3 1;
+BA_ "GRValueType" SG_ 2165309441 Debug_4 1;
+BA_ "GRValueType" SG_ 2165309441 Debug_5 1;
+BA_ "GRValueType" SG_ 2165309441 Debug_6 1;
+BA_ "GRValueType" SG_ 2165309441 Debug_7 1;
+BA_ "GRValueType" SG_ 2166358017 Debug_0 1;
+BA_ "GRValueType" SG_ 2166358017 Debug_1 1;
+BA_ "GRValueType" SG_ 2166358017 Debug_2 1;
+BA_ "GRValueType" SG_ 2166358017 Debug_3 1;
+BA_ "GRValueType" SG_ 2166358017 Debug_4 1;
+BA_ "GRValueType" SG_ 2166358017 Debug_5 1;
+BA_ "GRValueType" SG_ 2166358017 Debug_6 1;
+BA_ "GRValueType" SG_ 2166358017 Debug_7 1;
+BA_ "GRValueType" SG_ 2172649473 Debug_0 1;
+BA_ "GRValueType" SG_ 2172649473 Debug_1 1;
+BA_ "GRValueType" SG_ 2172649473 Debug_2 1;
+BA_ "GRValueType" SG_ 2172649473 Debug_3 1;
+BA_ "GRValueType" SG_ 2172649473 Debug_4 1;
+BA_ "GRValueType" SG_ 2172649473 Debug_5 1;
+BA_ "GRValueType" SG_ 2172649473 Debug_6 1;
+BA_ "GRValueType" SG_ 2172649473 Debug_7 1;
+BA_ "GRValueType" SG_ 2173698049 Debug_0 1;
+BA_ "GRValueType" SG_ 2173698049 Debug_1 1;
+BA_ "GRValueType" SG_ 2173698049 Debug_2 1;
+BA_ "GRValueType" SG_ 2173698049 Debug_3 1;
+BA_ "GRValueType" SG_ 2173698049 Debug_4 1;
+BA_ "GRValueType" SG_ 2173698049 Debug_5 1;
+BA_ "GRValueType" SG_ 2173698049 Debug_6 1;
+BA_ "GRValueType" SG_ 2173698049 Debug_7 1;
+BA_ "GRValueType" SG_ 2177892353 Debug_0 1;
+BA_ "GRValueType" SG_ 2177892353 Debug_1 1;
+BA_ "GRValueType" SG_ 2177892353 Debug_2 1;
+BA_ "GRValueType" SG_ 2177892353 Debug_3 1;
+BA_ "GRValueType" SG_ 2177892353 Debug_4 1;
+BA_ "GRValueType" SG_ 2177892353 Debug_5 1;
+BA_ "GRValueType" SG_ 2177892353 Debug_6 1;
+BA_ "GRValueType" SG_ 2177892353 Debug_7 1;
+BA_ "GRValueType" SG_ 2178940929 Debug_0 1;
+BA_ "GRValueType" SG_ 2178940929 Debug_1 1;
+BA_ "GRValueType" SG_ 2178940929 Debug_2 1;
+BA_ "GRValueType" SG_ 2178940929 Debug_3 1;
+BA_ "GRValueType" SG_ 2178940929 Debug_4 1;
+BA_ "GRValueType" SG_ 2178940929 Debug_5 1;
+BA_ "GRValueType" SG_ 2178940929 Debug_6 1;
+BA_ "GRValueType" SG_ 2178940929 Debug_7 1;
+BA_ "GRValueType" SG_ 2179989505 Debug_0 1;
+BA_ "GRValueType" SG_ 2179989505 Debug_1 1;
+BA_ "GRValueType" SG_ 2179989505 Debug_2 1;
+BA_ "GRValueType" SG_ 2179989505 Debug_3 1;
+BA_ "GRValueType" SG_ 2179989505 Debug_4 1;
+BA_ "GRValueType" SG_ 2179989505 Debug_5 1;
+BA_ "GRValueType" SG_ 2179989505 Debug_6 1;
+BA_ "GRValueType" SG_ 2179989505 Debug_7 1;
+BA_ "GRValueType" SG_ 2197815297 Debug_0 1;
+BA_ "GRValueType" SG_ 2197815297 Debug_1 1;
+BA_ "GRValueType" SG_ 2197815297 Debug_2 1;
+BA_ "GRValueType" SG_ 2197815297 Debug_3 1;
+BA_ "GRValueType" SG_ 2197815297 Debug_4 1;
+BA_ "GRValueType" SG_ 2197815297 Debug_5 1;
+BA_ "GRValueType" SG_ 2197815297 Debug_6 1;
+BA_ "GRValueType" SG_ 2197815297 Debug_7 1;
+SIG_VALTYPE_ 2183148031 Latitude : 2;
+SIG_VALTYPE_ 2183148287 Longitude : 2;
+SIG_VALTYPE_ 2183148543 Altitude : 1;
 
