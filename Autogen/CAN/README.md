@@ -47,7 +47,7 @@ The full set of rules the parser checks is in [`grcan/README.md`](grcan/README.m
 
 1. Make the change in the DBC in `DBC/`.
 2. Commit and push to GitHub.
-3. The Autogen workflow runs on every pull request that touches `Autogen/`. It checks the DBCs, regenerates `Inc/*.h`, `Test/Inc/*.h` and `Parser/spec_gen.go`, formats the headers, and commits them to your branch.
+3. The Autogen workflow runs on every pull request that touches `Autogen/`. It checks the DBCs, regenerates `Inc/*.h` and `Parser/spec_gen.go`, formats the headers, and commits them to your branch.
 4. Pull the latest changes to get the updated headers locally.
 
 If a DBC breaks a rule, the workflow fails with the file and frame, for example `GRCAN_Charger.dbc: EM_EM_Temp_to_ACU: mux is not supported`, and nothing is written.
@@ -57,14 +57,8 @@ To run it locally instead:
 ```
 pip install -r Autogen/CAN/Parser/requirements.txt
 make -C Autogen/CAN
-clang-format -i Autogen/CAN/Inc/*.h Autogen/CAN/Test/Inc/*.h
+clang-format -i Autogen/CAN/Inc/*.h
 ```
-
-### Tests
-
-The tests run with the rest of ctest (`HOOTLTest` preset). Each `Test/Src/*_compilation_test.c` checks that a header in `Inc/` compiles.
-
-`autogen_can_msg_layout_test.c` checks the struct layouts. `Test/DBC/GRCAN_Layouts.dbc` has one message for each kind of layout the generator handles, and `make` generates its headers into `Test/Inc/`. The test packs random values into each frame by hand, copies the frame into its struct, and checks every field. If you change how structs are laid out, add a message to that DBC and a check to the test.
 
 ---
 

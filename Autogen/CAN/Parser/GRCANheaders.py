@@ -17,7 +17,6 @@
 # Every list is sorted, so the output never depends on the order of the DBCs.
 
 import re
-import sys
 from pathlib import Path
 
 import GRCANparser as P
@@ -272,11 +271,8 @@ def c_type(bits):  # fields hold the raw bits, so they're always unsigned
     return next(f"uint{size}_t" for size in (8, 16, 32, 64) if bits <= size)
 
 
-# GRCANheaders.py [DBC dir] [header dir], DBC/ and Inc/ by default
 if __name__ == "__main__":
-    dbc_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else P.DBC_DIR
-    inc_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else INC_DIR
-    spec = validate(dbc_dir)
+    spec = validate()
     for file, render in [
         ("GRCAN_BUS_ID.h", bus_id),
         ("GRCAN_NODE_ID.h", node_id),
@@ -284,4 +280,4 @@ if __name__ == "__main__":
         ("GRCAN_MSG_ID.h", msg_id),
         ("GRCAN_MSG_DATA.h", msg_data),
     ]:
-        (inc_dir / file).write_text(render(spec))
+        (INC_DIR / file).write_text(render(spec))
