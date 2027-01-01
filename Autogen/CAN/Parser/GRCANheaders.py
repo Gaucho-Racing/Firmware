@@ -2,8 +2,10 @@
 # node_id()    GRCAN_NODE_ID.h: every GR node, by GRID. Third-party nodes have no GRID, so they're left out
 # custom_id()  GRCAN_CUSTOM_ID.h: the CAN ID of every third-party message, by name
 # msg_id()     GRCAN_MSG_ID.h: the MSG ID of every GR message, by MSG ID, then GRCAN_UNUSED to keep the enum 12 bits wide
-# msg_data()   GRCAN_MSG_DATA.h: one struct per GR message, by MSG ID. Debug messages hold text, so they're left out
-# msg_struct() renders one message's struct. Signals that start in the same byte share one field
+# msg_data()   GRCAN_MSG_DATA.h: one packed struct per GR message, by MSG ID. Messages with no data or only text are left out
+# msg_struct() renders one message's struct, and a _Static_assert that it's as big as the frame
+# layout()     lays a message out as struct fields
+# units()      groups signals that share a byte
 # cell_count() tells how many cells a Cell Data message holds, and checks they're packed as an array
 # unique()     makes a field name unique within its struct
 # enum()       renders a header that holds one C enum
@@ -15,15 +17,22 @@
 # Every list is sorted, so the output never depends on the order of the DBCs.
 
 import re
-from collections import defaultdict
 from pathlib import Path
 
+import GRCANparser as P
 from GRCANparser import check, validate
 
 INC_DIR = Path(__file__).resolve().parents[1] / "Inc"
 MSG_ID_MAX = 0xFFF  # MSG IDs are 12 bits
-DEBUG = re.compile(r"Debug(_2_0|_FD)?")
 CELL = re.compile(r"Cell_(\d+)_(Voltage|Temp)")
+# packed, so no field moves and sizeof() is the frame length. MinGW lays bit-fields out like MSVC unless told gcc_struct
+PACKED = """#if defined(__MINGW32__)
+#define GRCAN_PACKED __attribute__((packed, gcc_struct))
+#else
+#define GRCAN_PACKED __attribute__((packed))
+#endif
+
+"""
 
 
 def bus_id(spec):
@@ -103,43 +112,95 @@ def msg_data(spec):
     structs = "".join(
         msg_struct(name, message)
         for _, name, message in gr_messages
-        if not DEBUG.fullmatch(name)
+        if has_struct(message)
     )
-    return f"/* Auto-generated header file */\n#ifndef GRCAN_MESSAGES_H\n#define GRCAN_MESSAGES_H\n\n#include <stdint.h>\n\n{structs}#endif\n"
+    return f"/* Auto-generated header file */\n#ifndef GRCAN_MESSAGES_H\n#define GRCAN_MESSAGES_H\n\n#include <stdint.h>\n\n{PACKED}{structs}#endif\n"
+
+
+def has_struct(message):  # Heartbeat has no data, and Debug only holds text
+    return any(s["Type"] != P.ValueType.ASCII for s in message["Signals"].values())
 
 
 def msg_struct(name, message):
+    struct = f"GRCAN_{name.upper()}_MSG"
+    body = ""
+    for declaration, comment in layout(name, message):
+        body += f"\t{doc(comment)}\n" if comment else ""
+        body += f"\t{declaration};\n"
+    length = message["Length"]
+    return (
+        f'{doc(name.replace("_", " "))}\ntypedef struct GRCAN_PACKED {{\n{body}}} {struct};\n'
+        f'_Static_assert(sizeof({struct}) == {length}, "{struct} must match its {length}-byte frame");\n\n'
+    )
+
+
+def layout(name, message):  # the struct's fields in order, as (C declaration, comment)
     cells = cell_count(name, message["Signals"])
     if cells:
-        body = f"\tstruct {{\n\t\tuint8_t voltage;\n\t\tuint8_t temperature;\n\t}} cells[{cells}];\n"
-    else:
-        by_byte = defaultdict(
-            list
-        )  # signals that start in the same byte share one field, like bit flags
-        for sig_name, s in sorted(
-            message["Signals"].items(), key=lambda item: (item[1]["StartBit"], item[0])
-        ):
-            by_byte[s["StartBit"] // 8].append((sig_name, s))
+        cell = "struct {\n\t\tuint8_t voltage;\n\t\tuint8_t temperature;\n\t}"
+        return [(f"{cell} cells[{cells}]", "")]
 
-        body, seen, end = "", set(), 0
-        for byte, group in sorted(by_byte.items()):
-            field = unique(c_name("_".join(sig_name for sig_name, _ in group)), seen)
-            bits = max(s["StartBit"] + s["Length"] for _, s in group) - byte * 8
+    fields, seen, end = [], set(), 0
+    groups = units(message["Signals"])
+    for index, unit in enumerate(groups):
+        byte = unit[0][1]["StartBit"] // 8
+        fields += padding(end, byte, seen)
+        bits = max(s["StartBit"] + s["Length"] for _, s in unit) - byte * 8
+        size = int(c_type(bits)[4:-2]) // 8 if bits <= 64 else None
+        limit = (
+            groups[index + 1][0][1]["StartBit"] // 8
+            if index + 1 < len(groups)
+            else message["Length"]
+        )
+        if len(unit) == 1 and size and byte + size <= limit:
+            sig_name, s = unit[0]
+            field = unique(c_name(sig_name), seen)
+            comment = f"{s['Comment'] or f'Byte {byte}'} (Byte {byte})"
+            fields.append((f"{c_type(bits)} {field}", comment))
+            end = byte + size
+            continue
+
+        # signals that share a byte, like flags: one bit-field each
+        cursor = byte * 8
+        for sig_name, s in unit:
+            fields += gap_bits(s["StartBit"] - cursor)
             check(
-                byte >= end and bits <= 64,
+                s["Length"] <= 32,
                 name,
-                f"{field} overlaps the field before it or is wider than 64 bits",
+                f"{sig_name} can't be a whole-byte field, so it must be 32 bits or less",
             )
-            ctype = c_type(bits)
-            comment = (
-                " ".join(s["Comment"] for _, s in group if s["Comment"])
-                or f"Byte {byte}"
-            )
-            body += f'\t{doc(f"{comment} (Byte {byte})")}\n\t{ctype} {field};\n'
-            end = byte + int(ctype[4:-2]) // 8
-        body += padding(end, message["Length"], seen)
+            field = unique(c_name(sig_name), seen)
+            first, last = s["StartBit"], s["StartBit"] + s["Length"] - 1
+            where = f"Bit {first}" if first == last else f"Bits {first}-{last}"
+            comment = f"{s['Comment'] or sig_name} ({where})"
+            fields.append((f"unsigned int {field} : {s['Length']}", comment))
+            cursor = last + 1
+        fields += gap_bits(-cursor % 8)  # end on a byte
+        end = (cursor + 7) // 8
+    check(end <= message["Length"], name, "its fields run past the end of the frame")
+    return fields + padding(end, message["Length"], seen)
 
-    return f'{doc(name.replace("_", " "))}\ntypedef struct {{\n{body}}} GRCAN_{name.upper()}_MSG;\n\n'
+
+def units(signals):  # signals sorted by start, grouped while they share a byte
+    groups = []
+    for sig_name, s in sorted(
+        signals.items(), key=lambda item: (item[1]["StartBit"], item[0])
+    ):
+        if groups:
+            last_byte = (
+                max(o["StartBit"] + o["Length"] for _, o in groups[-1]) - 1
+            ) // 8
+            if s["StartBit"] // 8 <= last_byte:
+                groups[-1].append((sig_name, s))
+                continue
+        groups.append([(sig_name, s)])
+    return groups
+
+
+def gap_bits(bits):  # unnamed bit-fields skip unused bits
+    return [
+        (f"unsigned int : {min(bits - done, 32)}", "") for done in range(0, bits, 32)
+    ]
 
 
 def cell_count(
@@ -171,15 +232,16 @@ def cell_count(
 
 def padding(
     end, length, seen
-):  # fills the rest of the frame, so firmware can check sizeof() against the frame length
+):  # reserved bytes up to `length`, so every field sits where the frame has it
     gap = length - end
     if gap <= 0:
-        return ""
+        return []
     field = unique("reserved", seen)
-    comment = f'\t{doc(f"Reserved (Byte {end})")}\n'
     if gap in (1, 2, 4, 8) and end % gap == 0:
-        return f"{comment}\t{c_type(gap * 8)} {field};\n"
-    return f"{comment}\tuint8_t {field}[{gap}];\n"
+        decl = f"{c_type(gap * 8)} {field}"
+    else:
+        decl = f"uint8_t {field}[{gap}]"
+    return [(decl, f"Reserved (Byte {end})")]
 
 
 def unique(field, seen):  # a repeated name gets _1, _2, ... like the Perl parser did

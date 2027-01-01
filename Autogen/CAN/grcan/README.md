@@ -29,6 +29,7 @@ Sort the keys before producing any output, or generated files will change on eve
 - All routes of a message share its layout and length.
 - `MsgID == nil` means third-party.
 - For GR messages, `CANID` = `sender << 20 | MsgID << 8 | receiver`.
+- A GR message with no signals takes its receiver from `CANID`'s low byte.
 - `CANID` excludes the DBC's extended flag. See `Extended`.
 - `(Bus, CANID)` is unique.
 - `Length` is legal for every bus the message is on.

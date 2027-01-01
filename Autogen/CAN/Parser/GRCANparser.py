@@ -89,6 +89,12 @@ def validate():
             name = attr(db, m, "GRMsgName")
             msg_id = attr(db, m, "GRMsgID")
             receivers = {r for s in m.signals for r in s.receivers}
+            if (
+                not m.signals and msg_id != -1
+            ):  # like Heartbeat. The receiver's GR ID is the CAN ID's low byte
+                receivers = {
+                    n for n in node_names if nodes[n]["GRID"] == m.frame_id & 0xFF
+                }
 
             check(is_name(name), where, f"GRMsgName {name!r} must be an identifier")
             check(not m.is_multiplexed(), where, "mux is not supported")
@@ -96,7 +102,7 @@ def validate():
             check(
                 len(receivers) == 1 and all(s.receivers for s in m.signals),
                 where,
-                "needs one receiver, shared by all its signals",
+                "needs one receiver, shared by all its signals. With no signals, one node in BU_ must have the GR ID in its CAN ID's low byte",
             )
             sender, receiver = m.senders[0], receivers.pop()
             check(

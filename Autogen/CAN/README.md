@@ -17,6 +17,7 @@ DBC/*.dbc -> Parser/GRCANparser.py -> grcan spec -> Parser/GRCANheaders.py -> In
 
 - Each route is its own `BO_` frame, named `<Sender>_<Message>_to_<Receiver>` and at most 32 characters. All frames of one message share its layout.
 - A GR message's CAN ID is `sender GR ID << 20 | MSG ID << 8 | receiver GR ID`. IDs above `0x7FF` are extended and set `VFrameFormat`.
+- A frame's receiver is the receiver on its signals. A GR frame with no signals, like Heartbeat, takes it from its CAN ID instead.
 - Floating-point signals are marked with `SIG_VALTYPE_` (`1` = float, `2` = double).
 - Text is one 8-bit unsigned signal per character, marked `GRValueType` `ASCII`. There is no terminator: a shorter frame carries fewer characters.
 - Mux is not supported.
@@ -78,11 +79,11 @@ Both scripts live in `Parser/`.
 
 ### How a Message Becomes a Struct
 
-- Debug 2.0 and Debug FD are left out, because they carry text.
-- Signals that start in the same byte share one field, like bit flags. Its name is their names joined, in lowercase snake case (`forward_ac_i_code_regen_ac_i_code`). A name that would start with a digit gets a leading `_` (`_20v_voltage`).
+- Messages with no data (Heartbeat) or only text (Debug) have no struct.
+- A field is named after its signal, in lowercase snake case. A name that would start with a digit gets a leading `_` (`_20v_voltage`).
 - Each field is unsigned and just wide enough to hold its bits: `uint8_t`, `uint16_t`, `uint32_t` or `uint64_t`. Fields hold the raw bits. Apply the DBC's factor and offset yourself.
-- Each field's comment is its signals' DBC comments, followed by `(Byte N)`.
+- Signals that share a byte, like flags, each become an `unsigned int` bit-field (`msg.bms_light_on`), and must be 32 bits or less. So does a field that would run past the next field or the frame, like 24 bits at byte 5 of 8.
+- Each field's comment is its signal's DBC comment, followed by `(Byte N)`, or `(Bits N-M)` for a bit-field.
 - A Cell Data message, made only of `Cell_<n>_Voltage` and `Cell_<n>_Temp`, becomes `cells[n]` of `{voltage, temperature}`.
-- The struct is padded with a `reserved` field out to the frame length, so `sizeof()` matches the frame.
-
-The compiler still pads before a field that isn't aligned to its size, such as a `uint16_t` at an odd byte. Those structs end up bigger than their frames, so start each field at a byte that's a multiple of its size.
+- Unused bytes between fields and at the end of the frame are `reserved` fields, so every field sits where the frame has it.
+- Structs are packed (`GRCAN_PACKED`), so the compiler adds no padding, and each has a `_Static_assert` that `sizeof()` matches the frame. Bit-fields are laid out lowest bit first, like the DBCs, on GCC and Clang. MinGW needs `gcc_struct` for that, which `GRCAN_PACKED` adds.
