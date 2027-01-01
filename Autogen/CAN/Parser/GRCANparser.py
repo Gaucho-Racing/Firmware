@@ -53,11 +53,11 @@ class ValueType(IntEnum):
     ASCII = 3
 
 
-def validate(dbc_dir=DBC_DIR):
+def validate():
     buses, nodes, messages = {}, {}, {}
     gr_nodes, used_ids = set(), set()
 
-    for path in sorted(Path(dbc_dir).glob("*.dbc")):
+    for path in sorted(DBC_DIR.glob("*.dbc")):
         try:
             db = cantools.database.load_file(
                 path, strict=True
